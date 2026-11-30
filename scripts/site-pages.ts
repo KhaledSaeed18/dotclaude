@@ -592,7 +592,7 @@ function buildItemPage(model: PageModel, item: PageItem, source: PageSource): st
             <p class="doc-kind"><span class="pill" data-type="${item.type}"><span class="dot" aria-hidden="true"></span>${escapeHtml(type.noun)}</span> <span>in <a href="/category/${encodeURIComponent(item.category)}/">${escapeHtml(item.category)}</a></span></p>
             <h1><code>${escapeHtml(item.name)}</code></h1>
             ${showTitle ? `<p class="doc-title">${escapeHtml(item.title)}</p>` : ""}
-            <p class="lede">${escapeHtml(item.summary ?? item.description)}</p>
+            <p class="lede">${escapeHtml(item.summary ?? item.description)}</p>${item.summary ? `\n            <p class="doc-desc">${escapeHtml(item.description)}</p>` : ""}
             ${facts ? `<dl class="doc-facts">${facts}</dl>` : ""}
           </header>
           <div class="doc-layout">

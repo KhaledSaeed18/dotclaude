@@ -325,6 +325,20 @@ test.describe("item page", () => {
     }
   });
 
+  test("a summarized item keeps its full description; others show it once", async ({ page }) => {
+    const guard = data.items.find((i) => i.name === "command-guard");
+    await page.goto(`/${guard?.key}/`);
+    await expect(page.locator(".doc-head .lede")).toHaveText(
+      "Blocks catastrophic shell commands before they run.",
+    );
+    await expect(page.locator(".doc-head .doc-desc")).toContainText(
+      "A PreToolUse hook that blocks catastrophic Bash commands before they run",
+    );
+    await page.goto("/hook/git-guard/");
+    await expect(page.locator(".doc-head .doc-desc")).toHaveCount(0);
+    await expect(page.locator(".doc-head .lede")).toContainText("Use when");
+  });
+
   test("an item named in another item's text links to it", async ({ page }) => {
     // lit-review-synthesis mentions `paper-reader`, a skill.
     const reader = data.items.find((i) => i.name === "paper-reader");

@@ -59,6 +59,7 @@
             <h1><code>command-guard</code></h1>
             
             <p class="lede">Blocks catastrophic shell commands before they run.</p>
+            <p class="doc-desc">A PreToolUse hook that blocks catastrophic Bash commands before they run (recursive force deletes of root or home, fork bombs, writing to raw disk devices, recursive chmod 777 on root, force-pushes to main or master) with a clear reason. Tests the command as one string; smart-approve is the superset that also decomposes compound chains and is the one bundled in the security-hooks plugin. Use when a minimal, auditable safety net is enough.</p>
             
           </header>
           <div class="doc-layout">
