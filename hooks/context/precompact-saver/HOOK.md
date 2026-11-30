@@ -23,7 +23,7 @@ After `npx shadcn@latest add KhaledSaeed18/dotclaude/precompact-saver`, both lan
 
 ## Activate it (required manual step)
 
-Add this to `.claude/settings.json` (project) or `~/.claude/settings.json` (global):
+**This project only.** Add this to `.claude/settings.json`:
 
 ```json
 {
@@ -42,7 +42,13 @@ Add this to `.claude/settings.json` (project) or `~/.claude/settings.json` (glob
 }
 ```
 
-Installing the `precompact-saver` plugin from the dotclaude marketplace wires this automatically.
+**Every project.** Copy the folder to `~/.claude/hooks/precompact-saver/` and add the same block to `~/.claude/settings.json`, with the command pointing there:
+
+```json
+"command": "node \"$HOME/.claude/hooks/precompact-saver/precompact-saver.mjs\""
+```
+
+Installing the `precompact-saver` plugin wires this up for you in every project, with nothing to copy.
 
 ## Output
 

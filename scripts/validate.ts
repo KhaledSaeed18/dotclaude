@@ -372,6 +372,18 @@ function main(): void {
           );
         }
       }
+      // A hook command that points at $CLAUDE_PROJECT_DIR/.claude/hooks/ only
+      // exists in the project the files were copied into, so offering the
+      // global settings file without the $HOME variant silently disables the
+      // hook everywhere else.
+      if (ct.manifest === "HOOK.md") {
+        const text = readFileSync(join(folder, ct.manifest), "utf8");
+        if (text.includes("~/.claude/settings.json") && !text.includes("$HOME/.claude/hooks/")) {
+          errors.push(
+            `${label}: HOOK.md offers a global (~/.claude/settings.json) install but its command only works per project; add the $HOME/.claude/hooks/ variant`,
+          );
+        }
+      }
       checkAttribution(parsedFile.content, label, errors);
       for (const name of collectXrefs(parsedFile.content)) xrefs.push({ label, name });
 

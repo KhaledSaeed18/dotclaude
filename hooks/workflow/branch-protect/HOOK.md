@@ -20,7 +20,7 @@ It says this once per session per branch (tracked by a marker in the temp direct
 
 ## Activate it (required manual step)
 
-Add this to `.claude/settings.json` (project) or `~/.claude/settings.json` (global):
+**This project only.** Add this to `.claude/settings.json`:
 
 ```json
 {
@@ -39,7 +39,13 @@ Add this to `.claude/settings.json` (project) or `~/.claude/settings.json` (glob
 }
 ```
 
-Installing the `workflow-hooks` plugin from the dotclaude marketplace wires this automatically.
+**Every project.** Copy the folder to `~/.claude/hooks/branch-protect/` and add the same block to `~/.claude/settings.json`, with the command pointing there:
+
+```json
+"command": "node \"$HOME/.claude/hooks/branch-protect/branch-protect.mjs\""
+```
+
+Installing the `workflow-hooks` plugin wires this up for you in every project, with nothing to copy.
 
 ## Verify it
 

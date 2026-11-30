@@ -22,7 +22,7 @@ A Claude Code hook that makes the first level of `citation-verifier` continuous.
 
 ## Activate it (required manual step)
 
-Add this to `.claude/settings.json` (project) or `~/.claude/settings.json` (global):
+**This project only.** Add this to `.claude/settings.json`:
 
 ```json
 {
@@ -42,7 +42,13 @@ Add this to `.claude/settings.json` (project) or `~/.claude/settings.json` (glob
 }
 ```
 
-Installing the `thesis` plugin from the dotclaude marketplace wires this automatically.
+**Every project.** Copy the folder to `~/.claude/hooks/citation-guard/` and add the same block to `~/.claude/settings.json`, with the command pointing there:
+
+```json
+"command": "node \"$HOME/.claude/hooks/citation-guard/citation-guard.mjs\""
+```
+
+Installing the `thesis` plugin wires this up for you in every project, with nothing to copy.
 
 ## Verify it
 

@@ -25,7 +25,7 @@ Output is emitted as `additionalContext`, so it enters Claude's context without 
 
 ## Activate it (required manual step)
 
-Add this to `.claude/settings.json` (project) or `~/.claude/settings.json` (global):
+**This project only.** Add this to `.claude/settings.json`:
 
 ```json
 {
@@ -44,7 +44,15 @@ Add this to `.claude/settings.json` (project) or `~/.claude/settings.json` (glob
 }
 ```
 
-Installing the `workflow-hooks` plugin from the dotclaude marketplace wires this automatically.
+**Every project.** Copy the folder to `~/.claude/hooks/session-context/` and add the same block to `~/.claude/settings.json`, with the command pointing there:
+
+```json
+"command": "node \"$HOME/.claude/hooks/session-context/session-context.mjs\""
+```
+
+Installing the `workflow-hooks` plugin wires this up for you in every project, with nothing to copy.
+
+Settings in `.claude/dotclaude.json` are still read from each project, not from your home directory.
 
 ## Verify it
 

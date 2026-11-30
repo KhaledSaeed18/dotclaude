@@ -108,7 +108,8 @@
 </tbody></table>
 <p>After <code>npx shadcn@latest add KhaledSaeed18/dotclaude/tool-call-logger</code>, both land in <code>.claude/hooks/tool-call-logger/</code>.</p>
 <h3 id="activate-it-required-manual-step">Activate it (required manual step)</h3>
-<p>The installer copies the files but <strong>cannot</strong> edit your <code>settings.json</code>, hooks are configuration, not loadable files, so you wire it up once by hand. Add this to <code>.claude/settings.json</code> (project), or <code>~/.claude/settings.json</code> (global):</p>
+<p>The installer copies the files but <strong>cannot</strong> edit your <code>settings.json</code>, hooks are configuration, not loadable files, so you wire it up once by hand.</p>
+<p><strong>This project only.</strong> Add this to <code>.claude/settings.json</code>:</p>
 <pre><code class="language-json">{
   &quot;hooks&quot;: {
     &quot;PostToolUse&quot;: [
@@ -125,9 +126,13 @@
   }
 }
 </code></pre>
+<p><strong>Every project.</strong> Copy the folder to <code>~/.claude/hooks/tool-call-logger/</code> and add the same block to <code>~/.claude/settings.json</code>, with the command pointing there:</p>
+<pre><code class="language-json">&quot;command&quot;: &quot;node \&quot;$HOME/.claude/hooks/tool-call-logger/log-tool-calls.mjs\&quot;&quot;
+</code></pre>
+<p>Installing the <code>tool-call-logger</code> plugin wires this up for you in every project, with nothing to copy.</p>
 <ul>
 <li><code>matcher: &quot;*&quot;</code> logs every tool. Narrow it to specific tools with a regex, e.g. <code>&quot;Edit|Write|Bash&quot;</code>.</li>
-<li><code>$CLAUDE_PROJECT_DIR</code> is set by Claude Code to the project root, so the path resolves no matter the working directory. If you installed the script globally under <code>~/.claude/</code>, point the command there instead.</li>
+<li><code>$CLAUDE_PROJECT_DIR</code> is set by Claude Code to the project root, so the path resolves no matter the working directory.</li>
 <li><strong><code>PostToolUse</code></strong> captures the tool input <strong>and</strong> its response. To log the <em>intent</em> before a tool runs (no response yet), add the same block under <strong><code>PreToolUse</code></strong>: the script handles both events. Wiring both gives you a before/after trail.</li>
 </ul>
 <p>Run <code>/hooks</code> in Claude Code (or restart the session) to load the change. For safety, Claude Code captures a snapshot of hooks at startup, so external edits aren&#39;t applied mid-session until you review them via <code>/hooks</code>.</p>

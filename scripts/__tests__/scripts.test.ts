@@ -657,6 +657,35 @@ describe("validate", () => {
     expect(res.output).toContain("skills/util/s-two: reference/notes.md:1 contains an em dash");
   });
 
+  it("rejects a hook that offers a global install its command cannot satisfy", () => {
+    const perProject = 'node \\"$CLAUDE_PROJECT_DIR/.claude/hooks/h-one/h-one.mjs\\"';
+    const bad = makeFixture({
+      "hooks/util/h-one/HOOK.md": manifest(
+        { name: "h-one", description: "A hook. Use when needed." },
+        `Add this to \`~/.claude/settings.json\` (global): ${perProject}\n`,
+      ),
+      "hooks/util/h-one/h-one.mjs": "process.exit(0);\n",
+    });
+    runGen(bad);
+    const res = runValidate(bad);
+    expect(res.status).not.toBe(0);
+    expect(res.output).toContain(
+      "hooks/util/h-one: HOOK.md offers a global (~/.claude/settings.json) install",
+    );
+
+    const good = makeFixture({
+      "hooks/util/h-one/HOOK.md": manifest(
+        { name: "h-one", description: "A hook. Use when needed." },
+        `Add this to \`~/.claude/settings.json\` (global): node \\"$HOME/.claude/hooks/h-one/h-one.mjs\\"\n`,
+      ),
+      "hooks/util/h-one/h-one.mjs": "process.exit(0);\n",
+    });
+    runGen(good);
+    const ok = runValidate(good);
+    expect(ok.output).not.toContain("offers a global");
+    expect(ok.status).toBe(0);
+  });
+
   it("requires a source URL and a permissive licence in an Attribution section", () => {
     const dir = makeFixture({
       "skills/util/s-one/SKILL.md": manifest(

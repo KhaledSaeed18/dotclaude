@@ -24,7 +24,7 @@ After `npx shadcn@latest add KhaledSaeed18/dotclaude/notify`, both land in `.cla
 
 ## Activate it (required manual step)
 
-Add this to `.claude/settings.json` (project) or `~/.claude/settings.json` (global):
+**This project only.** Add this to `.claude/settings.json`:
 
 ```json
 {
@@ -43,7 +43,13 @@ Add this to `.claude/settings.json` (project) or `~/.claude/settings.json` (glob
 }
 ```
 
-Installing the `notify` plugin from the dotclaude marketplace wires this automatically.
+**Every project.** Copy the folder to `~/.claude/hooks/notify/` and add the same block to `~/.claude/settings.json`, with the command pointing there:
+
+```json
+"command": "node \"$HOME/.claude/hooks/notify/notify.mjs\""
+```
+
+Installing the `notify` plugin wires this up for you in every project, with nothing to copy.
 
 ## Verify it
 

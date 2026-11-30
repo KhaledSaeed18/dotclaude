@@ -54,7 +54,7 @@ After `npx shadcn@latest add KhaledSaeed18/dotclaude/sensitive-file-guard`, both
 
 ## Activate it (required manual step)
 
-Add this to `.claude/settings.json` (project), or `~/.claude/settings.json` (global):
+**This project only.** Add this to `.claude/settings.json`:
 
 ```json
 {
@@ -73,6 +73,14 @@ Add this to `.claude/settings.json` (project), or `~/.claude/settings.json` (glo
   }
 }
 ```
+
+**Every project.** Copy the folder to `~/.claude/hooks/sensitive-file-guard/` and add the same block to `~/.claude/settings.json`, with the command pointing there:
+
+```json
+"command": "node \"$HOME/.claude/hooks/sensitive-file-guard/sensitive-file-guard.mjs\""
+```
+
+Installing the `security-hooks` plugin wires this up for you in every project, with nothing to copy.
 
 The `matcher: ".*"` ensures the hook runs for Read, Edit, Write, and Bash. The script only acts on those four tools; anything else exits `0` immediately.
 

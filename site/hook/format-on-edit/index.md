@@ -24,7 +24,7 @@ After `npx shadcn@latest add KhaledSaeed18/dotclaude/format-on-edit`, both land 
 
 ## Activate it (required manual step)
 
-Add this to `.claude/settings.json` (project) or `~/.claude/settings.json` (global):
+**This project only.** Add this to `.claude/settings.json`:
 
 ```json
 {
@@ -44,7 +44,13 @@ Add this to `.claude/settings.json` (project) or `~/.claude/settings.json` (glob
 }
 ```
 
-Installing the `format-on-edit` plugin from the dotclaude marketplace wires this automatically.
+**Every project.** Copy the folder to `~/.claude/hooks/format-on-edit/` and add the same block to `~/.claude/settings.json`, with the command pointing there:
+
+```json
+"command": "node \"$HOME/.claude/hooks/format-on-edit/format-on-edit.mjs\""
+```
+
+Installing the `format-on-edit` plugin wires this up for you in every project, with nothing to copy.
 
 ## Verify it
 

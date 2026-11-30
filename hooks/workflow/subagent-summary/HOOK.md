@@ -26,7 +26,7 @@ Add the log file to `.gitignore`. It is created on first use and stays inside th
 
 ## Activate it (required manual step)
 
-Add this to `.claude/settings.json` (project) or `~/.claude/settings.json` (global):
+**This project only.** Add this to `.claude/settings.json`:
 
 ```json
 {
@@ -45,7 +45,13 @@ Add this to `.claude/settings.json` (project) or `~/.claude/settings.json` (glob
 }
 ```
 
-Installing the `workflow-hooks` plugin from the dotclaude marketplace wires this automatically.
+**Every project.** Copy the folder to `~/.claude/hooks/subagent-summary/` and add the same block to `~/.claude/settings.json`, with the command pointing there:
+
+```json
+"command": "node \"$HOME/.claude/hooks/subagent-summary/subagent-summary.mjs\""
+```
+
+Installing the `workflow-hooks` plugin wires this up for you in every project, with nothing to copy.
 
 ## Verify it
 

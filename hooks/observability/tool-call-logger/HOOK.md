@@ -22,7 +22,9 @@ After `npx shadcn@latest add KhaledSaeed18/dotclaude/tool-call-logger`, both lan
 
 ## Activate it (required manual step)
 
-The installer copies the files but **cannot** edit your `settings.json`, hooks are configuration, not loadable files, so you wire it up once by hand. Add this to `.claude/settings.json` (project), or `~/.claude/settings.json` (global):
+The installer copies the files but **cannot** edit your `settings.json`, hooks are configuration, not loadable files, so you wire it up once by hand.
+
+**This project only.** Add this to `.claude/settings.json`:
 
 ```json
 {
@@ -42,8 +44,16 @@ The installer copies the files but **cannot** edit your `settings.json`, hooks a
 }
 ```
 
+**Every project.** Copy the folder to `~/.claude/hooks/tool-call-logger/` and add the same block to `~/.claude/settings.json`, with the command pointing there:
+
+```json
+"command": "node \"$HOME/.claude/hooks/tool-call-logger/log-tool-calls.mjs\""
+```
+
+Installing the `tool-call-logger` plugin wires this up for you in every project, with nothing to copy.
+
 - `matcher: "*"` logs every tool. Narrow it to specific tools with a regex, e.g. `"Edit|Write|Bash"`.
-- `$CLAUDE_PROJECT_DIR` is set by Claude Code to the project root, so the path resolves no matter the working directory. If you installed the script globally under `~/.claude/`, point the command there instead.
+- `$CLAUDE_PROJECT_DIR` is set by Claude Code to the project root, so the path resolves no matter the working directory.
 - **`PostToolUse`** captures the tool input **and** its response. To log the *intent* before a tool runs (no response yet), add the same block under **`PreToolUse`**: the script handles both events. Wiring both gives you a before/after trail.
 
 Run `/hooks` in Claude Code (or restart the session) to load the change. For safety, Claude Code captures a snapshot of hooks at startup, so external edits aren't applied mid-session until you review them via `/hooks`.

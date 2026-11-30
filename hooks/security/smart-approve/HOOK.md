@@ -5,10 +5,12 @@ description: A PreToolUse hook that splits compound Bash commands (&&, ||, ;, |,
 
 # smart-approve
 
+Despite the name, this hook never approves anything: it exits `0` (no opinion, so the normal permission flow decides) or `2` (block). The name refers to letting the safe parts of a compound command through while blocking the dangerous piece.
+
 A Claude Code hook that checks every Bash command twice: once as the full string, and once split into its component pieces. The split pass gives each rule a clean token boundary to match against, so a dangerous operation cannot hide inside command substitution or a subshell; the full-string pass catches patterns that span a chain operator, like `curl … | sh`.
 
 - **Closes the wrapped-command gap.** `command-guard` tests the full string with unanchored rules, so plain chaining (`git status && rm -rf ~`) is already caught there, that was never the gap. The gap is syntax that breaks a rule's end-of-token terminator: `echo $(rm -rf /)`, `` echo `chmod -R 777 /` ``, `(rm -rf /)`, `if true; then rm -rf /; fi`. All four pass `command-guard` and are blocked here, because decomposition hands each rule an isolated sub-command to match.
-- **The same deny list as `command-guard`, rule for rule.** All eight rules are identical, including the `curl | sh` and `wget | sh` remote-execution patterns. The protection this hook adds comes entirely from *where* the rules are applied, not from extra rules. A parity table in the test suite fails if the two ever drift apart.
+- **The same deny list as `command-guard`, rule for rule.** All nine regex rules are identical, including the `curl | sh` and `wget | sh` remote-execution patterns. The protection this hook adds comes entirely from *where* the rules are applied, not from extra rules. A parity table in the test suite fails if the two ever drift apart.
 - **Fails open.** Any error in the hook exits `0`, so it can never break a legitimate command.
 - **Zero dependencies.** Node standard library only (`node >= 18`).
 
@@ -44,7 +46,7 @@ After `npx shadcn@latest add KhaledSaeed18/dotclaude/smart-approve`, both land i
 
 ## Activate it (required manual step)
 
-Add this to `.claude/settings.json` (project), or `~/.claude/settings.json` (global):
+**This project only.** Add this to `.claude/settings.json`:
 
 ```json
 {
@@ -63,6 +65,14 @@ Add this to `.claude/settings.json` (project), or `~/.claude/settings.json` (glo
   }
 }
 ```
+
+**Every project.** Copy the folder to `~/.claude/hooks/smart-approve/` and add the same block to `~/.claude/settings.json`, with the command pointing there:
+
+```json
+"command": "node \"$HOME/.claude/hooks/smart-approve/smart-approve.mjs\""
+```
+
+Installing the `security-hooks` plugin wires this up for you in every project, with nothing to copy.
 
 ## Replace or run alongside command-guard
 

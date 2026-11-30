@@ -22,7 +22,7 @@ A Claude Code hook that turns the `verify-completion` discipline into a mechanis
 
 ## Activate it (required manual step)
 
-Add this to `.claude/settings.json` (project) or `~/.claude/settings.json` (global):
+**This project only.** Add this to `.claude/settings.json`:
 
 ```json
 {
@@ -42,9 +42,17 @@ Add this to `.claude/settings.json` (project) or `~/.claude/settings.json` (glob
 }
 ```
 
-The `timeout` (seconds) must exceed the hook's own cap, or Claude Code kills the hook first and the gate silently passes.
+**Every project.** Copy the folder to `~/.claude/hooks/stop-gate/` and add the same block to `~/.claude/settings.json`, with the command pointing there:
 
-Installing the `workflow-hooks` plugin from the dotclaude marketplace wires this automatically.
+```json
+"command": "node \"$HOME/.claude/hooks/stop-gate/stop-gate.mjs\""
+```
+
+Installing the `workflow-hooks` plugin wires this up for you in every project, with nothing to copy.
+
+Settings in `.claude/dotclaude.json` are still read from each project, not from your home directory.
+
+The `timeout` (seconds) must exceed the hook's own cap, or Claude Code kills the hook first and the gate silently passes.
 
 ## Verify it
 

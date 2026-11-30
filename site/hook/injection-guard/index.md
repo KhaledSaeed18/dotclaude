@@ -35,7 +35,7 @@ After `npx shadcn@latest add KhaledSaeed18/dotclaude/injection-guard`, both land
 
 ## Activate it (required manual step)
 
-Add this to `.claude/settings.json` (project), or `~/.claude/settings.json` (global):
+**This project only.** Add this to `.claude/settings.json`:
 
 ```json
 {
@@ -53,6 +53,14 @@ Add this to `.claude/settings.json` (project), or `~/.claude/settings.json` (glo
   }
 }
 ```
+
+**Every project.** Copy the folder to `~/.claude/hooks/injection-guard/` and add the same block to `~/.claude/settings.json`, with the command pointing there:
+
+```json
+"command": "node \"$HOME/.claude/hooks/injection-guard/injection-guard.mjs\""
+```
+
+Installing the `security-hooks` plugin wires this up for you in every project, with nothing to copy.
 
 `UserPromptSubmit` hooks have no `matcher` field; they fire for every submitted prompt.
 
