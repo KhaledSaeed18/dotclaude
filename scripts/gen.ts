@@ -273,7 +273,7 @@ const PLUGINS: readonly PluginDef[] = [
   },
   {
     name: "security",
-    version: "1.1.0",
+    version: "1.1.1",
     description:
       "Security review toolkit: OWASP-aligned code review, dependency and secret auditing skills, a security-auditor agent, and a full-codebase /security-audit command.",
     category: "security",
@@ -468,6 +468,7 @@ const FrontmatterSchema = z.object({
   name: z.string(),
   description: z.string(),
   title: z.string().optional(),
+  summary: z.string().optional(),
 });
 type Frontmatter = z.infer<typeof FrontmatterSchema>;
 
@@ -737,6 +738,8 @@ interface SiteItem {
   type: string;
   category: string;
   title: string;
+  /** One plain sentence for people; absent until the item has one. */
+  summary?: string;
   description: string;
   /** Repo path of the item folder, e.g. `skills/productivity/handoff`. */
   path: string;
@@ -1158,7 +1161,7 @@ function buildLlmsTxt(model: SiteModel): string {
     for (const item of items) {
       const plugins = item.plugins.length > 0 ? ` Plugins: ${item.plugins.join(", ")}.` : "";
       lines.push(
-        `- [${item.name}](${registry.site}/${item.key}/) (${item.category}): ${item.description}${plugins} Source: ${item.docs}`,
+        `- [${item.name}](${registry.site}/${item.key}/) (${item.category}): ${item.summary ?? item.description}${plugins} Source: ${item.docs}`,
       );
     }
     lines.push("");
@@ -1374,6 +1377,7 @@ function generate(): GeneratedFile[] {
         type: registryItem.meta.type,
         category: item.category,
         title: registryItem.title,
+        ...(fm.summary ? { summary: fm.summary.replace(/\s+/g, " ").trim() } : {}),
         description: registryItem.description,
         path: toPosix(itemDir),
         docs: registryItem.docs,

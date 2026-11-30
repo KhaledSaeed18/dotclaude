@@ -512,6 +512,57 @@ describe("validate", () => {
     expect(runValidate(dir).status).toBe(0);
   });
 
+  describe("summary", () => {
+    const withSummary = (summary: string): string =>
+      makeFixture({
+        "skills/util/my-skill/SKILL.md": manifest({
+          name: "my-skill",
+          description: "A skill. Use when testing.",
+          summary: JSON.stringify(summary),
+        }),
+      });
+
+    it("accepts a well-formed summary", () => {
+      const dir = withSummary("Checks a registry entry before it is published.");
+      expect(runGen(dir).status).toBe(0);
+      expect(runValidate(dir).status).toBe(0);
+    });
+
+    it.each([
+      ["a summary that is too short", "Checks things.", "characters; write between 40 and 150"],
+      [
+        "a summary that is too long",
+        `Checks a registry entry before it is published, ${"and keeps going ".repeat(10)}.`,
+        "characters; write between 40 and 150",
+      ],
+      [
+        "a summary without a full stop",
+        "Checks a registry entry before it is published",
+        "single sentence ending in a full stop",
+      ],
+      [
+        "a summary with two sentences",
+        "Checks a registry entry. Then it publishes the entry for you.",
+        "single sentence ending in a full stop",
+      ],
+      [
+        "a summary that starts with Use when",
+        "Use when you need to check a registry entry before publishing.",
+        'not start with "Use when"',
+      ],
+      [
+        "a summary that starts with the item name",
+        "my-skill checks a registry entry before it is published.",
+        "must not start with the item name",
+      ],
+    ])("rejects %s", (_label, summary, message) => {
+      const result = runValidate(withSummary(summary));
+      expect(result.status).not.toBe(0);
+      expect(result.output).toContain("skills/util/my-skill: summary");
+      expect(result.output).toContain(message);
+    });
+  });
+
   it("reports unparseable YAML frontmatter with the file and a hint", () => {
     const dir = makeFixture({
       "skills/util/s-one/SKILL.md": manifest({
@@ -808,6 +859,17 @@ describe("new", () => {
     const reg = read(dir, "agents/research/sample-agent/registry.json");
     expect(reg).toContain('"target": ".claude/agents/sample-agent.md"');
     expect(read(dir, "README.md")).toContain("add KhaledSaeed18/dotclaude/sample-agent");
+  });
+
+  it("scaffolds a summary placeholder that validate rejects until it is written", () => {
+    const dir = makeFixture({});
+
+    expect(runNew(dir, baseArgs()).status).toBe(0);
+    expect(read(dir, "agents/research/sample-agent/AGENT.md")).toContain("summary: ");
+
+    const validated = runValidate(dir);
+    expect(validated.status).not.toBe(0);
+    expect(validated.output).toContain("summary still contains a <TODO:> scaffold marker");
   });
 
   it("writes only the manifest with --no-gen", () => {

@@ -53,6 +53,7 @@ export interface PageItem {
   type: string;
   category: string;
   title: string;
+  summary?: string;
   description: string;
   path: string;
   docs: string;
@@ -425,7 +426,7 @@ function itemList(site: string, items: PageItem[]): string {
   return `<ul class="doc-list">${items
     .map(
       (item) =>
-        `<li data-type="${item.type}"><span class="dot" aria-hidden="true"></span><a href="${escapeAttr(itemUrl(site, item))}">${escapeHtml(item.name)}</a><span class="desc">${escapeHtml(metaDescription(item.description))}</span></li>`,
+        `<li data-type="${item.type}"><span class="dot" aria-hidden="true"></span><a href="${escapeAttr(itemUrl(site, item))}">${escapeHtml(item.name)}</a><span class="desc">${escapeHtml(item.summary ?? metaDescription(item.description))}</span></li>`,
     )
     .join("")}</ul>`;
 }
@@ -457,8 +458,9 @@ function buildItemPage(model: PageModel, item: PageItem, source: PageSource): st
   const type = typeOf(model, item.type);
   const url = itemUrl(registry.site, item);
   const blobBase = `${registry.homepage}/blob/main/${item.path}`;
-  const title = `${item.name}: ${type.noun} for Claude Code | ${registry.name}`;
-  const description = metaDescription(item.description);
+  const showTitle = item.title.toLowerCase() !== item.name.replace(/-/g, " ").toLowerCase();
+  const title = `${showTitle ? item.title : item.name}: ${type.noun} for Claude Code | ${registry.name}`;
+  const description = item.summary ?? metaDescription(item.description);
   const shadcn = `npx shadcn@latest add ${registry.owner}/${item.name}`;
   const plugins = item.plugins
     .map((name) => model.plugins.find((p) => p.name === name))
@@ -469,7 +471,6 @@ function buildItemPage(model: PageModel, item: PageItem, source: PageSource): st
     .join("");
   const body = renderMarkdown(source.body, blobBase);
   const headings = headingsOf(body);
-  const showTitle = item.title.toLowerCase() !== item.name.replace(/-/g, " ").toLowerCase();
 
   const pluginWay =
     plugins.length > 0
@@ -538,7 +539,7 @@ function buildItemPage(model: PageModel, item: PageItem, source: PageSource): st
             <p class="doc-kind"><span class="pill" data-type="${item.type}"><span class="dot" aria-hidden="true"></span>${escapeHtml(type.noun)}</span> <span>in <a href="/?category=${encodeURIComponent(item.category)}">${escapeHtml(item.category)}</a></span></p>
             <h1><code>${escapeHtml(item.name)}</code></h1>
             ${showTitle ? `<p class="doc-title">${escapeHtml(item.title)}</p>` : ""}
-            <p class="lede">${escapeHtml(item.description)}</p>
+            <p class="lede">${escapeHtml(item.summary ?? item.description)}</p>
             ${facts ? `<dl class="doc-facts">${facts}</dl>` : ""}
           </header>
           <div class="doc-layout">
@@ -590,7 +591,7 @@ ${body}
       name: item.name,
       alternateName: item.title,
       headline: `${item.name}: a Claude Code ${type.noun.toLowerCase()}`,
-      description: item.description,
+      description: item.summary ?? item.description,
       codeRepository: item.docs,
       programmingLanguage: "Markdown",
       runtimePlatform: "Claude Code",

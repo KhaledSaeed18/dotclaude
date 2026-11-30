@@ -54,11 +54,15 @@ function yamlScalar(value: string): string {
   return risky ? JSON.stringify(value) : value;
 }
 
-/** The shared `name` / optional `title` / `description` frontmatter head. */
+/** The shared `name` / optional `title` / `description` / `summary` frontmatter head. */
 function head(fields: ManifestFields, extra: string[] = []): string {
   const lines = [`name: ${fields.name}`];
   if (fields.title) lines.push(`title: ${yamlScalar(fields.title)}`);
-  lines.push(`description: ${yamlScalar(fields.description)}`, ...extra);
+  lines.push(
+    `description: ${yamlScalar(fields.description)}`,
+    `summary: ${JSON.stringify("<TODO: one plain sentence for people, 40-150 chars>")}`,
+    ...extra,
+  );
   return ["---", ...lines, "---"].join("\n");
 }
 

@@ -91,7 +91,7 @@
     },
     {
       "name": "security",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "source": "./.claude-plugin/plugins/security",
       "description": "Security review toolkit: OWASP-aligned code review, dependency and secret auditing skills, a security-auditor agent, and a full-codebase /security-audit command.",
       "author": {

@@ -40,8 +40,8 @@
     "hash": "bb29d2ef840a7c7fa06ac695958ed48a54177cef189f0cde519677f101f08a23"
   },
   "security": {
-    "version": "1.1.0",
-    "hash": "5e2168362594046a5b81af1e542b4f3d55e92cb6d8fd89c0c891a1e61639c321"
+    "version": "1.1.1",
+    "hash": "66aab11b1baf5ab2cc6cf22abf115b451a32630bc5b3b6935d5ebb042ecd34c1"
   },
   "security-hooks": {
     "version": "1.1.3",

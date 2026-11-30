@@ -1,6 +1,7 @@
 ---
 name: command-guard
 description: A PreToolUse hook that blocks catastrophic Bash commands before they run (recursive force deletes of root or home, fork bombs, writing to raw disk devices, recursive chmod 777 on root, force-pushes to main or master) with a clear reason. Tests the command as one string; smart-approve is the superset that also decomposes compound chains and is the one bundled in the security-hooks plugin. Use when a minimal, auditable safety net is enough.
+summary: Blocks catastrophic shell commands before they run.
 ---
 
 # command-guard

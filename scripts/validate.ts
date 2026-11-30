@@ -65,6 +65,7 @@ const baseFrontmatter = z.object({
   name: z.string(),
   description: z.string(),
   title: z.string().optional(),
+  summary: z.string().optional(),
 });
 
 const skillFrontmatter = baseFrontmatter
@@ -122,6 +123,32 @@ interface ParsedFrontmatter {
   name: string;
   description: string;
   title?: string;
+  summary?: string;
+}
+
+const SUMMARY_MIN = 40;
+const SUMMARY_MAX = 150;
+
+/** Rules for the human-facing one-line summary; returns one message per breach. */
+function summaryProblems(summary: string, name: string): string[] {
+  const text = summary.trim();
+  const problems: string[] = [];
+  if (text.length < SUMMARY_MIN || text.length > SUMMARY_MAX) {
+    problems.push(
+      `summary is ${text.length} characters; write between ${SUMMARY_MIN} and ${SUMMARY_MAX}`,
+    );
+  }
+  if (!text.endsWith(".") || /[.!?]\s+\S/.test(text)) {
+    problems.push("summary must be a single sentence ending in a full stop");
+  }
+  if (/^use when\b/i.test(text)) {
+    problems.push('summary must say what the item does, not start with "Use when"');
+  }
+  const first = text.match(/^[\w-]+/)?.[0]?.toLowerCase();
+  if (first === name.toLowerCase()) {
+    problems.push("summary must not start with the item name");
+  }
+  return problems;
 }
 
 const RegistryChunkSchema = z.object({
@@ -345,6 +372,14 @@ function main(): void {
 
       if (fm.name.trim() === "") errors.push(`${label}: empty name`);
       if (fm.description.trim() === "") errors.push(`${label}: empty description`);
+      if (fm.summary !== undefined) {
+        for (const problem of summaryProblems(fm.summary, item.name)) {
+          errors.push(`${label}: ${problem}`);
+        }
+        if (fm.summary.includes("<TODO:")) {
+          errors.push(`${label}: summary still contains a <TODO:> scaffold marker`);
+        }
+      }
       if (parsedFile.content.includes("<TODO:")) {
         errors.push(`${label}: manifest still contains a <TODO:> scaffold marker`);
       }
