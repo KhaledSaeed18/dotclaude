@@ -123,7 +123,7 @@ Commit messages follow [Conventional Commits](https://www.conventionalcommits.or
 
 Three workflows run on every pull request:
 
-- **pages** ([.github/workflows/pages.yml](.github/workflows/pages.yml)): deploys `site/` to GitHub Pages at [dotclaude.khaledsaeed.tech](https://dotclaude.khaledsaeed.tech) on pushes to `main` that touch `site/`. The site is static with no build step; it renders the generated `site/data.json`, so an item change reaches the site on the next merge with no site edits. Preview locally with `python3 -m http.server 4173 --directory site`.
+- **pages** ([.github/workflows/pages.yml](.github/workflows/pages.yml)): deploys `site/` to GitHub Pages at [dotclaude.khaledsaeed.tech](https://dotclaude.khaledsaeed.tech) after `validate` succeeds on a push to `main` (it waits for both the unit gate and the e2e job, and redeploys on every green push). The site is static with no build step; it renders the generated `site/data.json`, so an item change reaches the site on the next merge with no site edits. Preview locally with `python3 -m http.server 4173 --directory site`.
 - **validate** ([.github/workflows/validate.yml](.github/workflows/validate.yml)): typecheck, lint, test, `pnpm coverage` (90% floor), `gen:check`, registry validation, plugin-manifest validation, and the `pnpm smoke` install test.
 - **validate / site** (same workflow): the catalog site end to end with Playwright (`pnpm test:e2e`, specs in `e2e/`), on a desktop and a phone profile. Run it locally after any change under `site/` or to `scripts/site-pages.ts`; the first run needs `pnpm exec playwright install chromium`.
 - **security** ([.github/workflows/security.yml](.github/workflows/security.yml)): secret scanning and a dependency audit, plus a weekly scheduled run.
