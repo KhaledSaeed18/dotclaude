@@ -1,5 +1,7 @@
 name: validate
 
+# pages.yml deploys after this workflow succeeds; keep this name in sync with it.
+
 on:
   pull_request:
   push:
