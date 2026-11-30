@@ -65,7 +65,12 @@ const baseFrontmatter = z.object({
   name: z.string(),
   description: z.string(),
   title: z.string().optional(),
-  summary: z.string().optional(),
+  summary: z.string({
+    error: (issue) =>
+      issue.input === undefined
+        ? "missing summary; add one plain sentence (see CONTRIBUTING.md)"
+        : "summary must be a string",
+  }),
 });
 
 const skillFrontmatter = baseFrontmatter
@@ -123,7 +128,7 @@ interface ParsedFrontmatter {
   name: string;
   description: string;
   title?: string;
-  summary?: string;
+  summary: string;
 }
 
 const SUMMARY_MIN = 40;
@@ -372,13 +377,11 @@ function main(): void {
 
       if (fm.name.trim() === "") errors.push(`${label}: empty name`);
       if (fm.description.trim() === "") errors.push(`${label}: empty description`);
-      if (fm.summary !== undefined) {
-        for (const problem of summaryProblems(fm.summary, item.name)) {
-          errors.push(`${label}: ${problem}`);
-        }
-        if (fm.summary.includes("<TODO:")) {
-          errors.push(`${label}: summary still contains a <TODO:> scaffold marker`);
-        }
+      for (const problem of summaryProblems(fm.summary, item.name)) {
+        errors.push(`${label}: ${problem}`);
+      }
+      if (fm.summary.includes("<TODO:")) {
+        errors.push(`${label}: summary still contains a <TODO:> scaffold marker`);
       }
       if (parsedFile.content.includes("<TODO:")) {
         errors.push(`${label}: manifest still contains a <TODO:> scaffold marker`);

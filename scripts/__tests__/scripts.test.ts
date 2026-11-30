@@ -36,7 +36,12 @@ const DEFAULT_README = [
 
 /** Build a manifest string from a flat frontmatter map plus an optional body. */
 function manifest(frontmatter: Record<string, string>, body = "Body."): string {
-  const yaml = Object.entries(frontmatter)
+  // validate requires a summary; default a valid one unless the test sets its own.
+  const withSummary =
+    "summary" in frontmatter
+      ? frontmatter
+      : { ...frontmatter, summary: '"Does one small thing so the fixture tests have a summary."' };
+  const yaml = Object.entries(withSummary)
     .map(([key, value]) => `${key}: ${value}`)
     .join("\n");
   return `---\n${yaml}\n---\n\n${body}\n`;
@@ -382,6 +387,7 @@ describe("gen", () => {
       "skills/util/s-one/SKILL.md": manifest({
         name: "s-one",
         description: "Skill <one> & more.",
+        summary: '"Skill <one> & more."',
       }),
       "site/index.html": [
         "<head><!-- jsonld:start --><!-- jsonld:end --></head>",
@@ -526,6 +532,17 @@ describe("validate", () => {
       const dir = withSummary("Checks a registry entry before it is published.");
       expect(runGen(dir).status).toBe(0);
       expect(runValidate(dir).status).toBe(0);
+    });
+
+    it("rejects a manifest with no summary and names the field", () => {
+      const dir = makeFixture({
+        "skills/util/my-skill/SKILL.md":
+          "---\nname: my-skill\ndescription: A skill. Use when testing.\n---\n\nBody.\n",
+      });
+      const result = runValidate(dir);
+      expect(result.status).not.toBe(0);
+      expect(result.output).toContain("skills/util/my-skill: invalid frontmatter: summary");
+      expect(result.output).toContain("missing summary");
     });
 
     it.each([
@@ -704,7 +721,7 @@ describe("validate", () => {
     runGen(dir);
     const res = runValidate(dir);
     expect(res.status).not.toBe(0);
-    expect(res.output).toContain("skills/util/s-one: SKILL.md:7 contains an em dash");
+    expect(res.output).toContain("skills/util/s-one: SKILL.md:8 contains an em dash");
     expect(res.output).toContain("skills/util/s-two: reference/notes.md:1 contains an em dash");
   });
 
