@@ -20,14 +20,14 @@ One workflow, five jobs: classify what changed, lint the ops layer, run the qual
 
 | Stack | Template | Smoke test proves |
 | --- | --- | --- |
-| Next.js | [pipeline.nextjs.yml](./templates/pipeline.nextjs.yml) | healthy, non-root, both locales, auth redirect, headers, image optimizer, stop within 10 s |
-| Express and Prisma | [pipeline.express.yml](./templates/pipeline.express.yml) | migrations against a fresh Postgres, readiness probe, non-root, stop within 10 s, plus a schema and migration guard in the quality job |
+| Next.js | [pipeline.nextjs.yml](https://github.com/KhaledSaeed18/dotclaude/blob/main/skills/deployment/ghcr-coolify-pipeline/templates/pipeline.nextjs.yml) | healthy, non-root, both locales, auth redirect, headers, image optimizer, stop within 10 s |
+| Express and Prisma | [pipeline.express.yml](https://github.com/KhaledSaeed18/dotclaude/blob/main/skills/deployment/ghcr-coolify-pipeline/templates/pipeline.express.yml) | migrations against a fresh Postgres, readiness probe, non-root, stop within 10 s, plus a schema and migration guard in the quality job |
 
 Read the existing workflow for the gates it already runs (lint, typecheck, tests, coverage, unused-code checks, build) and keep every one of them in the quality job. Check `package.json` for `packageManager` and `.nvmrc` for the Node version; the setup actions read both, so pin them if missing. Decide which Playwright or end-to-end suites stay local: anything that provisions its own database and sibling services usually does, because a free plan shares a small minutes budget across repositories.
 
 ## Step 2: Adapt the change classifier
 
-The `changes` job decides `code` (anything the gates can judge) and `runtime` (anything that ends up in the image). Edit the two regexes to the repo's layout: source folders, config files, lockfiles, Dockerfile, entrypoint, probe and shutdown scripts count as runtime; tests and docs do not. A docs-only push then stops after one job. The anatomy of every job and the reason for each line is in [reference/pipeline-anatomy.md](./reference/pipeline-anatomy.md).
+The `changes` job decides `code` (anything the gates can judge) and `runtime` (anything that ends up in the image). Edit the two regexes to the repo's layout: source folders, config files, lockfiles, Dockerfile, entrypoint, probe and shutdown scripts count as runtime; tests and docs do not. A docs-only push then stops after one job. The anatomy of every job and the reason for each line is in [reference/pipeline-anatomy.md](https://github.com/KhaledSaeed18/dotclaude/blob/main/skills/deployment/ghcr-coolify-pipeline/reference/pipeline-anatomy.md).
 
 ## Step 3: Fill the variables and secrets
 

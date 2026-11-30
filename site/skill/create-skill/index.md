@@ -16,7 +16,7 @@ This repo's source layout is `skills/<category>/<name>/SKILL.md`. The **category
 - **The `SKILL.md` body is always loaded when the skill triggers**, so keep it lean. Push reference material, long tables, examples, and templates into companion files the agent reads on demand (progressive disclosure).
 - **`name` must be globally unique and equal the folder name**, kebab-case. Skills install to a flat `.claude/skills/<name>/`, so two skills can't share a name even across categories.
 - **Don't invent a category.** Reuse an existing folder unless a genuinely new family is justified (and then it's a deliberate decision, not a default).
-- **Match the house voice**: see [reference/voice-and-structure.md](./reference/voice-and-structure.md). No AI/co-author mentions anywhere.
+- **Match the house voice**: see [reference/voice-and-structure.md](https://github.com/KhaledSaeed18/dotclaude/blob/main/skills/engineering/create-skill/reference/voice-and-structure.md). No AI/co-author mentions anywhere.
 
 ## Step 1: Define the skill
 
@@ -41,18 +41,18 @@ Frontmatter is what Claude reads to decide *whether* to load the skill, so it's 
 
 - **`description`** is the trigger: write it third-person, lead with what the skill does, and end with an explicit **"Use when …"** clause covering the phrasings that should fire it. Be specific; vague descriptions misfire.
 
-Full field reference and good/bad examples: [reference/frontmatter.md](./reference/frontmatter.md).
+Full field reference and good/bad examples: [reference/frontmatter.md](https://github.com/KhaledSaeed18/dotclaude/blob/main/skills/engineering/create-skill/reference/frontmatter.md).
 
 ## Step 4: Write the SKILL.md body
 
-Start from [templates/SKILL.template.md](./templates/SKILL.template.md) and adapt. The established shape across this repo:
+Start from [templates/SKILL.template.md](https://github.com/KhaledSaeed18/dotclaude/blob/main/skills/engineering/create-skill/templates/SKILL.template.md) and adapt. The established shape across this repo:
 
 1. A one- or two-sentence framing of the job.
 2. A **Hard rules** section: the non-negotiables and safety gates, stated imperatively.
 3. Numbered **Steps**: the procedure, each step scannable, with the actual commands/decisions.
 4. A closing line on what to report/produce.
 
-Write in the second person to the agent, imperative and direct. Voice details, do/don't, and structural patterns: [reference/voice-and-structure.md](./reference/voice-and-structure.md).
+Write in the second person to the agent, imperative and direct. Voice details, do/don't, and structural patterns: [reference/voice-and-structure.md](https://github.com/KhaledSaeed18/dotclaude/blob/main/skills/engineering/create-skill/reference/voice-and-structure.md).
 
 ## Step 5: Split out companion files (when warranted)
 
@@ -65,7 +65,7 @@ skills/<category>/<name>/
 └── templates/<thing>.template.md
 ```
 
-`pnpm gen` bundles **every** file in the folder automatically (except `registry.json`) and installs it under `.claude/skills/<name>/<relpath>`. Link from `SKILL.md` like `[label](./reference/topic.md)`. When to split vs. inline: [reference/voice-and-structure.md](./reference/voice-and-structure.md).
+`pnpm gen` bundles **every** file in the folder automatically (except `registry.json`) and installs it under `.claude/skills/<name>/<relpath>`. Link from `SKILL.md` like `[label](./reference/topic.md)`. When to split vs. inline: [reference/voice-and-structure.md](https://github.com/KhaledSaeed18/dotclaude/blob/main/skills/engineering/create-skill/reference/voice-and-structure.md).
 
 ## Step 6: Regenerate and validate
 

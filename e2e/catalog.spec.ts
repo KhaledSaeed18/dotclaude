@@ -164,6 +164,32 @@ test.describe("catalog", () => {
   });
 });
 
+test.describe("filter counts and focus", () => {
+  test("plugin counts ignore the selected plugin", async ({ page }) => {
+    const [first, second] = data.plugins;
+    expect(first && second).toBeTruthy();
+    await page.goto("/");
+    await ready(page);
+    await page.locator("#filter-plugin").selectOption(first?.name ?? "");
+    const option = page.locator(`#filter-plugin option[value='${second?.name}']`);
+    await expect(option).toHaveText(`${second?.name} (${second?.items.length})`);
+  });
+
+  test("pressing a type button keeps keyboard focus on it", async ({ page }) => {
+    await page.goto("/");
+    await ready(page);
+    await page.locator("#filter-type button[data-value='hook']").focus();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#filter-type button[data-value='hook']")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(await page.evaluate(() => document.activeElement?.getAttribute("data-value"))).toBe(
+      "hook",
+    );
+  });
+});
+
 test.describe("legacy hash links", () => {
   test("an old item deep link opens the item's page", async ({ page }) => {
     const item = data.items[0];
@@ -210,6 +236,7 @@ test.describe("chrome", () => {
     const block = page.locator(".hero .command").first();
     await block.locator(".copy").click();
     await expect(block.locator(".copy")).toHaveText("Copied");
+    await expect(block.locator(".copy")).toHaveAttribute("aria-label", "Copied");
     const text = await page.evaluate(() => navigator.clipboard.readText());
     expect(text).toBe("/plugin marketplace add KhaledSaeed18/dotclaude");
   });
@@ -239,6 +266,14 @@ test.describe("chrome", () => {
     await expect(toggle).toHaveAttribute("aria-expanded", "true");
     await page.keyboard.press("Escape");
     await expect(page.locator("#site-nav")).toBeHidden();
+  });
+
+  test("the 404 page has a working menu and a labelled search", async ({ page, isMobile }) => {
+    await page.goto("/404.html");
+    await expect(page.getByLabel("Search the catalog")).toBeVisible();
+    test.skip(!isMobile, "the menu button only exists on narrow viewports");
+    await page.locator(".menu-toggle").click();
+    await expect(page.getByRole("link", { name: "Catalog" })).toBeVisible();
   });
 
   test("no page logs a console error", async ({ page }) => {

@@ -22,7 +22,7 @@ State the resolved framing back in one or two lines before you start burning sea
 
 ## Step 2: Pick the surfaces
 
-Open [docs/surfaces.md](./docs/surfaces.md) and assemble the check list: every **universal** surface, plus the **ecosystem** surfaces that match how this thing ships. Skip surfaces that cannot apply (no App Store check for a Python library) and say in the report that you skipped them and why.
+Open [docs/surfaces.md](https://github.com/KhaledSaeed18/dotclaude/blob/main/skills/research/project-name-check/docs/surfaces.md) and assemble the check list: every **universal** surface, plus the **ecosystem** surfaces that match how this thing ships. Skip surfaces that cannot apply (no App Store check for a Python library) and say in the report that you skipped them and why.
 
 Err toward including a surface when the project might plausibly expand there. A CLI that is npm-only today still wants the Homebrew and GitHub org check, because those are the ones that hurt to lose later.
 

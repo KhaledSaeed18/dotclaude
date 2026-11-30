@@ -8,7 +8,7 @@ Search the literature the way a librarian would: several databases, explicit sea
 
 ## Sources and how to query them
 
-All are free and need no API key. Use `curl -s` with a `User-Agent` header and a `mailto` where the API asks for one (OpenAlex and CrossRef give a faster "polite pool" with it). Read [reference/apis.md](reference/apis.md) for the exact endpoints, parameters, and the fields to keep.
+All are free and need no API key. Use `curl -s` with a `User-Agent` header and a `mailto` where the API asks for one (OpenAlex and CrossRef give a faster "polite pool" with it). Read [reference/apis.md](https://github.com/KhaledSaeed18/dotclaude/blob/main/skills/academic/literature-search/reference/apis.md) for the exact endpoints, parameters, and the fields to keep.
 
 | Source | Best for | Endpoint |
 | --- | --- | --- |

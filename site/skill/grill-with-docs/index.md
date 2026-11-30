@@ -100,7 +100,7 @@ When the user states how something works, check whether the code agrees. If you 
 
 ### Update CONTEXT.md inline
 
-When a term is resolved, update `CONTEXT.md` right away; don't batch. Use the format in [docs/CONTEXT-FORMAT.md](./docs/CONTEXT-FORMAT.md).
+When a term is resolved, update `CONTEXT.md` right away; don't batch. Use the format in [docs/CONTEXT-FORMAT.md](https://github.com/KhaledSaeed18/dotclaude/blob/main/skills/engineering/grill-with-docs/docs/CONTEXT-FORMAT.md).
 
 `CONTEXT.md` is a glossary and nothing else, totally devoid of implementation details, specs, or architecture notes.
 
@@ -112,7 +112,7 @@ Only offer to create an ADR when all three are true:
 2. **Surprising without context**: a future reader will wonder "why did they do it this way?"
 3. **Real trade-off**: there were genuine alternatives and you picked one for specific reasons.
 
-If any of the three is missing, skip the ADR. Use the format in [docs/ADR-FORMAT.md](./docs/ADR-FORMAT.md).
+If any of the three is missing, skip the ADR. Use the format in [docs/ADR-FORMAT.md](https://github.com/KhaledSaeed18/dotclaude/blob/main/skills/engineering/grill-with-docs/docs/ADR-FORMAT.md).
 
 ## Stop only when
 

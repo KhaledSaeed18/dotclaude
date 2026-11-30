@@ -20,7 +20,7 @@ Read the edge proxy's configuration (Traefik: `docker inspect coolify-proxy --fo
 
 ## Step 2: Front-end side (the BFF)
 
-In the Next.js proxy (or middleware), for `/api/*` requests: when the secret is configured, rewrite to the API origin with two added request headers, else return nothing and let `next.config` rewrites handle it. Server-side fetches (Server Components) add the same headers from `next/headers`. Snippets in [reference/snippets.md](./reference/snippets.md).
+In the Next.js proxy (or middleware), for `/api/*` requests: when the secret is configured, rewrite to the API origin with two added request headers, else return nothing and let `next.config` rewrites handle it. Server-side fetches (Server Components) add the same headers from `next/headers`. Snippets in [reference/snippets.md](https://github.com/KhaledSaeed18/dotclaude/blob/main/skills/deployment/proxy-client-address/reference/snippets.md).
 
 ## Step 3: API side
 

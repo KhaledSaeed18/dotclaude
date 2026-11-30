@@ -32,7 +32,7 @@ Coolify UI, the project's environment, **New resource**, **Docker Image**: image
 | Environment Variables | runtime variables only; mark secrets as such | build-time values are already in the image |
 | Rollback | nothing to set; this is where an earlier tag is redeployed | the rollback path |
 
-Coolify rejects shell operators (`&&`, `|`, `;`) in the health command, and the runtime image has no curl: the probe must be a plain binary call. Number inputs sometimes do not take a typed value; press Enter inside the field to submit, then reload and read it back. Full field notes and the API that moves the tag are in [reference/coolify-api.md](./reference/coolify-api.md).
+Coolify rejects shell operators (`&&`, `|`, `;`) in the health command, and the runtime image has no curl: the probe must be a plain binary call. Number inputs sometimes do not take a typed value; press Enter inside the field to submit, then reload and read it back. Full field notes and the API that moves the tag are in [reference/coolify-api.md](https://github.com/KhaledSaeed18/dotclaude/blob/main/skills/deployment/coolify-image-app/reference/coolify-api.md).
 
 ## Step 4: Deploy once by hand
 

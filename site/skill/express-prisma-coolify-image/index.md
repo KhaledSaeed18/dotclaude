@@ -30,10 +30,10 @@ List the runtime variables the app validates at boot (database URL, secrets, all
 
 | File | Purpose |
 | --- | --- |
-| [Dockerfile](./templates/Dockerfile) | `node:<major>-slim`, copies `node_modules`, `dist`, `prisma`, config and entrypoint; `USER node`; `HEALTHCHECK` on the probe |
-| [docker-entrypoint.sh](./templates/docker-entrypoint.sh) | `prisma migrate deploy` when migrations exist, then `exec node dist/server.js` |
-| [healthcheck.ts](./templates/healthcheck.ts) | compiled with the app; fetches the readiness route with a 4 s timeout |
-| [.dockerignore](./templates/dockerignore) | keeps sources, tests, docs and env files out; `node_modules` and `dist` deliberately stay in |
+| [Dockerfile](https://github.com/KhaledSaeed18/dotclaude/blob/main/skills/deployment/express-prisma-coolify-image/templates/Dockerfile) | `node:<major>-slim`, copies `node_modules`, `dist`, `prisma`, config and entrypoint; `USER node`; `HEALTHCHECK` on the probe |
+| [docker-entrypoint.sh](https://github.com/KhaledSaeed18/dotclaude/blob/main/skills/deployment/express-prisma-coolify-image/templates/docker-entrypoint.sh) | `prisma migrate deploy` when migrations exist, then `exec node dist/server.js` |
+| [healthcheck.ts](https://github.com/KhaledSaeed18/dotclaude/blob/main/skills/deployment/express-prisma-coolify-image/templates/healthcheck.ts) | compiled with the app; fetches the readiness route with a 4 s timeout |
+| [.dockerignore](https://github.com/KhaledSaeed18/dotclaude/blob/main/skills/deployment/express-prisma-coolify-image/templates/dockerignore) | keeps sources, tests, docs and env files out; `node_modules` and `dist` deliberately stay in |
 
 Readiness route: `GET <prefix>/health/ready` runs `SELECT 1` through Prisma and answers `{status: "ok", checks: {database: "up"}}` with 200, or 503. Liveness `GET <prefix>/health` answers without touching the database.
 

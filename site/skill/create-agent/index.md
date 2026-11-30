@@ -40,7 +40,7 @@ Current agent categories: `academic`, `engineering`, `research`, `review`, `secu
 
 ## Step 3: Write the frontmatter
 
-Required: `name`, `description`. The rest are optional but shape behavior, cost, and UI. Full field table and valid values: [reference/frontmatter.md](./reference/frontmatter.md).
+Required: `name`, `description`. The rest are optional but shape behavior, cost, and UI. Full field table and valid values: [reference/frontmatter.md](https://github.com/KhaledSaeed18/dotclaude/blob/main/skills/engineering/create-agent/reference/frontmatter.md).
 
 - **`description` is the delegation trigger.** Third person, lead with the capability, end with an explicit **"Use when …"** clause naming the situations that should route to this agent. Vague descriptions never get delegated to (avoid a `: ` in the value; it is YAML).
 - **`tools`**: the curated allowlist from Step 1.

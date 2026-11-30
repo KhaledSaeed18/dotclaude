@@ -64,9 +64,9 @@
               <h3>As a plugin</h3>
               <p>Bundles of related items managed by Claude Code. Hooks activate on install, commands are namespaced (<code>/security:security-audit</code>), and one command updates everything.</p>
               <ol class="steps">
-                <li><div>Add the marketplace once, inside a Claude Code session.<div class="command" data-copy="/plugin marketplace add KhaledSaeed18/dotclaude" data-prompt="claude"><code>/plugin marketplace add KhaledSaeed18/dotclaude</code><button type="button" class="copy" aria-label="Copy command">Copy</button></div></div></li>
-                <li><div>Install a bundle.<div class="command" data-copy="/plugin install engineering@dotclaude" data-prompt="claude"><code>/plugin install engineering@dotclaude</code><button type="button" class="copy" aria-label="Copy command">Copy</button></div></div></li>
-                <li><div>Later, pull every update at once.<div class="command" data-copy="/plugin marketplace update dotclaude" data-prompt="claude"><code>/plugin marketplace update dotclaude</code><button type="button" class="copy" aria-label="Copy command">Copy</button></div></div></li>
+                <li><div>Add the marketplace once, inside a Claude Code session.<div class="command" data-copy="/plugin marketplace add KhaledSaeed18/dotclaude" data-prompt="claude"><code>/plugin marketplace add KhaledSaeed18/dotclaude</code><button type="button" class="copy" aria-label="Copy command" aria-live="polite">Copy</button></div></div></li>
+                <li><div>Install a bundle.<div class="command" data-copy="/plugin install engineering@dotclaude" data-prompt="claude"><code>/plugin install engineering@dotclaude</code><button type="button" class="copy" aria-label="Copy command" aria-live="polite">Copy</button></div></div></li>
+                <li><div>Later, pull every update at once.<div class="command" data-copy="/plugin marketplace update dotclaude" data-prompt="claude"><code>/plugin marketplace update dotclaude</code><button type="button" class="copy" aria-label="Copy command" aria-live="polite">Copy</button></div></div></li>
               </ol>
               <p>A good starter set is <a href="/plugins/engineering/"><strong>engineering</strong></a>, <a href="/plugins/git/"><strong>git</strong></a>, <a href="/plugins/security-hooks/"><strong>security-hooks</strong></a>.</p>
             </article>
@@ -74,7 +74,7 @@
               <h3>As a single item</h3>
               <p>The shadcn CLI copies one item into the project you run it from, under <code>.claude/</code>. Nothing else is touched, and nothing updates itself.</p>
               <ol class="steps">
-                <li><div>From the project root, add the item by name.<div class="command" data-copy="npx shadcn@latest add KhaledSaeed18/dotclaude/academic-writing"><code>npx shadcn@latest add KhaledSaeed18/dotclaude/academic-writing</code><button type="button" class="copy" aria-label="Copy command">Copy</button></div></div></li>
+                <li><div>From the project root, add the item by name.<div class="command" data-copy="npx shadcn@latest add KhaledSaeed18/dotclaude/academic-writing"><code>npx shadcn@latest add KhaledSaeed18/dotclaude/academic-writing</code><button type="button" class="copy" aria-label="Copy command" aria-live="polite">Copy</button></div></div></li>
                 <li><div>To make it global, move it from <code>.claude/</code> into <code>~/.claude/</code>: folders for skills and hooks, single files for agents and commands.</div></li>
                 <li><div>A hook installed this way still needs its documented block in <code>.claude/settings.json</code>; each hook's page shows it.</div></li>
               </ol>
@@ -90,7 +90,7 @@
               <tr><th scope="row">Scope</th><td>Everything in the bundle, in every project</td><td>One item, in one project</td></tr>
               <tr><th scope="row">Updates</th><td>One command updates all installed bundles</td><td>Run the add command again to refresh</td></tr>
               <tr><th scope="row">Hooks</th><td>Wired on install</td><td>Add the settings block yourself</td></tr>
-              <tr><th scope="row">Commands</th><td>Namespaced: <code>/engineering:research-log</code></td><td>Plain: <code>/research-log</code></td></tr>
+              <tr><th scope="row">Commands</th><td>Namespaced: <code>/thesis:research-log</code></td><td>Plain: <code>/research-log</code></td></tr>
               <tr><th scope="row">Where the files go</th><td>Claude Code's plugin cache</td><td><code>.claude/</code> in the project, visible in git</td></tr>
               <tr><th scope="row">Best for</th><td>Your own machine, a whole workflow</td><td>A shared repository, one specific need</td></tr>
             </tbody>

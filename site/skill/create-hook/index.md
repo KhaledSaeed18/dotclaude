@@ -23,7 +23,7 @@ Hooks differ from skills, agents, and commands in one critical way: **they are c
 ## Step 1: Define the hook
 
 - **The one thing it does**, in a sentence.
-- **The event** it fires on and whether it needs a **matcher** (for example `PreToolUse` matched to `Bash`). Event list, matcher support, and the input/exit-code contract: [reference/events.md](./reference/events.md).
+- **The event** it fires on and whether it needs a **matcher** (for example `PreToolUse` matched to `Bash`). Event list, matcher support, and the input/exit-code contract: [reference/events.md](https://github.com/KhaledSaeed18/dotclaude/blob/main/skills/engineering/create-hook/reference/events.md).
 - **Blocking or observing.** Does it just record/notify (exit `0`), or veto an action (exit `2` on the right event)?
 
 ## Step 2: Scaffold it
@@ -38,7 +38,7 @@ Current hook categories: `academic`, `automation`, `context`, `observability`, `
 
 ## Step 3: Write the hook script
 
-Add the script alongside `HOOK.md` (for example `<name>.mjs` or `<name>.sh`). Contract, in brief (full detail in [reference/events.md](./reference/events.md)):
+Add the script alongside `HOOK.md` (for example `<name>.mjs` or `<name>.sh`). Contract, in brief (full detail in [reference/events.md](https://github.com/KhaledSaeed18/dotclaude/blob/main/skills/engineering/create-hook/reference/events.md)):
 
 - The event payload arrives as **JSON on stdin** (`hook_event_name`, `tool_name`, `tool_input`, `cwd`, and event-specific fields).
 - **Exit `0`** = success. For most events stdout is logged; for `UserPromptSubmit` / `SessionStart` stdout is injected as context.

@@ -24,7 +24,7 @@ State the resolved framing back in one or two lines before spending searches on 
 
 ## Step 2: Pick the surfaces
 
-Open [docs/surfaces.md](./docs/surfaces.md) and assemble the list: every **core** surface, plus the **channel** surfaces matching how the business reaches customers, plus the **jurisdiction** entries for where it incorporates and trades. Skip what cannot apply and record the skip; do not silently drop it.
+Open [docs/surfaces.md](https://github.com/KhaledSaeed18/dotclaude/blob/main/skills/research/business-name-check/docs/surfaces.md) and assemble the list: every **core** surface, plus the **channel** surfaces matching how the business reaches customers, plus the **jurisdiction** entries for where it incorporates and trades. Skip what cannot apply and record the skip; do not silently drop it.
 
 Include a surface when the business might plausibly expand onto it. Handles are first-come and permanent in practice, so a platform the business will want in a year is worth checking today.
 

@@ -71,14 +71,17 @@ async function copy(text, button) {
     await navigator.clipboard.writeText(text);
     button.dataset.done = "";
     button.textContent = "Copied";
+    button.setAttribute("aria-label", "Copied");
     setTimeout(() => {
       delete button.dataset.done;
       button.textContent = "Copy";
+      button.setAttribute("aria-label", "Copy command");
     }, 1500);
   } catch {
     // Clipboard is unavailable (insecure context, denied permission); select
     // the command so one keystroke copies it.
     button.textContent = "Select";
+    button.setAttribute("aria-label", "Select");
     const code = button.parentElement.querySelector("code");
     const range = document.createRange();
     range.selectNodeContents(code);
@@ -253,8 +256,12 @@ function renderToolbar() {
   // "what would I get if I picked this instead" rather than collapsing to 0.
   const byType = countBy(applyFilters(items, { ignore: "type" }), "type");
   const byCategory = countBy(applyFilters(items, { ignore: "category" }), "category");
-  const byPlugin = countBy(applyFilters(items, { ignore: "plugins" }), "plugins");
+  const byPlugin = countBy(applyFilters(items, { ignore: "plugin" }), "plugins");
   const allCount = applyFilters(items, { ignore: "type" }).length;
+
+  // Rebuilding the buttons would drop keyboard focus to <body>; remember it.
+  const focused = document.activeElement;
+  const refocus = focused && els.filterType.contains(focused) ? focused.dataset.value : null;
 
   els.filterType.replaceChildren(
     el("legend", { class: "visually-hidden", text: "Type" }),
@@ -280,6 +287,11 @@ function renderToolbar() {
       ),
     ),
   );
+  if (refocus !== null) {
+    for (const b of els.filterType.querySelectorAll("button")) {
+      if (b.dataset.value === refocus) b.focus();
+    }
+  }
 
   const categories = [...new Set(items.map((i) => i.category))].sort();
   fillSelect(

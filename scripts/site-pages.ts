@@ -170,6 +170,70 @@ export function renderMarkdown(body: string, blobBase: string): string {
   return marked.parse(body, { async: false }) as string;
 }
 
+/** Decode the five entities marked emits, so callers escape exactly once. */
+function decodeEntities(text: string): string {
+  return text
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, "&");
+}
+
+/**
+ * Push every markdown heading down two levels so item bodies nest under
+ * their `## <item>` heading, leaving `#` lines inside fenced code blocks alone.
+ */
+export function demoteHeadings(body: string): string {
+  let fence: string | null = null;
+  return body
+    .split("\n")
+    .map((line) => {
+      const marker = /^ {0,3}(`{3,}|~{3,})/.exec(line)?.[1];
+      if (marker) {
+        if (fence === null) fence = marker;
+        else if (marker[0] === fence[0] && marker.length >= fence.length) fence = null;
+        return line;
+      }
+      if (fence !== null) return line;
+      return line.replace(/^(#{1,6}) /, (_m, hashes: string) => `${hashes}## `);
+    })
+    .join("\n");
+}
+
+/**
+ * Point relative markdown links (companion files) at the item's folder on
+ * GitHub, the same rule `renderMarkdown` applies to rendered links.
+ */
+export function absolutizeLinks(markdown: string, blobBase: string): string {
+  let fence: string | null = null;
+  return markdown
+    .split("\n")
+    .map((line) => {
+      const marker = /^ {0,3}(`{3,}|~{3,})/.exec(line)?.[1];
+      if (marker) {
+        if (fence === null) fence = marker;
+        else if (marker[0] === fence[0] && marker.length >= fence.length) fence = null;
+        return line;
+      }
+      if (fence !== null) return line;
+      // Odd segments are inline code spans, which are literal text.
+      return line
+        .split(/(`[^`]*`)/)
+        .map((part, i) =>
+          i % 2 === 1
+            ? part
+            : part.replace(/\]\(([^)\s]+)((?:\s+"[^"]*")?)\)/g, (m, href: string, title: string) =>
+                /^(?:[a-z]+:|#|\/)/i.test(href)
+                  ? m
+                  : `](${blobBase}/${href.replace(/^\.\//, "")}${title})`,
+              ),
+        )
+        .join("");
+    })
+    .join("\n");
+}
+
 /** The h2 and h3 headings of rendered markdown, for a table of contents. */
 export function headingsOf(html: string): Array<{ depth: number; id: string; text: string }> {
   const out: Array<{ depth: number; id: string; text: string }> = [];
@@ -178,7 +242,7 @@ export function headingsOf(html: string): Array<{ depth: number; id: string; tex
     out.push({
       depth: Number(match[1]),
       id: match[2] ?? "",
-      text: (match[3] ?? "").replace(/<[^>]+>/g, ""),
+      text: decodeEntities((match[3] ?? "").replace(/<[^>]+>/g, "")),
     });
   }
   return out;
@@ -312,7 +376,7 @@ ${footer(registry)}
 
 function commandBlock(command: string): string {
   const prompt = command.startsWith("/") ? ' data-prompt="claude"' : "";
-  return `<div class="command" data-copy="${escapeAttr(command)}"${prompt}><code>${escapeHtml(command)}</code><button type="button" class="copy" aria-label="Copy command">Copy</button></div>`;
+  return `<div class="command" data-copy="${escapeAttr(command)}"${prompt}><code>${escapeHtml(command)}</code><button type="button" class="copy" aria-label="Copy command" aria-live="polite">Copy</button></div>`;
 }
 
 function itemUrl(site: string, item: PageItem): string {
@@ -801,7 +865,7 @@ function buildInstallPage(model: PageModel): string {
   const url = `${registry.site}/install/`;
   const starters = STARTER_PLUGINS.filter((n) => model.plugins.some((p) => p.name === n));
   const exampleItem = model.items.find((i) => i.type === "skill") ?? model.items[0];
-  const exampleCommand = model.items.find((i) => i.type === "command");
+  const exampleCommand = model.items.find((i) => i.type === "command" && i.plugins.length > 0);
   const description = `How to install ${registry.name} items into Claude Code: as plugins from the marketplace, or one at a time with the shadcn CLI, and what a skill, agent, command and hook each do.`;
 
   const main = `        <section class="hero" style="padding-left:0;padding-right:0">
@@ -842,7 +906,7 @@ function buildInstallPage(model: PageModel): string {
               <tr><th scope="row">Scope</th><td>Everything in the bundle, in every project</td><td>One item, in one project</td></tr>
               <tr><th scope="row">Updates</th><td>One command updates all installed bundles</td><td>Run the add command again to refresh</td></tr>
               <tr><th scope="row">Hooks</th><td>Wired on install</td><td>Add the settings block yourself</td></tr>
-              <tr><th scope="row">Commands</th><td>Namespaced: <code>/${escapeHtml(model.plugins[0]?.name ?? "engineering")}:${escapeHtml(exampleCommand?.name ?? "name")}</code></td><td>Plain: <code>/${escapeHtml(exampleCommand?.name ?? "name")}</code></td></tr>
+              <tr><th scope="row">Commands</th><td>Namespaced: <code>/${escapeHtml(exampleCommand?.plugins[0] ?? "engineering")}:${escapeHtml(exampleCommand?.name ?? "name")}</code></td><td>Plain: <code>/${escapeHtml(exampleCommand?.name ?? "name")}</code></td></tr>
               <tr><th scope="row">Where the files go</th><td>Claude Code's plugin cache</td><td><code>.claude/</code> in the project, visible in git</td></tr>
               <tr><th scope="row">Best for</th><td>Your own machine, a whole workflow</td><td>A shared repository, one specific need</td></tr>
             </tbody>
@@ -973,7 +1037,9 @@ function buildLlmsFull(model: PageModel, sources: Map<string, PageSource>): stri
         "",
         `> ${item.description}`,
         "",
-        source.body.trim().replace(/^(#{1,6}) /gm, (_m, hashes: string) => `${hashes}## `),
+        demoteHeadings(
+          absolutizeLinks(source.body.trim(), `${registry.homepage}/blob/main/${item.path}`),
+        ),
         "",
       );
     }
@@ -996,7 +1062,10 @@ export function buildSitePages(
     if (!source) throw new Error(`No manifest source for ${item.key}.`);
     const dir = join(siteDir, item.type, item.name);
     out.push({ path: join(dir, "index.html"), content: buildItemPage(model, item, source) });
-    out.push({ path: join(dir, "index.md"), content: source.raw });
+    out.push({
+      path: join(dir, "index.md"),
+      content: absolutizeLinks(source.raw, `${model.registry.homepage}/blob/main/${item.path}`),
+    });
   }
   for (const plugin of model.plugins) {
     out.push({

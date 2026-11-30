@@ -31,11 +31,11 @@ Copy and adapt, from `templates/`:
 
 | File | Purpose |
 | --- | --- |
-| [Dockerfile](./templates/Dockerfile) | `node:<major>-slim`, copies the three output folders plus the two scripts, `USER node`, `HEALTHCHECK` on the probe, exit deadline preloaded |
-| [.dockerignore](./templates/dockerignore) | an allowlist: everything out except the build output |
-| [healthcheck.js](./templates/healthcheck.js) | fetches `/healthz` on `127.0.0.1` with a 4 s timeout, exit 0 or 1 |
-| [shutdown.cjs](./templates/shutdown.cjs) | exits half a second after SIGTERM or SIGINT; `NEXT_MANUAL_SIG_HANDLE=true` in the Dockerfile disables Next's own wait |
-| [healthz route](./templates/healthz-route.ts) | `app/healthz/route.ts`, static, `Cache-Control: no-store` |
+| [Dockerfile](https://github.com/KhaledSaeed18/dotclaude/blob/main/skills/deployment/nextjs-coolify-image/templates/Dockerfile) | `node:<major>-slim`, copies the three output folders plus the two scripts, `USER node`, `HEALTHCHECK` on the probe, exit deadline preloaded |
+| [.dockerignore](https://github.com/KhaledSaeed18/dotclaude/blob/main/skills/deployment/nextjs-coolify-image/templates/dockerignore) | an allowlist: everything out except the build output |
+| [healthcheck.js](https://github.com/KhaledSaeed18/dotclaude/blob/main/skills/deployment/nextjs-coolify-image/templates/healthcheck.js) | fetches `/healthz` on `127.0.0.1` with a 4 s timeout, exit 0 or 1 |
+| [shutdown.cjs](https://github.com/KhaledSaeed18/dotclaude/blob/main/skills/deployment/nextjs-coolify-image/templates/shutdown.cjs) | exits half a second after SIGTERM or SIGINT; `NEXT_MANUAL_SIG_HANDLE=true` in the Dockerfile disables Next's own wait |
+| [healthz route](https://github.com/KhaledSaeed18/dotclaude/blob/main/skills/deployment/nextjs-coolify-image/templates/healthz-route.ts) | `app/healthz/route.ts`, static, `Cache-Control: no-store` |
 
 In `next.config.*`: `output: "standalone"`, `poweredByHeader: false`, and send `Strict-Transport-Security` yourself (a platform edge used to add it; a self-hosted proxy does not). In the proxy or middleware matcher add `healthz` to the exclusions: `"/((?!api|healthz|_next|.*\\..*).*)"`. Add the new files to knip or lint ignores if the repo gates unused files.
 

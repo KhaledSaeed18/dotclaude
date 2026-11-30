@@ -17,6 +17,7 @@
           <img class="brand-mark" src="/favicon.svg" alt="" width="20" height="20" />
           dotclaude
         </a>
+        <button class="menu-toggle icon-button" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" /></svg></button>
         <nav class="masthead-nav" id="site-nav" aria-label="Sections">
           <a href="/">Catalog</a>
           <a href="/plugins/">Plugins</a>
@@ -32,12 +33,12 @@
         <a href="https://github.com/KhaledSaeed18/dotclaude#catalog" rel="noopener">README on GitHub</a>.
       </p>
       <search><form class="search" action="/" method="get">
-        <span class="visually-hidden">Search the catalog</span>
+        <label class="visually-hidden" for="notfound-q">Search the catalog</label>
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
           <circle cx="9" cy="9" r="5.5" />
           <path d="M13.5 13.5 17 17" />
         </svg>
-        <input name="q" type="search" placeholder="Search skills, agents, commands, hooks" autocomplete="off" />
+        <input id="notfound-q" name="q" type="search" placeholder="Search skills, agents, commands, hooks" autocomplete="off" />
       </form></search>
     </main>
     <script src="/app.js"></script>

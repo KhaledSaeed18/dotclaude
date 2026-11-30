@@ -24,7 +24,7 @@ ssh -o ControlPath=$S <alias> 'free -h; df -h /; nproc; sudo docker stats --no-s
 ssh -o ControlPath=$S <alias> 'sudo ufw status verbose; sudo docker ps --format "{{.Names}}\t{{.Ports}}\t{{.Status}}"'
 ```
 
-Record: RAM and disk headroom, what already runs, which containers publish host ports (ideally only the proxy), and the OS version. The checklist in [reference/server-checklist.md](./reference/server-checklist.md) lists every item to confirm on a fresh or inherited server, with the command for each.
+Record: RAM and disk headroom, what already runs, which containers publish host ports (ideally only the proxy), and the OS version. The checklist in [reference/server-checklist.md](https://github.com/KhaledSaeed18/dotclaude/blob/main/skills/deployment/coolify-vps-baseline/reference/server-checklist.md) lists every item to confirm on a fresh or inherited server, with the command for each.
 
 ## Step 2: Confirm the Coolify layer
 
@@ -34,7 +34,7 @@ Coolify owns Docker on the host. Confirm, read-only:
 | --- | --- |
 | Coolify version and its own containers healthy | `sudo docker ps --filter name=coolify` |
 | Proxy is Traefik with Let's Encrypt | `sudo docker inspect coolify-proxy --format '{{json .Args}}'`; look for `--entrypoints.https` and the ACME resolver |
-| Proxy trusts no forwarded headers from clients | no `forwardedHeaders.trustedIPs` or `insecure` in the args (see [reference/traefik-notes.md](./reference/traefik-notes.md)) |
+| Proxy trusts no forwarded headers from clients | no `forwardedHeaders.trustedIPs` or `insecure` in the args (see [reference/traefik-notes.md](https://github.com/KhaledSaeed18/dotclaude/blob/main/skills/deployment/coolify-vps-baseline/reference/traefik-notes.md)) |
 | A project and environment exist for the app | Coolify UI, Projects |
 | The host can pull private images | `sudo docker pull ghcr.io/<owner>/<repo>:main` after the owner logs Docker in with a read-only package token |
 

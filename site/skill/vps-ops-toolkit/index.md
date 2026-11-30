@@ -16,7 +16,7 @@ A server is operated when something other than a person notices a problem and wh
 
 ## Step 1: Fit the templates to the project
 
-Copy [templates/ops/](./templates/ops/) into the repository as `ops/` and rename the `app` prefix (`app-ops`, `app-health`, `app-backup`) to the project's name in `install.sh`, the cron files, the logrotate file and the env examples. The files:
+Copy [templates/ops/](https://github.com/KhaledSaeed18/dotclaude/blob/main/skills/deployment/vps-ops-toolkit/templates/ops/) into the repository as `ops/` and rename the `app` prefix (`app-ops`, `app-health`, `app-backup`) to the project's name in `install.sh`, the cron files, the logrotate file and the env examples. The files:
 
 | File | Role |
 | --- | --- |
