@@ -33,7 +33,6 @@ const SENSITIVE_FILE_GUARD = hook("security", "sensitive-file-guard", "sensitive
 const INJECTION_GUARD = hook("security", "injection-guard", "injection-guard.mjs");
 const TOOL_CALL_LOGGER = hook("observability", "tool-call-logger", "log-tool-calls.mjs");
 
-
 /** Node binary the hooks run under; CI points this at Node 18 to honour the hooks' engine floor. */
 const HOOK_NODE = process.env.HOOK_NODE || process.execPath;
 

@@ -17,7 +17,6 @@ const CITATION_GUARD = join(
   "citation-guard.mjs",
 );
 
-
 /** Node binary the hooks run under; CI points this at Node 18 to honour the hooks' engine floor. */
 const HOOK_NODE = process.env.HOOK_NODE || process.execPath;
 
