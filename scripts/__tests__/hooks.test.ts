@@ -302,6 +302,23 @@ describe("sensitive-file-guard", () => {
       ["ls -la", 0],
       ["echo $HOME", 0],
       ["cat README.md # explains the .env.example setup", 0],
+      ["cp .env.example .env", 0],
+      ["echo .env >> .gitignore", 0],
+      ['printf "%s\\n" .env.local >> .gitignore', 0],
+      ["ls -la .env", 0],
+      ["test -f .env && echo yes", 0],
+      ["[ -f .env ] || cp .env.example .env", 0],
+      ["touch .env", 0],
+      ["rm .env", 0],
+      ["git check-ignore .env", 0],
+      ["cat .env.example > .env", 0],
+      ["echo KEY=1 >> .env", 0],
+      ["cp .env x", 2],
+      ["mv .env notes.txt", 2],
+      ["cat < .env", 2],
+      ["echo $(cat .env)", 2],
+      ["git add .env", 2],
+      ["sudo cat .env", 2],
     ];
 
     it.each(BASH_CASES)("Bash %j exits %i", (command, status) => {

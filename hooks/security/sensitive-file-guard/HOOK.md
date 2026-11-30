@@ -41,6 +41,8 @@ A Claude Code hook that intercepts file-access operations before they run and bl
 
 The guard matches file names, not file contents. Recursive searches that happen to walk into a secret file (`grep -r KEY .`, `rg KEY`) are not caught, and neither are obfuscated paths such as shell variables or globs inside a Bash command. Treat it as a guard against accidents, not against a determined bypass.
 
+Allowed on purpose: metadata commands (`ls`, `test`, `[`, `touch`, `rm`, `mkdir`, `stat`, `file`, `chmod`, `chown`, `echo`, `printf`) and `git check-ignore`, `git ls-files` and `git status` are not treated as reads, a redirect target after `>` or `>>` is a write, and the destination of `cp`, `mv`, `rsync`, `scp` and `install` is not a source. So `cp .env.example .env`, `echo .env >> .gitignore` and `touch .env` pass. Blocked on purpose: `git add .env`, `cat < .env` and `echo $(cat .env)`.
+
 ## Files
 
 | File | Purpose |

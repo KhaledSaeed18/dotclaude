@@ -181,6 +181,7 @@
 </tbody></table>
 <h3 id="limits">Limits</h3>
 <p>The guard matches file names, not file contents. Recursive searches that happen to walk into a secret file (<code>grep -r KEY .</code>, <code>rg KEY</code>) are not caught, and neither are obfuscated paths such as shell variables or globs inside a Bash command. Treat it as a guard against accidents, not against a determined bypass.</p>
+<p>Allowed on purpose: metadata commands (<code>ls</code>, <code>test</code>, <code>[</code>, <code>touch</code>, <code>rm</code>, <code>mkdir</code>, <code>stat</code>, <code>file</code>, <code>chmod</code>, <code>chown</code>, <code>echo</code>, <code>printf</code>) and <code>git check-ignore</code>, <code>git ls-files</code> and <code>git status</code> are not treated as reads, a redirect target after <code>&gt;</code> or <code>&gt;&gt;</code> is a write, and the destination of <code>cp</code>, <code>mv</code>, <code>rsync</code>, <code>scp</code> and <code>install</code> is not a source. So <code>cp .env.example .env</code>, <code>echo .env &gt;&gt; .gitignore</code> and <code>touch .env</code> pass. Blocked on purpose: <code>git add .env</code>, <code>cat &lt; .env</code> and <code>echo $(cat .env)</code>.</p>
 <h3 id="files">Files</h3>
 <table>
 <thead>

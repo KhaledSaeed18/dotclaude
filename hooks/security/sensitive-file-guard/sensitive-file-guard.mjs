@@ -75,10 +75,40 @@ const SENSITIVE_BASH_PATTERNS = [
   /\b(cat|less|more|head|tail|bat)\b[^|;&]*secrets?\.(?:json|ya?ml|toml|env|txt)/i,
   /\b(cat|less|more|head|tail|bat)\b[^|;&]*api[_-]?keys?\.(?:json|ya?ml|txt)/i,
   /\b(cat|less|more|head|tail|bat)\b[^|;&]*service[_-]?account\.json/i,
-  // Environment variable dumps, with env/printenv in command position so that
-  // a flag such as `--env=ci` does not count.
-  /(?:^|[\n;&|(]\s*)(?:sudo\s+)?(?:env|printenv)\b[^|;&\n]*>\s*\S/,
 ];
+
+/**
+ * Environment variable dumps, with env/printenv in command position so that a
+ * flag such as `--env=ci` does not count. Matched against the whole command,
+ * because the redirect is the point.
+ */
+const ENV_DUMP_PATTERN = /(?:^|[\n;&|(]\s*)(?:sudo\s+)?(?:env|printenv)\b[^|;&\n]*>\s*\S/;
+
+/** Commands that only inspect or change metadata, so their arguments are not read. */
+const NO_READ_COMMANDS = new Set([
+  "echo",
+  "printf",
+  "ls",
+  "test",
+  "[",
+  "[[",
+  "touch",
+  "rm",
+  "mkdir",
+  "stat",
+  "file",
+  "chmod",
+  "chown",
+]);
+
+/** Commands whose last positional argument is a destination, not a source. */
+const COPY_COMMANDS = new Set(["cp", "mv", "rsync", "scp", "install"]);
+
+/** git subcommands that list or check names without printing file contents. */
+const GIT_NAME_ONLY_SUBCOMMANDS = new Set(["check-ignore", "ls-files", "status"]);
+
+/** Wrappers that run the next word as the real command. */
+const COMMAND_WRAPPERS = new Set(["sudo", "env", "command", "exec", "nohup", "time"]);
 
 /** Placeholder suffixes that mark a .env file as a template, not a secret. */
 const ENV_TEMPLATE_SEGMENTS = new Set(["example", "sample", "template", "dist"]);
@@ -144,16 +174,30 @@ function stripComment(command) {
 }
 
 /**
- * Split a command into words: whitespace and the operators && || ; | & > < ( )
- * separate tokens outside quotes, and the quotes themselves are removed.
+ * Split a command into simple-command segments, each a list of words. Segments
+ * break on unquoted && || ; | & newlines, parentheses and backticks, so the
+ * inside of `$(...)` becomes its own segment. Quotes are removed from words.
+ * A word right after > or >> is marked as a write target, and one right after
+ * < as a read redirect.
  */
-function shellTokens(command) {
-  const tokens = [];
+function shellSegments(command) {
+  const segments = [];
+  let words = [];
   let current = "";
   let quote = null;
+  let pending = null;
   const flush = () => {
-    if (current) tokens.push(current);
+    if (current) {
+      words.push({ text: current, redirect: pending });
+      pending = null;
+    }
     current = "";
+  };
+  const endSegment = () => {
+    flush();
+    if (words.length) segments.push(words);
+    words = [];
+    pending = null;
   };
   for (const ch of command) {
     if (quote) {
@@ -161,34 +205,84 @@ function shellTokens(command) {
       else current += ch;
     } else if (ch === "'" || ch === '"') {
       quote = ch;
-    } else if (/\s/.test(ch) || ";|&<>()".includes(ch)) {
+    } else if (ch === ">" || ch === "<") {
       flush();
+      pending = ch === ">" ? "write" : "read";
+    } else if (/\s/.test(ch) && ch !== "\n") {
+      flush();
+    } else if (";|&()`\n".includes(ch)) {
+      endSegment();
     } else {
       current += ch;
     }
   }
-  flush();
-  return tokens;
+  endSegment();
+  return segments;
 }
 
-/** The first token that names a sensitive file, ignoring values handed to --env-file. */
-function findSensitiveToken(command) {
-  const tokens = shellTokens(command);
-  for (let i = 0; i < tokens.length; i++) {
-    const token = tokens[i];
-    if (token === "--env-file") {
-      i++;
-      continue;
+/** The words of a segment that a program may read, as opposed to write or merely stat. */
+function readCandidates(words) {
+  const candidates = words.filter((w) => w.redirect === "read").map((w) => w.text);
+  const plain = words.filter((w) => w.redirect === null).map((w) => w.text);
+
+  let idx = 0;
+  while (idx < plain.length) {
+    const word = plain[idx];
+    if (/^[A-Za-z_][A-Za-z0-9_]*=/.test(word)) {
+      idx++;
+    } else if (COMMAND_WRAPPERS.has(word)) {
+      idx++;
+      while (idx < plain.length && plain[idx].startsWith("-")) idx++;
+    } else {
+      break;
     }
-    if (token.startsWith("--env-file=")) continue;
-    if (isSensitivePath(token)) return token;
+  }
+  if (idx >= plain.length) return candidates;
+
+  const command = plain[idx].slice(plain[idx].lastIndexOf("/") + 1);
+  const args = plain.slice(idx + 1);
+  if (NO_READ_COMMANDS.has(command)) return candidates;
+  if (COPY_COMMANDS.has(command)) {
+    const positional = args.filter((a) => !a.startsWith("-"));
+    return [...candidates, ...positional.slice(0, -1), ...args.filter((a) => a.startsWith("-"))];
+  }
+  if (command === "git") {
+    const sub = args.find((a) => !a.startsWith("-"));
+    if (sub && GIT_NAME_ONLY_SUBCOMMANDS.has(sub)) return candidates;
+  }
+  return [...candidates, ...plain.slice(idx)];
+}
+
+/** The first word that names a sensitive file, ignoring values handed to --env-file. */
+function findSensitiveToken(segments) {
+  for (const words of segments) {
+    const tokens = readCandidates(words);
+    for (let i = 0; i < tokens.length; i++) {
+      const token = tokens[i];
+      if (token === "--env-file") {
+        i++;
+        continue;
+      }
+      if (token.startsWith("--env-file=")) continue;
+      if (isSensitivePath(token)) return token;
+    }
   }
   return null;
 }
 
-function isSensitiveBashCommand(command) {
-  if (!command || typeof command !== "string") return false;
-  return SENSITIVE_BASH_PATTERNS.some((pattern) => pattern.test(command));
+/**
+ * Run the read-command patterns against each segment with write-redirect
+ * targets removed, so `cat .env.example > .env` is not a read of `.env`.
+ */
+function isSensitiveBashCommand(segments, effective) {
+  if (ENV_DUMP_PATTERN.test(effective)) return true;
+  return segments.some((words) => {
+    const text = words
+      .filter((w) => w.redirect !== "write")
+      .map((w) => w.text)
+      .join(" ");
+    return SENSITIVE_BASH_PATTERNS.some((pattern) => pattern.test(text));
+  });
 }
 
 async function readStdin() {
@@ -248,7 +342,8 @@ async function main() {
 
     // Check whether any word of the command names a sensitive path, however it
     // is quoted and whichever program reads it.
-    const sensitiveToken = findSensitiveToken(effective);
+    const segments = shellSegments(effective);
+    const sensitiveToken = findSensitiveToken(segments);
     if (sensitiveToken) {
       block(
         `the Bash command targets "${sensitiveToken}" which matches a sensitive-file pattern`,
@@ -257,7 +352,7 @@ async function main() {
     }
 
     // Check Bash-specific shell-read patterns
-    if (isSensitiveBashCommand(effective)) {
+    if (isSensitiveBashCommand(segments, effective)) {
       block("the Bash command reads or dumps a sensitive file or environment variables", command);
     }
   }

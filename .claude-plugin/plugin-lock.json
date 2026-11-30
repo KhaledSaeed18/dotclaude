@@ -45,7 +45,7 @@
   },
   "security-hooks": {
     "version": "1.1.2",
-    "hash": "32adeaa6f6aba6436f416934bf22d6e7858a93cb7f5a036edec6d18ee32a6029"
+    "hash": "ffd75047e77abc0aa7ebd77207920764dcf87fbb43cb55ce8eb1eb6020b10134"
   },
   "testing": {
     "version": "1.1.0",
