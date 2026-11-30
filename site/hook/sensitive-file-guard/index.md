@@ -1,6 +1,7 @@
 ---
 name: sensitive-file-guard
 description: A PreToolUse hook that blocks Read, Edit, Write, MultiEdit, Grep, and Bash operations that target sensitive files (.env, credentials, SSH private keys, certificates, secrets, AWS config, netrc, and similar). Use to prevent Claude from autonomously reading or exfiltrating credential files.
+summary: Blocks reads, edits and searches that target .env files, private keys and other credentials.
 ---
 
 # sensitive-file-guard

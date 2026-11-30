@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>tool-call-logger: Hook for Claude Code | dotclaude</title>
-    <meta name="description" content="A PreToolUse/PostToolUse hook that appends one JSON line per tool call (tool name, inputs, and response) to a local log file, with secret redaction and..." />
+    <meta name="description" content="Appends every tool call to a local JSONL log, with secrets redacted and large payloads truncated." />
     <link rel="canonical" href="https://dotclaude.khaledsaeed.tech/hook/tool-call-logger/" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="author" content="Khaled Saeed" />
@@ -15,20 +15,20 @@
     <meta property="og:site_name" content="dotclaude" />
     <meta property="og:url" content="https://dotclaude.khaledsaeed.tech/hook/tool-call-logger/" />
     <meta property="og:title" content="tool-call-logger: Hook for Claude Code | dotclaude" />
-    <meta property="og:description" content="A PreToolUse/PostToolUse hook that appends one JSON line per tool call (tool name, inputs, and response) to a local log file, with secret redaction and..." />
+    <meta property="og:description" content="Appends every tool call to a local JSONL log, with secrets redacted and large payloads truncated." />
     <meta property="og:image" content="https://dotclaude.khaledsaeed.tech/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="tool-call-logger: Hook for Claude Code | dotclaude" />
-    <meta name="twitter:description" content="A PreToolUse/PostToolUse hook that appends one JSON line per tool call (tool name, inputs, and response) to a local log file, with secret redaction and..." />
+    <meta name="twitter:description" content="Appends every tool call to a local JSONL log, with secrets redacted and large payloads truncated." />
     <meta name="twitter:image" content="https://dotclaude.khaledsaeed.tech/og-image.png" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/hook/tool-call-logger/#code","url":"https://dotclaude.khaledsaeed.tech/hook/tool-call-logger/","name":"tool-call-logger","alternateName":"Tool Call Logger","headline":"tool-call-logger: a Claude Code hook","description":"A PreToolUse/PostToolUse hook that appends one JSON line per tool call (tool name, inputs, and response) to a local log file, with secret redaction and payload truncation. Use to audit, debug, or observe exactly what Claude Code did during a session.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/hooks/observability/tool-call-logger","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Hook","observability","tool-call-logger"],"hasPart":[{"@type":"CreativeWork","name":"log-tool-calls.mjs"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Hooks","item":"https://dotclaude.khaledsaeed.tech/hooks/"},{"@type":"ListItem","position":3,"name":"Observability","item":"https://dotclaude.khaledsaeed.tech/category/observability/"},{"@type":"ListItem","position":4,"name":"tool-call-logger","item":"https://dotclaude.khaledsaeed.tech/hook/tool-call-logger/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/hook/tool-call-logger/#code","url":"https://dotclaude.khaledsaeed.tech/hook/tool-call-logger/","name":"tool-call-logger","alternateName":"Tool Call Logger","headline":"tool-call-logger: a Claude Code hook","description":"Appends every tool call to a local JSONL log, with secrets redacted and large payloads truncated.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/hooks/observability/tool-call-logger","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Hook","observability","tool-call-logger"],"hasPart":[{"@type":"CreativeWork","name":"log-tool-calls.mjs"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Hooks","item":"https://dotclaude.khaledsaeed.tech/hooks/"},{"@type":"ListItem","position":3,"name":"Observability","item":"https://dotclaude.khaledsaeed.tech/category/observability/"},{"@type":"ListItem","position":4,"name":"tool-call-logger","item":"https://dotclaude.khaledsaeed.tech/hook/tool-call-logger/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -58,7 +58,8 @@
             <p class="doc-kind"><span class="pill" data-type="hook"><span class="dot" aria-hidden="true"></span>Hook</span> <span>in <a href="/category/observability/">observability</a></span></p>
             <h1><code>tool-call-logger</code></h1>
             
-            <p class="lede">A PreToolUse/PostToolUse hook that appends one JSON line per tool call (tool name, inputs, and response) to a local log file, with secret redaction and payload truncation. Use to audit, debug, or observe exactly what Claude Code did during a session.</p>
+            <p class="lede">Appends every tool call to a local JSONL log, with secrets redacted and large payloads truncated.</p>
+            <p class="doc-desc">A PreToolUse/PostToolUse hook that appends one JSON line per tool call (tool name, inputs, and response) to a local log file, with secret redaction and payload truncation. Use to audit, debug, or observe exactly what Claude Code did during a session.</p>
             
           </header>
           <div class="doc-layout">

@@ -1,6 +1,7 @@
 ---
 name: smart-approve
 description: A PreToolUse hook that splits compound Bash commands (&&, ||, ;, |, $(), backticks, subshells) into their parts and checks each against the same deny list as command-guard, catching destructive operations hidden in substitutions or subshells that a full-string match misses. Use to upgrade command-guard with decomposition, or as the guard bundled in the security-hooks plugin.
+summary: Splits compound shell commands and blocks destructive operations hidden in substitutions or subshells.
 ---
 
 # smart-approve

@@ -1,6 +1,7 @@
 ---
 name: feature
 description: "Take a feature from a one-line description to a reviewed, tested change through a fixed pipeline: orient with the code-explorer agent, clarify requirements, write a task-by-task plan with the writing-plans skill, execute it with test-driven development, simplify with the code-simplifier agent, verify completion, and hand off ready for /pr. Each phase produces an artifact and stops for agreement at the plan. Use when starting any feature or non-trivial change, or when an implementation keeps drifting because it started without a plan."
+summary: Takes a feature from a one-line request to a reviewed, tested change through a fixed plan, build and verify pipeline.
 argument-hint: "<what to build> [--plan-only] [--no-simplify]"
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash, Agent
 model: inherit

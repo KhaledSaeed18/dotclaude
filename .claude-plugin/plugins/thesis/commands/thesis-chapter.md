@@ -1,6 +1,7 @@
 ---
 name: thesis-chapter
 description: "Draft or revise one thesis chapter from the outline, the research question record, the reading notes, and the results, applying the academic-writing skill section by section and finishing with citation verification and a humanize pass, so a chapter arrives structured, traceable, and free of invented references. Use when a chapter is due, when starting a chapter from an approved outline, or when a draft chapter needs a full revision pass."
+summary: Drafts or revises one thesis chapter from the outline and notes, then verifies its citations and polishes the prose.
 argument-hint: "<chapter number or file> [--revise] [--length WORDS]"
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash(git:*), Bash(ls:*), Bash(find:*), Bash(wc:*), Bash(texcount:*), Bash(pandoc:*), Bash(curl:*)
 model: inherit

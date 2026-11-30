@@ -1,6 +1,7 @@
 ---
 name: cutover
 description: Drive a live domain migration step by step, with the owner doing DNS and the agent verifying each stage. Use when moving a production domain to a new host.
+summary: Walks a live domain migration step by step, verifying each stage while the owner handles DNS.
 argument-hint: "<domain> --to <new-host-address> [--coolify-app <name>] [--dns <provider>] [--ssh <alias>]"
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep
 model: inherit

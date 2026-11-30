@@ -1,6 +1,7 @@
 ---
 name: thesis-progress
 description: "Report where the thesis stands in numbers: word count per chapter against the plan, placeholders left ([[FILL]], [[CITE]], [[FIG]]), citation health (cited keys, undefined keys, unverifiable entries), notes read versus reading list, open items in the research log, and days to the next deadline. Use at the start of a working session, before a supervisor meeting, or whenever the answer to how far along am I is a guess."
+summary: Reports thesis word counts per chapter, leftover placeholders, citation health and days to the next deadline.
 argument-hint: "[--deadline YYYY-MM-DD] [--target-words N]"
 allowed-tools: Read, Glob, Grep, Bash(git:*), Bash(ls:*), Bash(find:*), Bash(wc:*), Bash(grep:*), Bash(date:*), Bash(texcount:*), Bash(pandoc:*)
 model: inherit

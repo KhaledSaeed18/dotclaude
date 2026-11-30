@@ -1,6 +1,7 @@
 ---
 name: stop-gate
 description: A Stop hook that runs the project's test command before Claude may end a turn with uncommitted changes, blocking the stop and returning the failure output when tests fail. Detects the command from package.json, Makefile, Cargo.toml, go.mod, or pytest config, or takes one from .claude/dotclaude.json. Never loops (respects stop_hook_active) and never runs on a clean tree. Use to make "done" mean the tests pass, mechanically, without relying on the model remembering to run them.
+summary: Runs the project's tests before a turn can end with uncommitted changes and blocks the stop on failure.
 ---
 
 # stop-gate

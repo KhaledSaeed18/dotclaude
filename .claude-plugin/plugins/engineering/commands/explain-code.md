@@ -1,6 +1,7 @@
 ---
 name: explain-code
 description: Walk through a file, function, class, or module and explain what it does, how it works, and why it is structured that way. Pass a file path or a symbol name as the argument. Use when onboarding onto unfamiliar code, understanding a complex algorithm, or preparing to modify something you have not read before.
+summary: Explains what a file, function, class or module does, how it works and why it is structured that way.
 argument-hint: "<file-or-symbol>"
 allowed-tools: Read, Grep, Glob, Bash(git:*)
 model: inherit

@@ -1,6 +1,7 @@
 ---
 name: weekly-review
 description: "Produce a weekly review from the evidence in the repository and the workspace: commits and pull requests merged or open, issues closed and opened, decisions logged, research log entries, action items done and overdue, and what stalled, then a short plan for next week; written to a dated file so reviews accumulate. Use at the end of a working week, before a one-on-one or a status update, or when the week felt busy and it is unclear what got done."
+summary: Writes a dated weekly review from commits, pull requests, issues and logs, plus a short plan for next week.
 argument-hint: "[--since YYYY-MM-DD] [--author NAME]"
 allowed-tools: Read, Write, Glob, Grep, Bash(git:*), Bash(gh:*), Bash(date:*), Bash(ls:*)
 model: inherit

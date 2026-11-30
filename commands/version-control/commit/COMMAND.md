@@ -1,6 +1,7 @@
 ---
 name: commit
 description: "Create one well-formed commit from the current changes using the git-commit skill's rules: inspect the diff, honour the repo's commitlint and hooks, stage only understood files explicitly, write a conventional message whose body says why, and confirm before committing. Never pushes. Use when a piece of work is ready to be recorded in history, or when asked to commit."
+summary: Creates one conventional commit from the current changes, staging only understood files and confirming first.
 argument-hint: "[scope, ticket, or a hint about what to commit]"
 allowed-tools: Read, Grep, Glob, Bash(git:*)
 model: inherit

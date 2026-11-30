@@ -1,6 +1,7 @@
 ---
 name: clean-branches
 description: List local Git branches that are fully merged or stale and delete them safely after showing what would be removed, protecting main, master, develop, and the current branch. Pass --dry-run to preview. Unlike the finish-branch skill, which closes one active branch, this cleans up accumulated branches across the repository. Use when local branches have piled up and need safe cleanup.
+summary: Lists merged or stale local branches and deletes them after confirmation, sparing protected and current branches.
 argument-hint: "[--dry-run]"
 allowed-tools: Bash(git:*)
 model: inherit

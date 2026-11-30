@@ -1,6 +1,7 @@
 ---
 name: git-guard
 description: A PreToolUse hook for Bash that blocks git operations which destroy work or bypass review, with a reason Claude can act on. Stops force-pushes and deletions of protected branches (main, master, develop, or a configured list with globs), commit --no-verify, git clean -f, stash drop and clear, and hard resets, checkouts, or restores that would discard uncommitted changes. Splits compound commands so nothing hides behind a prefix. Use when Claude has git access and a mistake would cost shared history or uncommitted work.
+summary: Blocks force-pushes and deletions of protected git branches, plus other git commands that lose work.
 ---
 
 # git-guard

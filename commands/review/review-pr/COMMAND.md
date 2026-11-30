@@ -1,6 +1,7 @@
 ---
 name: review-pr
 description: "Review a pull request or the current branch with four specialist agents in parallel (code-reviewer for correctness and security, silent-failure-hunter, test-gap-analyzer, type-design-reviewer), then merge their findings into one severity-ranked review with file:line anchors and no duplicates, optionally posted to the PR with gh. Use when a PR is ready for review, before requesting human review, or when a branch needs a thorough second opinion in one pass."
+summary: Reviews a pull request with four specialist agents and merges their findings into one severity-ranked report.
 argument-hint: "[PR number or branch] [--post]"
 allowed-tools: Read, Grep, Glob, Bash(git:*), Bash(gh:*), Agent
 model: inherit

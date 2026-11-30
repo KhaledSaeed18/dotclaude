@@ -1,6 +1,7 @@
 ---
 name: pr
 description: "Take the current branch from uncommitted work to an open pull request: commit outstanding changes with the git-commit rules if asked, push with upstream tracking, write the PR title and body with the pr-description skill from the full branch diff, link the issue, and open it with gh against the right base. Confirms before pushing and before creating. Use when a branch is ready for review or when asked to open a PR."
+summary: Takes the current branch to an open pull request with a pushed upstream, a written description and the issue linked.
 argument-hint: "[--draft] [--base BRANCH] [issue number or title hint]"
 allowed-tools: Read, Grep, Glob, Bash(git:*), Bash(gh:*)
 model: inherit

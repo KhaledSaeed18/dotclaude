@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>citation-guard: Hook for Claude Code | dotclaude</title>
-    <meta name="description" content="A PostToolUse hook that checks every cite key in a .tex or .md file Claude just edited against the project&#39;s .bib and reports the ones that do not exist..." />
+    <meta name="description" content="Flags cite keys missing from the .bib file and duplicate or unverifiable entries right after an edit." />
     <link rel="canonical" href="https://dotclaude.khaledsaeed.tech/hook/citation-guard/" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="author" content="Khaled Saeed" />
@@ -15,20 +15,20 @@
     <meta property="og:site_name" content="dotclaude" />
     <meta property="og:url" content="https://dotclaude.khaledsaeed.tech/hook/citation-guard/" />
     <meta property="og:title" content="citation-guard: Hook for Claude Code | dotclaude" />
-    <meta property="og:description" content="A PostToolUse hook that checks every cite key in a .tex or .md file Claude just edited against the project&#39;s .bib and reports the ones that do not exist..." />
+    <meta property="og:description" content="Flags cite keys missing from the .bib file and duplicate or unverifiable entries right after an edit." />
     <meta property="og:image" content="https://dotclaude.khaledsaeed.tech/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="citation-guard: Hook for Claude Code | dotclaude" />
-    <meta name="twitter:description" content="A PostToolUse hook that checks every cite key in a .tex or .md file Claude just edited against the project&#39;s .bib and reports the ones that do not exist..." />
+    <meta name="twitter:description" content="Flags cite keys missing from the .bib file and duplicate or unverifiable entries right after an edit." />
     <meta name="twitter:image" content="https://dotclaude.khaledsaeed.tech/og-image.png" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/hook/citation-guard/#code","url":"https://dotclaude.khaledsaeed.tech/hook/citation-guard/","name":"citation-guard","alternateName":"Citation Guard","headline":"citation-guard: a Claude Code hook","description":"A PostToolUse hook that checks every cite key in a .tex or .md file Claude just edited against the project's .bib and reports the ones that do not exist, and after a .bib edit reports duplicate keys and entries with no DOI, arXiv id, or URL. Catches an invented citation in the same step it was written. Use when drafting a thesis, paper, or proposal with AI assistance, where a fabricated reference is the one unrecoverable error.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/hooks/academic/citation-guard","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Hook","academic","thesis"],"hasPart":[{"@type":"CreativeWork","name":"citation-guard.mjs"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Hooks","item":"https://dotclaude.khaledsaeed.tech/hooks/"},{"@type":"ListItem","position":3,"name":"Academic","item":"https://dotclaude.khaledsaeed.tech/category/academic/"},{"@type":"ListItem","position":4,"name":"citation-guard","item":"https://dotclaude.khaledsaeed.tech/hook/citation-guard/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/hook/citation-guard/#code","url":"https://dotclaude.khaledsaeed.tech/hook/citation-guard/","name":"citation-guard","alternateName":"Citation Guard","headline":"citation-guard: a Claude Code hook","description":"Flags cite keys missing from the .bib file and duplicate or unverifiable entries right after an edit.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/hooks/academic/citation-guard","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Hook","academic","thesis"],"hasPart":[{"@type":"CreativeWork","name":"citation-guard.mjs"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Hooks","item":"https://dotclaude.khaledsaeed.tech/hooks/"},{"@type":"ListItem","position":3,"name":"Academic","item":"https://dotclaude.khaledsaeed.tech/category/academic/"},{"@type":"ListItem","position":4,"name":"citation-guard","item":"https://dotclaude.khaledsaeed.tech/hook/citation-guard/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -58,7 +58,8 @@
             <p class="doc-kind"><span class="pill" data-type="hook"><span class="dot" aria-hidden="true"></span>Hook</span> <span>in <a href="/category/academic/">academic</a></span></p>
             <h1><code>citation-guard</code></h1>
             
-            <p class="lede">A PostToolUse hook that checks every cite key in a .tex or .md file Claude just edited against the project's .bib and reports the ones that do not exist, and after a .bib edit reports duplicate keys and entries with no DOI, arXiv id, or URL. Catches an invented citation in the same step it was written. Use when drafting a thesis, paper, or proposal with AI assistance, where a fabricated reference is the one unrecoverable error.</p>
+            <p class="lede">Flags cite keys missing from the .bib file and duplicate or unverifiable entries right after an edit.</p>
+            <p class="doc-desc">A PostToolUse hook that checks every cite key in a .tex or .md file Claude just edited against the project's .bib and reports the ones that do not exist, and after a .bib edit reports duplicate keys and entries with no DOI, arXiv id, or URL. Catches an invented citation in the same step it was written. Use when drafting a thesis, paper, or proposal with AI assistance, where a fabricated reference is the one unrecoverable error.</p>
             
           </header>
           <div class="doc-layout">

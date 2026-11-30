@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>notify: Hook for Claude Code | dotclaude</title>
-    <meta name="description" content="A Notification hook that turns Claude Code notifications into native desktop notifications (macOS osascript, Linux notify-send), so long-running sessions..." />
+    <meta name="description" content="Turns Claude Code notifications into native desktop alerts on macOS and Linux." />
     <link rel="canonical" href="https://dotclaude.khaledsaeed.tech/hook/notify/" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="author" content="Khaled Saeed" />
@@ -15,20 +15,20 @@
     <meta property="og:site_name" content="dotclaude" />
     <meta property="og:url" content="https://dotclaude.khaledsaeed.tech/hook/notify/" />
     <meta property="og:title" content="notify: Hook for Claude Code | dotclaude" />
-    <meta property="og:description" content="A Notification hook that turns Claude Code notifications into native desktop notifications (macOS osascript, Linux notify-send), so long-running sessions..." />
+    <meta property="og:description" content="Turns Claude Code notifications into native desktop alerts on macOS and Linux." />
     <meta property="og:image" content="https://dotclaude.khaledsaeed.tech/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="notify: Hook for Claude Code | dotclaude" />
-    <meta name="twitter:description" content="A Notification hook that turns Claude Code notifications into native desktop notifications (macOS osascript, Linux notify-send), so long-running sessions..." />
+    <meta name="twitter:description" content="Turns Claude Code notifications into native desktop alerts on macOS and Linux." />
     <meta name="twitter:image" content="https://dotclaude.khaledsaeed.tech/og-image.png" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/hook/notify/#code","url":"https://dotclaude.khaledsaeed.tech/hook/notify/","name":"notify","alternateName":"Notify","headline":"notify: a Claude Code hook","description":"A Notification hook that turns Claude Code notifications into native desktop notifications (macOS osascript, Linux notify-send), so long-running sessions can be left in the background and still get your attention when Claude needs input. Message text is sanitized before reaching the OS tool. Use when you run long agent sessions and miss the moments they stop to ask something.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/hooks/automation/notify","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Hook","automation","notify"],"hasPart":[{"@type":"CreativeWork","name":"notify.mjs"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Hooks","item":"https://dotclaude.khaledsaeed.tech/hooks/"},{"@type":"ListItem","position":3,"name":"Automation","item":"https://dotclaude.khaledsaeed.tech/category/automation/"},{"@type":"ListItem","position":4,"name":"notify","item":"https://dotclaude.khaledsaeed.tech/hook/notify/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/hook/notify/#code","url":"https://dotclaude.khaledsaeed.tech/hook/notify/","name":"notify","alternateName":"Notify","headline":"notify: a Claude Code hook","description":"Turns Claude Code notifications into native desktop alerts on macOS and Linux.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/hooks/automation/notify","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Hook","automation","notify"],"hasPart":[{"@type":"CreativeWork","name":"notify.mjs"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Hooks","item":"https://dotclaude.khaledsaeed.tech/hooks/"},{"@type":"ListItem","position":3,"name":"Automation","item":"https://dotclaude.khaledsaeed.tech/category/automation/"},{"@type":"ListItem","position":4,"name":"notify","item":"https://dotclaude.khaledsaeed.tech/hook/notify/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -58,7 +58,8 @@
             <p class="doc-kind"><span class="pill" data-type="hook"><span class="dot" aria-hidden="true"></span>Hook</span> <span>in <a href="/category/automation/">automation</a></span></p>
             <h1><code>notify</code></h1>
             
-            <p class="lede">A Notification hook that turns Claude Code notifications into native desktop notifications (macOS osascript, Linux notify-send), so long-running sessions can be left in the background and still get your attention when Claude needs input. Message text is sanitized before reaching the OS tool. Use when you run long agent sessions and miss the moments they stop to ask something.</p>
+            <p class="lede">Turns Claude Code notifications into native desktop alerts on macOS and Linux.</p>
+            <p class="doc-desc">A Notification hook that turns Claude Code notifications into native desktop notifications (macOS osascript, Linux notify-send), so long-running sessions can be left in the background and still get your attention when Claude needs input. Message text is sanitized before reaching the OS tool. Use when you run long agent sessions and miss the moments they stop to ask something.</p>
             
           </header>
           <div class="doc-layout">
@@ -147,7 +148,7 @@
 
               </div>
               <p class="note">This is the hook as installed, rendered from <a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/hooks/automation/notify" rel="noopener">its source on GitHub</a>. <a href="index.md">Read it as Markdown</a>.</p>
-              <h2 id="related">More in automation</h2><ul class="doc-list"><li data-type="hook"><span class="dot" aria-hidden="true"></span><a href="https://dotclaude.khaledsaeed.tech/hook/format-on-edit/">format-on-edit</a><span class="desc">A PostToolUse hook that runs the project's own formatter (Biome, Prettier, gofmt, rustfmt, or ruff) on each file Claude Code edits or writes, so every...</span></li></ul>
+              <h2 id="related">More in automation</h2><ul class="doc-list"><li data-type="hook"><span class="dot" aria-hidden="true"></span><a href="https://dotclaude.khaledsaeed.tech/hook/format-on-edit/">format-on-edit</a><span class="desc">Formats each file Claude edits with the project's own formatter, so changes land already formatted.</span></li></ul>
               <nav class="pager" aria-label="More hooks">
                 <a rel="prev" href="https://dotclaude.khaledsaeed.tech/hook/format-on-edit/"><small>Previous hook</small><code>format-on-edit</code></a>
                 <a rel="next" href="https://dotclaude.khaledsaeed.tech/hook/precompact-saver/"><small>Next hook</small><code>precompact-saver</code></a>

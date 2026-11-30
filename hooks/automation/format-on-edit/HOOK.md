@@ -1,6 +1,7 @@
 ---
 name: format-on-edit
 description: A PostToolUse hook that runs the project's own formatter (Biome, Prettier, gofmt, rustfmt, or ruff) on each file Claude Code edits or writes, so every change lands already formatted. Detects the formatter from project config, uses only locally installed binaries, and does nothing when no formatter applies. Use to eliminate style drift and formatting-only diffs from agent sessions.
+summary: Formats each file Claude edits with the project's own formatter, so changes land already formatted.
 ---
 
 # format-on-edit

@@ -1,6 +1,7 @@
 ---
 name: deploy-setup
 description: Add container packaging and a GHCR to Coolify pipeline to the current repository, then list the owner actions left. Use when a project needs to go from code to automatic deploys on a VPS.
+summary: Adds container packaging and a GHCR to Coolify deploy pipeline to a repository and lists the owner's remaining steps.
 argument-hint: "[next|express] [--domain <host>] [--coolify <url>] [--branch-only]"
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 model: inherit

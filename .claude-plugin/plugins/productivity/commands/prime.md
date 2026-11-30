@@ -1,6 +1,7 @@
 ---
 name: prime
 description: Load project context into the session by reading key files and recent history. Primes the model with package metadata, architecture notes, recent commits, and directory structure so it can give better answers immediately. Use at the start of a session when switching to an unfamiliar repository or after a long break from a project.
+summary: Loads project context into the session from package metadata, architecture notes, recent commits and the directory layout.
 argument-hint: "[scope]"
 allowed-tools: Read, Glob, Grep, Bash(git:*), Bash(ls:*), Bash(find:*), Bash(cat:*)
 model: inherit

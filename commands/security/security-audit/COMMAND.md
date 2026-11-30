@@ -1,6 +1,7 @@
 ---
 name: security-audit
 description: Run a full-codebase security audit covering OWASP Top 10:2025 vulnerability classes, auth logic, secret handling, input validation, dependency CVEs, and supply-chain risk, producing a findings report ranked by severity. Broader than the secret-scan skill, which scans a single diff. Pass a path to limit the audit. Use when a full-codebase or module-level security review is needed.
+summary: Audits the whole codebase against OWASP Top 10 classes and returns findings ranked by severity.
 argument-hint: "[scope-path]"
 allowed-tools: Read, Grep, Glob, Bash(npm:*), Bash(git:*), Bash(find:*), Bash(grep:*)
 model: inherit

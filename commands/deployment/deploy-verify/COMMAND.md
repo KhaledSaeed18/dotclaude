@@ -1,6 +1,7 @@
 ---
 name: deploy-verify
 description: Run the server-side verification of a deployment and report pass or fail per check. Use when a deploy finished, after a cutover, or before closing a release.
+summary: Runs server-side checks on a deployment and reports pass or fail for each one.
 argument-hint: "<domain> [--app <coolify-resource-name>] [--api <api-resource-name>] [--run <workflow-run-id>] [--ssh <alias>]"
 allowed-tools: Read, Bash, Glob, Grep
 model: inherit

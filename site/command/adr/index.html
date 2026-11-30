@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>adr: Command for Claude Code | dotclaude</title>
-    <meta name="description" content="Write an Architecture Decision Record from the current discussion or a stated decision: numbers it in sequence under docs/adr/, captures context, the..." />
+    <meta name="description" content="Writes a numbered Architecture Decision Record under docs/adr/ with context, options, decision and consequences." />
     <link rel="canonical" href="https://dotclaude.khaledsaeed.tech/command/adr/" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="author" content="Khaled Saeed" />
@@ -15,20 +15,20 @@
     <meta property="og:site_name" content="dotclaude" />
     <meta property="og:url" content="https://dotclaude.khaledsaeed.tech/command/adr/" />
     <meta property="og:title" content="adr: Command for Claude Code | dotclaude" />
-    <meta property="og:description" content="Write an Architecture Decision Record from the current discussion or a stated decision: numbers it in sequence under docs/adr/, captures context, the..." />
+    <meta property="og:description" content="Writes a numbered Architecture Decision Record under docs/adr/ with context, options, decision and consequences." />
     <meta property="og:image" content="https://dotclaude.khaledsaeed.tech/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="adr: Command for Claude Code | dotclaude" />
-    <meta name="twitter:description" content="Write an Architecture Decision Record from the current discussion or a stated decision: numbers it in sequence under docs/adr/, captures context, the..." />
+    <meta name="twitter:description" content="Writes a numbered Architecture Decision Record under docs/adr/ with context, options, decision and consequences." />
     <meta name="twitter:image" content="https://dotclaude.khaledsaeed.tech/og-image.png" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/command/adr/#code","url":"https://dotclaude.khaledsaeed.tech/command/adr/","name":"adr","alternateName":"Adr","headline":"adr: a Claude Code command","description":"Write an Architecture Decision Record from the current discussion or a stated decision: numbers it in sequence under docs/adr/, captures context, the options considered with their trade-offs, the decision, and its consequences, in the adr-writing skill's format and the repo's existing ADR style if one exists. Use when a design choice has just been made in conversation, when a reviewer asks why something was done this way, or when a decision needs to outlive the people who made it.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/commands/documentation/adr","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Command","documentation","docs"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Commands","item":"https://dotclaude.khaledsaeed.tech/commands/"},{"@type":"ListItem","position":3,"name":"Documentation","item":"https://dotclaude.khaledsaeed.tech/category/documentation/"},{"@type":"ListItem","position":4,"name":"adr","item":"https://dotclaude.khaledsaeed.tech/command/adr/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/command/adr/#code","url":"https://dotclaude.khaledsaeed.tech/command/adr/","name":"adr","alternateName":"Adr","headline":"adr: a Claude Code command","description":"Writes a numbered Architecture Decision Record under docs/adr/ with context, options, decision and consequences.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/commands/documentation/adr","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Command","documentation","docs"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Commands","item":"https://dotclaude.khaledsaeed.tech/commands/"},{"@type":"ListItem","position":3,"name":"Documentation","item":"https://dotclaude.khaledsaeed.tech/category/documentation/"},{"@type":"ListItem","position":4,"name":"adr","item":"https://dotclaude.khaledsaeed.tech/command/adr/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -58,7 +58,8 @@
             <p class="doc-kind"><span class="pill" data-type="command"><span class="dot" aria-hidden="true"></span>Command</span> <span>in <a href="/category/documentation/">documentation</a></span></p>
             <h1><code>adr</code></h1>
             
-            <p class="lede">Write an Architecture Decision Record from the current discussion or a stated decision: numbers it in sequence under docs/adr/, captures context, the options considered with their trade-offs, the decision, and its consequences, in the adr-writing skill's format and the repo's existing ADR style if one exists. Use when a design choice has just been made in conversation, when a reviewer asks why something was done this way, or when a decision needs to outlive the people who made it.</p>
+            <p class="lede">Writes a numbered Architecture Decision Record under docs/adr/ with context, options, decision and consequences.</p>
+            <p class="doc-desc">Write an Architecture Decision Record from the current discussion or a stated decision: numbers it in sequence under docs/adr/, captures context, the options considered with their trade-offs, the decision, and its consequences, in the adr-writing skill's format and the repo's existing ADR style if one exists. Use when a design choice has just been made in conversation, when a reviewer asks why something was done this way, or when a decision needs to outlive the people who made it.</p>
             <dl class="doc-facts"><dt>Arguments</dt><dd>&lt;decision title&gt; [--supersedes N] [--status proposed|accepted]</dd><dt>Model</dt><dd>inherit</dd><dt>Allowed tools</dt><dd>Read, Write, Glob, Grep, Bash(git:*), Bash(ls:*), Bash(date:*)</dd></dl>
           </header>
           <div class="doc-layout">

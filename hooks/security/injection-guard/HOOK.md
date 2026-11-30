@@ -1,6 +1,7 @@
 ---
 name: injection-guard
 description: A UserPromptSubmit hook that scans incoming prompts for prompt-injection and jailbreak patterns (instruction overrides, system-prompt extraction attempts, role reassignments, DAN/developer-mode activations) before Claude processes them. Use to add a deterministic pre-Claude safety layer against injection attacks.
+summary: Blocks prompts that match prompt-injection and jailbreak patterns before the model sees them.
 ---
 
 # injection-guard

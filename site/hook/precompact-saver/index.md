@@ -1,6 +1,7 @@
 ---
 name: precompact-saver
 description: A PreCompact hook that snapshots the full session transcript to .claude/compact-backups/ right before Claude Code compacts the context, so exact instructions, tool output, and decisions survive after the summary drops them. Keeps the newest ten snapshots and prunes the rest. Use when long sessions get compacted and you need a reliable record of what was said before the summary.
+summary: Saves a full transcript snapshot before context compaction so exact details survive the summary.
 ---
 
 # precompact-saver

@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>format-on-edit: Hook for Claude Code | dotclaude</title>
-    <meta name="description" content="A PostToolUse hook that runs the project&#39;s own formatter (Biome, Prettier, gofmt, rustfmt, or ruff) on each file Claude Code edits or writes, so every..." />
+    <meta name="description" content="Formats each file Claude edits with the project&#39;s own formatter, so changes land already formatted." />
     <link rel="canonical" href="https://dotclaude.khaledsaeed.tech/hook/format-on-edit/" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="author" content="Khaled Saeed" />
@@ -15,20 +15,20 @@
     <meta property="og:site_name" content="dotclaude" />
     <meta property="og:url" content="https://dotclaude.khaledsaeed.tech/hook/format-on-edit/" />
     <meta property="og:title" content="format-on-edit: Hook for Claude Code | dotclaude" />
-    <meta property="og:description" content="A PostToolUse hook that runs the project&#39;s own formatter (Biome, Prettier, gofmt, rustfmt, or ruff) on each file Claude Code edits or writes, so every..." />
+    <meta property="og:description" content="Formats each file Claude edits with the project&#39;s own formatter, so changes land already formatted." />
     <meta property="og:image" content="https://dotclaude.khaledsaeed.tech/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="format-on-edit: Hook for Claude Code | dotclaude" />
-    <meta name="twitter:description" content="A PostToolUse hook that runs the project&#39;s own formatter (Biome, Prettier, gofmt, rustfmt, or ruff) on each file Claude Code edits or writes, so every..." />
+    <meta name="twitter:description" content="Formats each file Claude edits with the project&#39;s own formatter, so changes land already formatted." />
     <meta name="twitter:image" content="https://dotclaude.khaledsaeed.tech/og-image.png" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/hook/format-on-edit/#code","url":"https://dotclaude.khaledsaeed.tech/hook/format-on-edit/","name":"format-on-edit","alternateName":"Format On Edit","headline":"format-on-edit: a Claude Code hook","description":"A PostToolUse hook that runs the project's own formatter (Biome, Prettier, gofmt, rustfmt, or ruff) on each file Claude Code edits or writes, so every change lands already formatted. Detects the formatter from project config, uses only locally installed binaries, and does nothing when no formatter applies. Use to eliminate style drift and formatting-only diffs from agent sessions.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/hooks/automation/format-on-edit","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Hook","automation","format-on-edit"],"hasPart":[{"@type":"CreativeWork","name":"format-on-edit.mjs"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Hooks","item":"https://dotclaude.khaledsaeed.tech/hooks/"},{"@type":"ListItem","position":3,"name":"Automation","item":"https://dotclaude.khaledsaeed.tech/category/automation/"},{"@type":"ListItem","position":4,"name":"format-on-edit","item":"https://dotclaude.khaledsaeed.tech/hook/format-on-edit/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/hook/format-on-edit/#code","url":"https://dotclaude.khaledsaeed.tech/hook/format-on-edit/","name":"format-on-edit","alternateName":"Format On Edit","headline":"format-on-edit: a Claude Code hook","description":"Formats each file Claude edits with the project's own formatter, so changes land already formatted.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/hooks/automation/format-on-edit","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Hook","automation","format-on-edit"],"hasPart":[{"@type":"CreativeWork","name":"format-on-edit.mjs"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Hooks","item":"https://dotclaude.khaledsaeed.tech/hooks/"},{"@type":"ListItem","position":3,"name":"Automation","item":"https://dotclaude.khaledsaeed.tech/category/automation/"},{"@type":"ListItem","position":4,"name":"format-on-edit","item":"https://dotclaude.khaledsaeed.tech/hook/format-on-edit/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -58,7 +58,8 @@
             <p class="doc-kind"><span class="pill" data-type="hook"><span class="dot" aria-hidden="true"></span>Hook</span> <span>in <a href="/category/automation/">automation</a></span></p>
             <h1><code>format-on-edit</code></h1>
             
-            <p class="lede">A PostToolUse hook that runs the project's own formatter (Biome, Prettier, gofmt, rustfmt, or ruff) on each file Claude Code edits or writes, so every change lands already formatted. Detects the formatter from project config, uses only locally installed binaries, and does nothing when no formatter applies. Use to eliminate style drift and formatting-only diffs from agent sessions.</p>
+            <p class="lede">Formats each file Claude edits with the project's own formatter, so changes land already formatted.</p>
+            <p class="doc-desc">A PostToolUse hook that runs the project's own formatter (Biome, Prettier, gofmt, rustfmt, or ruff) on each file Claude Code edits or writes, so every change lands already formatted. Detects the formatter from project config, uses only locally installed binaries, and does nothing when no formatter applies. Use to eliminate style drift and formatting-only diffs from agent sessions.</p>
             
           </header>
           <div class="doc-layout">
@@ -150,7 +151,7 @@ cat src/messy.ts
 
               </div>
               <p class="note">This is the hook as installed, rendered from <a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/hooks/automation/format-on-edit" rel="noopener">its source on GitHub</a>. <a href="index.md">Read it as Markdown</a>.</p>
-              <h2 id="related">More in automation</h2><ul class="doc-list"><li data-type="hook"><span class="dot" aria-hidden="true"></span><a href="https://dotclaude.khaledsaeed.tech/hook/notify/">notify</a><span class="desc">A Notification hook that turns Claude Code notifications into native desktop notifications (macOS osascript, Linux notify-send), so long-running sessions...</span></li></ul>
+              <h2 id="related">More in automation</h2><ul class="doc-list"><li data-type="hook"><span class="dot" aria-hidden="true"></span><a href="https://dotclaude.khaledsaeed.tech/hook/notify/">notify</a><span class="desc">Turns Claude Code notifications into native desktop alerts on macOS and Linux.</span></li></ul>
               <nav class="pager" aria-label="More hooks">
                 <a rel="prev" href="https://dotclaude.khaledsaeed.tech/hook/citation-guard/"><small>Previous hook</small><code>citation-guard</code></a>
                 <a rel="next" href="https://dotclaude.khaledsaeed.tech/hook/notify/"><small>Next hook</small><code>notify</code></a>

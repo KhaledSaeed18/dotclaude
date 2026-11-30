@@ -1,6 +1,7 @@
 ---
 name: todo-triage
 description: Inventory every TODO, FIXME, HACK, and XXX comment, enrich each with age and author from git blame, classify them (bug risk, missing feature, cleanup, obsolete), and produce a prioritized triage table with recommended dispositions. Pass a path to limit the scan. Use when technical-debt comments have accumulated and nobody knows which ones still matter.
+summary: Inventories TODO, FIXME and HACK comments with git blame age and returns a prioritized triage table.
 argument-hint: "[path]"
 allowed-tools: Read, Grep, Glob, Bash(git:*)
 model: inherit

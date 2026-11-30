@@ -1,6 +1,7 @@
 ---
 name: tool-call-logger
 description: A PreToolUse/PostToolUse hook that appends one JSON line per tool call (tool name, inputs, and response) to a local log file, with secret redaction and payload truncation. Use to audit, debug, or observe exactly what Claude Code did during a session.
+summary: Appends every tool call to a local JSONL log, with secrets redacted and large payloads truncated.
 ---
 
 # tool-call-logger

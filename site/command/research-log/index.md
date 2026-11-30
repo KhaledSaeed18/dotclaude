@@ -1,6 +1,7 @@
 ---
 name: research-log
 description: "Append a dated entry to the thesis research log (RESEARCH_LOG.md) recording what was read, done, decided, and what comes next, pulling the day's evidence from git history, new reading notes, and the conversation, so progress is never reconstructed from memory before a supervisor meeting. Use at the end of a working session, after a decision, or when asked what happened this week."
+summary: Appends a dated thesis research log entry built from git history, reading notes and the conversation.
 argument-hint: "[free text for the entry, or nothing to build it from today's activity]"
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash(git:*), Bash(ls:*), Bash(find:*), Bash(date:*)
 model: inherit

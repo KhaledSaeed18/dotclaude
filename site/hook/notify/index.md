@@ -1,6 +1,7 @@
 ---
 name: notify
 description: A Notification hook that turns Claude Code notifications into native desktop notifications (macOS osascript, Linux notify-send), so long-running sessions can be left in the background and still get your attention when Claude needs input. Message text is sanitized before reaching the OS tool. Use when you run long agent sessions and miss the moments they stop to ask something.
+summary: Turns Claude Code notifications into native desktop alerts on macOS and Linux.
 ---
 
 # notify

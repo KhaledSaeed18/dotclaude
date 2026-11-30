@@ -1,6 +1,7 @@
 ---
 name: session-context
 description: A SessionStart hook that orients every new session before the first prompt by injecting the current branch, ahead/behind status, uncommitted files, the last few commits, and any HANDOFF.md left by a previous session as context. Reads only; writes nothing. Use when sessions keep starting cold, re-discovering repo state, or missing a handoff document that was written for them.
+summary: Injects the branch, uncommitted files, recent commits and any handoff note when a session starts.
 ---
 
 # session-context

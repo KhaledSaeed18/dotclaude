@@ -1,6 +1,7 @@
 ---
 name: branch-protect
 description: A UserPromptSubmit hook that, once per session, tells Claude the checkout is on a protected branch (main, master, develop, or a configured list) so it creates a feature branch before editing or committing. Advisory context only; it never blocks. Use alongside git-guard when work keeps landing directly on main because nobody branched first.
+summary: Reminds Claude once per session to create a feature branch when the checkout is on a protected branch.
 ---
 
 # branch-protect

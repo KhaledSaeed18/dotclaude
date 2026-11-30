@@ -1,6 +1,7 @@
 ---
 name: subagent-summary
 description: A SubagentStop hook that appends one JSON line per finished subagent to a project log (timestamp, session, agent id, and the first 300 characters of its final report), giving delegated and parallel work an audit trail. Use when sessions fan work out to subagents and you want to see afterwards what each one did and reported.
+summary: Logs one JSON line per finished subagent with the start of its final report.
 ---
 
 # subagent-summary
