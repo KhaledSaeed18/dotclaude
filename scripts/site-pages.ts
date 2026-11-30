@@ -154,17 +154,50 @@ function jsonLd(graph: unknown[]): string {
   return `<script type="application/ld+json">${json}</script>`;
 }
 
+/** `name -> type` for every item, the lookup `renderMarkdown` uses for mentions. */
+export function mentionTypes(items: Array<{ name: string; type: string }>): Map<string, string> {
+  return new Map(items.map((item) => [item.name, item.type]));
+}
+
+/**
+ * The page path an inline code span points at: `/<type>/<name>/` when the text,
+ * with an optional leading `/` (a command), is exactly another item's name.
+ */
+export function mentionHref(
+  code: string,
+  mentions: { self: string; types: ReadonlyMap<string, string> },
+): string | undefined {
+  const name = code.replace(/^\//, "");
+  if (name === mentions.self) return undefined;
+  const type = mentions.types.get(name);
+  return type ? `/${type}/${name}/` : undefined;
+}
+
 /**
  * Markdown to HTML for a manifest body. Relative links (companion files) are
  * rewritten to the item's folder on GitHub, headings get stable ids, and
  * everything else is GitHub-flavoured markdown.
  */
-export function renderMarkdown(body: string, blobBase: string): string {
+export function renderMarkdown(
+  body: string,
+  blobBase: string,
+  mentions?: { self: string; types: ReadonlyMap<string, string> },
+): string {
   const marked = new Marked({ gfm: true });
+  // Inline code that names another item becomes a link, unless it already
+  // sits inside one (an anchor inside an anchor is invalid HTML).
+  let inLink = false;
   marked.use({
     renderer: {
+      codespan(token) {
+        const code = `<code>${escapeHtml(token.text)}</code>`;
+        const href = !inLink && mentions ? mentionHref(token.text, mentions) : undefined;
+        return href ? `<a href="${escapeAttr(href)}">${code}</a>` : code;
+      },
       link(token) {
+        inLink = true;
         const text = this.parser.parseInline(token.tokens);
+        inLink = false;
         let href = token.href;
         if (!/^(?:[a-z]+:|#|\/)/i.test(href)) {
           href = `${blobBase}/${href.replace(/^\.\//, "")}`;
@@ -486,7 +519,10 @@ function buildItemPage(model: PageModel, item: PageItem, source: PageSource): st
   const facts = source.facts
     .map(([label, value]) => `<dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd>`)
     .join("");
-  const body = renderMarkdown(source.body, blobBase);
+  const body = renderMarkdown(source.body, blobBase, {
+    self: item.name,
+    types: mentionTypes(model.items),
+  });
   const headings = headingsOf(body);
 
   const pluginWay =
@@ -553,7 +589,7 @@ function buildItemPage(model: PageModel, item: PageItem, source: PageSource): st
 
   const main = `        <article class="doc" data-type="${item.type}">
           <header class="doc-head">
-            <p class="doc-kind"><span class="pill" data-type="${item.type}"><span class="dot" aria-hidden="true"></span>${escapeHtml(type.noun)}</span> <span>in <a href="/?category=${encodeURIComponent(item.category)}">${escapeHtml(item.category)}</a></span></p>
+            <p class="doc-kind"><span class="pill" data-type="${item.type}"><span class="dot" aria-hidden="true"></span>${escapeHtml(type.noun)}</span> <span>in <a href="/category/${encodeURIComponent(item.category)}/">${escapeHtml(item.category)}</a></span></p>
             <h1><code>${escapeHtml(item.name)}</code></h1>
             ${showTitle ? `<p class="doc-title">${escapeHtml(item.title)}</p>` : ""}
             <p class="lede">${escapeHtml(item.summary ?? item.description)}</p>
@@ -593,7 +629,7 @@ ${body}
                 <ul class="side-list">
                   <li><a href="${escapeAttr(item.docs)}" rel="noopener">Source on GitHub</a></li>
                   <li><a href="index.md">Markdown</a></li>
-                  <li><a href="/?type=${encodeURIComponent(item.type)}">All ${escapeHtml(type.label.toLowerCase())}</a></li>
+                  <li><a href="/${encodeURIComponent(item.type)}s/">All ${escapeHtml(type.label.toLowerCase())}</a></li>
                 </ul>
               </div>
             </aside>
@@ -630,9 +666,15 @@ ${body}
           "@type": "ListItem",
           position: 2,
           name: type.label,
-          item: `${registry.site}/?type=${item.type}`,
+          item: typeHubUrl(registry.site, type),
         },
-        { "@type": "ListItem", position: 3, name: item.name, item: url },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: titleCase(item.category),
+          item: categoryUrl(registry.site, item.category),
+        },
+        { "@type": "ListItem", position: 4, name: item.name, item: url },
       ],
     },
     websiteNode(registry),
@@ -646,7 +688,8 @@ ${body}
     graph,
     breadcrumb: [
       [registry.name, "/"],
-      [type.label, `/?type=${item.type}`],
+      [type.label, `/${item.type}s/`],
+      [titleCase(item.category), `/category/${item.category}/`],
       [item.name, url],
     ],
     section: "catalog",
@@ -940,7 +983,7 @@ ${model.types
               <h3><span class="dot" aria-hidden="true"></span>${escapeHtml(t.noun)}</h3>
               <p>${escapeHtml(TYPE_EXPLAINERS[t.type] ?? "")}</p>
               <p>Installs to <code>${escapeHtml(t.targetBase)}/${t.layout === "folder" ? "&lt;name&gt;/" : "&lt;name&gt;.md"}</code></p>
-              <a href="/?type=${t.type}">Browse ${t.count} ${escapeHtml(t.label.toLowerCase())}</a>
+              <a href="/${t.type}s/">Browse ${t.count} ${escapeHtml(t.label.toLowerCase())}</a>
             </article>`,
   )
   .join("\n")}

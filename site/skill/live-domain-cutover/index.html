@@ -28,7 +28,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/live-domain-cutover/#code","url":"https://dotclaude.khaledsaeed.tech/skill/live-domain-cutover/","name":"live-domain-cutover","alternateName":"Live Domain Cutover","headline":"live-domain-cutover: a Claude Code skill","description":"Move a live domain from one host to another without downtime or lost sessions, with a rehearsal, a timed DNS switch, a soak and the old host removed. Use when migrating a production app between hosting platforms.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/deployment/live-domain-cutover","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","deployment","deploy"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/?type=skill"},{"@type":"ListItem","position":3,"name":"live-domain-cutover","item":"https://dotclaude.khaledsaeed.tech/skill/live-domain-cutover/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/live-domain-cutover/#code","url":"https://dotclaude.khaledsaeed.tech/skill/live-domain-cutover/","name":"live-domain-cutover","alternateName":"Live Domain Cutover","headline":"live-domain-cutover: a Claude Code skill","description":"Move a live domain from one host to another without downtime or lost sessions, with a rehearsal, a timed DNS switch, a soak and the old host removed. Use when migrating a production app between hosting platforms.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/deployment/live-domain-cutover","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","deployment","deploy"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/skills/"},{"@type":"ListItem","position":3,"name":"Deployment","item":"https://dotclaude.khaledsaeed.tech/category/deployment/"},{"@type":"ListItem","position":4,"name":"live-domain-cutover","item":"https://dotclaude.khaledsaeed.tech/skill/live-domain-cutover/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -52,10 +52,10 @@
     </header>
     <main class="page" id="main">
       <div class="wrap">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/?type=skill">Skills</a></li><li aria-current="page">live-domain-cutover</li></ol></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/skills/">Skills</a></li><li><a href="/category/deployment/">Deployment</a></li><li aria-current="page">live-domain-cutover</li></ol></nav>
         <article class="doc" data-type="skill">
           <header class="doc-head">
-            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/?category=deployment">deployment</a></span></p>
+            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/category/deployment/">deployment</a></span></p>
             <h1><code>live-domain-cutover</code></h1>
             
             <p class="lede">Move a live domain from one host to another without downtime or lost sessions, with a rehearsal, a timed DNS switch, a soak and the old host removed. Use when migrating a production app between hosting platforms.</p>
@@ -97,14 +97,14 @@ dig +short NS &lt;zone&gt;                          # authoritative servers to q
 </code></pre>
 <p>Write both into the deployment doc together with the new host&#39;s address. Ask the owner to lower the TTL of that record to 1 min now; continue only after <code>dig +noall +answer &lt;domain&gt; @&lt;ns&gt;</code> shows the lower TTL.</p>
 <h3 id="step-2-rehearse-on-a-sibling-name">Step 2: Rehearse on a sibling name</h3>
-<p>Owner adds an A record <code>&lt;name&gt;-next</code> to the new host (TTL 1 min). Deploy the application with only <code>https://&lt;name&gt;-next.&lt;zone&gt;</code> as its domain. Run the whole <code>deploy-verification</code> skill there: certificate, container contract, rolling update, client address, signed-in pages in every locale. Compare response headers with the old host and add anything missing (a platform edge often adds <code>Strict-Transport-Security</code>). Fix and redeploy until every line passes. Nothing on the real domain has changed yet.</p>
+<p>Owner adds an A record <code>&lt;name&gt;-next</code> to the new host (TTL 1 min). Deploy the application with only <code>https://&lt;name&gt;-next.&lt;zone&gt;</code> as its domain. Run the whole <a href="/skill/deploy-verification/"><code>deploy-verification</code></a> skill there: certificate, container contract, rolling update, client address, signed-in pages in every locale. Compare response headers with the old host and add anything missing (a platform edge often adds <code>Strict-Transport-Security</code>). Fix and redeploy until every line passes. Nothing on the real domain has changed yet.</p>
 <h3 id="step-3-cut-over">Step 3: Cut over</h3>
 <p>At a quiet time agreed with the owner, they replace the record: delete the old <code>&lt;name&gt;</code> record, add A <code>&lt;name&gt;</code> to the new host, TTL 1 min. Then, in this order:</p>
 <ol>
 <li>Poll the authoritative server until it answers the new address (<code>dig +short &lt;domain&gt; @&lt;ns&gt;</code>), then 1.1.1.1 and 8.8.8.8.</li>
 <li>Set <code>https://&lt;domain&gt;</code> as the application&#39;s only domain in Coolify (drop <code>&lt;name&gt;-next</code>), redeploy so the router re-registers, and watch the certificate: <code>openssl s_client ... -verify_return_error</code> until <code>Verify return code: 0</code>.</li>
 <li>Switch the pipeline&#39;s probe variable (<code>SITE_URL</code> or <code>READINESS_URL</code>) to the real domain.</li>
-<li>Run <code>deploy-verification</code> again on the real domain. The owner reloads their already signed-in tab: the session must survive.</li>
+<li>Run <a href="/skill/deploy-verification/"><code>deploy-verification</code></a> again on the real domain. The owner reloads their already signed-in tab: the session must survive.</li>
 </ol>
 <p>Expected window: at most a couple of minutes during which some visitors still reach the old host, which still works. If anything fails, the owner restores the recorded value and the new host is debugged without pressure.</p>
 <h3 id="step-4-soak-then-remove-the-old-host">Step 4: Soak, then remove the old host</h3>
@@ -115,7 +115,7 @@ dig +short NS &lt;zone&gt;                          # authoritative servers to q
 <li>GitHub: remove the old host&#39;s app access to the repository, delete deployment environments it created, remove any webhook or deploy-hook secret that called it (in every repository, including a backend pipeline that triggered the front-end).</li>
 <li>Docs: the deployment doc records the cutover and drops the migration section; references to the old host remain only as history.</li>
 </ul>
-<p>Verify each: <code>dig</code> for the records, <code>gh api repos/&lt;owner&gt;/&lt;repo&gt;/environments</code>, <code>gh secret list</code> in each repository, a last <code>deploy-verification</code> pass.</p>
+<p>Verify each: <code>dig</code> for the records, <code>gh api repos/&lt;owner&gt;/&lt;repo&gt;/environments</code>, <code>gh secret list</code> in each repository, a last <a href="/skill/deploy-verification/"><code>deploy-verification</code></a> pass.</p>
 <p>Report the timeline with timestamps, the rollback value kept until removal, every verification result, and the follow-ups left in other repositories.</p>
 
               </div>
@@ -146,7 +146,7 @@ dig +short NS &lt;zone&gt;                          # authoritative servers to q
                 <ul class="side-list">
                   <li><a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/deployment/live-domain-cutover" rel="noopener">Source on GitHub</a></li>
                   <li><a href="index.md">Markdown</a></li>
-                  <li><a href="/?type=skill">All skills</a></li>
+                  <li><a href="/skills/">All skills</a></li>
                 </ul>
               </div>
             </aside>

@@ -28,7 +28,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/citation-verifier/#code","url":"https://dotclaude.khaledsaeed.tech/skill/citation-verifier/","name":"citation-verifier","alternateName":"Citation Verifier","headline":"citation-verifier: a Claude Code skill","description":"Audit every citation in a chapter, paper, or proposal against the .bib file and the real world: each cite key must exist, each entry must resolve to a live DOI or arXiv record whose title, authors, and year match, and each claim attributed to a source must be supported by that source's note or text. Reports unverified, mismatched, and unsupported citations with the fix. Use before sending a draft to a supervisor, before submission, or whenever text was drafted with AI assistance and a fabricated reference would be fatal.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/academic/citation-verifier","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","academic","thesis"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/?type=skill"},{"@type":"ListItem","position":3,"name":"citation-verifier","item":"https://dotclaude.khaledsaeed.tech/skill/citation-verifier/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/citation-verifier/#code","url":"https://dotclaude.khaledsaeed.tech/skill/citation-verifier/","name":"citation-verifier","alternateName":"Citation Verifier","headline":"citation-verifier: a Claude Code skill","description":"Audit every citation in a chapter, paper, or proposal against the .bib file and the real world: each cite key must exist, each entry must resolve to a live DOI or arXiv record whose title, authors, and year match, and each claim attributed to a source must be supported by that source's note or text. Reports unverified, mismatched, and unsupported citations with the fix. Use before sending a draft to a supervisor, before submission, or whenever text was drafted with AI assistance and a fabricated reference would be fatal.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/academic/citation-verifier","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","academic","thesis"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/skills/"},{"@type":"ListItem","position":3,"name":"Academic","item":"https://dotclaude.khaledsaeed.tech/category/academic/"},{"@type":"ListItem","position":4,"name":"citation-verifier","item":"https://dotclaude.khaledsaeed.tech/skill/citation-verifier/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -52,10 +52,10 @@
     </header>
     <main class="page" id="main">
       <div class="wrap">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/?type=skill">Skills</a></li><li aria-current="page">citation-verifier</li></ol></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/skills/">Skills</a></li><li><a href="/category/academic/">Academic</a></li><li aria-current="page">citation-verifier</li></ol></nav>
         <article class="doc" data-type="skill">
           <header class="doc-head">
-            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/?category=academic">academic</a></span></p>
+            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/category/academic/">academic</a></span></p>
             <h1><code>citation-verifier</code></h1>
             
             <p class="lede">Audit every citation in a chapter, paper, or proposal against the .bib file and the real world: each cite key must exist, each entry must resolve to a live DOI or arXiv record whose title, authors, and year match, and each claim attributed to a source must be supported by that source's note or text. Reports unverified, mismatched, and unsupported citations with the fix. Use before sending a draft to a supervisor, before submission, or whenever text was drafted with AI assistance and a fabricated reference would be fatal.</p>
@@ -108,7 +108,7 @@
 <p>This is the check that catches &quot;the paper says X&quot; when it does not. For each citation in context:</p>
 <ol>
 <li>Take the sentence (or list item) that carries the cite and the claim it makes.</li>
-<li>Open the matching note in <code>research/notes/</code> (joined by <code>key</code> in the note&#39;s front matter). If there is a note, check whether the claim appears under <em>One-sentence claim</em>, <em>Evidence</em>, or <em>Quotable</em>. If there is no note, say so; the student should run <code>paper-reader</code> before citing.</li>
+<li>Open the matching note in <code>research/notes/</code> (joined by <code>key</code> in the note&#39;s front matter). If there is a note, check whether the claim appears under <em>One-sentence claim</em>, <em>Evidence</em>, or <em>Quotable</em>. If there is no note, say so; the student should run <a href="/skill/paper-reader/"><code>paper-reader</code></a> before citing.</li>
 <li>Classify: <strong>supported</strong> (the note contains it), <strong>plausible but unverified</strong> (the note is silent), <strong>contradicted</strong> (the note&#39;s Limitations or Evidence say otherwise), or <strong>overclaimed</strong> (the note supports a weaker version, e.g. &quot;improves&quot; cited as &quot;solves&quot;).</li>
 <li>For a quotation, the exact text must appear in the note&#39;s <em>Quotable</em> section or in the source text; otherwise it is an <strong>unverified quote</strong>.</li>
 </ol>
@@ -132,7 +132,7 @@ Verified: 36   Mismatched: 2   Unverified: 3   Claim checks: 30 supported, 8 unv
 <ul>
 <li>Never &quot;repair&quot; a citation by inventing a DOI, year, or venue. Report and propose; the student confirms.</li>
 <li>Never mark a claim supported because it sounds right. Supported means the note or source text contains it.</li>
-<li>Re-run before every submission. The <code>citation-guard</code> hook does Level 1 continuously on every edit; this skill does the rest.</li>
+<li>Re-run before every submission. The <a href="/hook/citation-guard/"><code>citation-guard</code></a> hook does Level 1 continuously on every edit; this skill does the rest.</li>
 </ul>
 
               </div>
@@ -163,7 +163,7 @@ Verified: 36   Mismatched: 2   Unverified: 3   Claim checks: 30 supported, 8 unv
                 <ul class="side-list">
                   <li><a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/academic/citation-verifier" rel="noopener">Source on GitHub</a></li>
                   <li><a href="index.md">Markdown</a></li>
-                  <li><a href="/?type=skill">All skills</a></li>
+                  <li><a href="/skills/">All skills</a></li>
                 </ul>
               </div>
             </aside>

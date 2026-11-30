@@ -28,7 +28,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/thesis-proposal/#code","url":"https://dotclaude.khaledsaeed.tech/skill/thesis-proposal/","name":"thesis-proposal","alternateName":"Thesis Proposal","headline":"thesis-proposal: a Claude Code skill","description":"Draft or revise a master's thesis proposal from a research question record, reading notes, and the department's template: problem statement, gap, research questions, method, evaluation, timeline, risks, and a chapter plan, in the student's own claims with citations only to sources they actually have. Use when a proposal is due, a supervisor asks for a written plan, or the research question is settled and needs a structured document around it.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/academic/thesis-proposal","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","academic","thesis"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/?type=skill"},{"@type":"ListItem","position":3,"name":"thesis-proposal","item":"https://dotclaude.khaledsaeed.tech/skill/thesis-proposal/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/thesis-proposal/#code","url":"https://dotclaude.khaledsaeed.tech/skill/thesis-proposal/","name":"thesis-proposal","alternateName":"Thesis Proposal","headline":"thesis-proposal: a Claude Code skill","description":"Draft or revise a master's thesis proposal from a research question record, reading notes, and the department's template: problem statement, gap, research questions, method, evaluation, timeline, risks, and a chapter plan, in the student's own claims with citations only to sources they actually have. Use when a proposal is due, a supervisor asks for a written plan, or the research question is settled and needs a structured document around it.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/academic/thesis-proposal","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","academic","thesis"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/skills/"},{"@type":"ListItem","position":3,"name":"Academic","item":"https://dotclaude.khaledsaeed.tech/category/academic/"},{"@type":"ListItem","position":4,"name":"thesis-proposal","item":"https://dotclaude.khaledsaeed.tech/skill/thesis-proposal/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -52,10 +52,10 @@
     </header>
     <main class="page" id="main">
       <div class="wrap">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/?type=skill">Skills</a></li><li aria-current="page">thesis-proposal</li></ol></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/skills/">Skills</a></li><li><a href="/category/academic/">Academic</a></li><li aria-current="page">thesis-proposal</li></ol></nav>
         <article class="doc" data-type="skill">
           <header class="doc-head">
-            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/?category=academic">academic</a></span></p>
+            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/category/academic/">academic</a></span></p>
             <h1><code>thesis-proposal</code></h1>
             
             <p class="lede">Draft or revise a master's thesis proposal from a research question record, reading notes, and the department's template: problem statement, gap, research questions, method, evaluation, timeline, risks, and a chapter plan, in the student's own claims with citations only to sources they actually have. Use when a proposal is due, a supervisor asks for a written plan, or the research question is settled and needs a structured document around it.</p>
@@ -86,9 +86,9 @@
 <h3 id="inputs-to-gather-first">Inputs to gather first</h3>
 <p>Read before writing. Ask only for what is missing:</p>
 <ol>
-<li>The research question record (<code>research/QUESTION.md</code> or wherever <code>research-question</code> wrote it). If none exists, run that skill&#39;s process first; do not invent a question.</li>
+<li>The research question record (<code>research/QUESTION.md</code> or wherever <a href="/skill/research-question/"><code>research-question</code></a> wrote it). If none exists, run that skill&#39;s process first; do not invent a question.</li>
 <li>The department&#39;s proposal template or page limit, if any. Follow its section names exactly. A proposal that ignores the template gets sent back on form before anyone reads the content.</li>
-<li>Reading notes produced by <code>paper-reader</code> (<code>research/notes/*.md</code>) and the <code>.bib</code> file. <strong>Cite only sources present there.</strong> A proposal with an invented reference is worse than one with a gap.</li>
+<li>Reading notes produced by <a href="/skill/paper-reader/"><code>paper-reader</code></a> (<code>research/notes/*.md</code>) and the <code>.bib</code> file. <strong>Cite only sources present there.</strong> A proposal with an invented reference is worse than one with a gap.</li>
 <li>Constraints: submission date, defence date, supervisor meeting cadence, available compute or data, ethics requirements.</li>
 </ol>
 <h3 id="structure-adapt-names-to-the-template">Structure (adapt names to the template)</h3>
@@ -111,7 +111,7 @@
 <li>The student is the author. Write &quot;this thesis&quot;, &quot;the study&quot;, or &quot;I/we&quot; per the department convention; never &quot;the AI&quot; or &quot;the assistant&quot;.</li>
 <li>No hedging stacks. One &quot;may&quot; per claim at most. Uncertainty goes in the risks table, not in every sentence.</li>
 <li>Every method claim must be executable: &quot;compare A and B on dataset D using metric M with N runs&quot; rather than &quot;evaluate the approach&quot;.</li>
-<li>Run <code>humanize</code> on the draft before returning it.</li>
+<li>Run <a href="/skill/humanize/"><code>humanize</code></a> on the draft before returning it.</li>
 </ul>
 <h3 id="output">Output</h3>
 <p>Write to the path the student names (default <code>research/PROPOSAL.md</code>, or <code>.tex</code> if the template is LaTeX). Return a short list of open items the student must fill in personally (supervisor name, ethics reference number, exact deadlines) marked with <code>[[FILL]]</code> in the document.</p>
@@ -144,7 +144,7 @@
                 <ul class="side-list">
                   <li><a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/academic/thesis-proposal" rel="noopener">Source on GitHub</a></li>
                   <li><a href="index.md">Markdown</a></li>
-                  <li><a href="/?type=skill">All skills</a></li>
+                  <li><a href="/skills/">All skills</a></li>
                 </ul>
               </div>
             </aside>

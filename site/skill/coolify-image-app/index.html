@@ -28,7 +28,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/coolify-image-app/#code","url":"https://dotclaude.khaledsaeed.tech/skill/coolify-image-app/","name":"coolify-image-app","alternateName":"Coolify Image App","headline":"coolify-image-app: a Claude Code skill","description":"Create and configure a Coolify application that runs a prebuilt image from a registry. Use when adding an app to Coolify, fixing its health check, domains, limits or environment, or wiring its API token for a pipeline.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/deployment/coolify-image-app","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","deployment","deploy"],"hasPart":[{"@type":"CreativeWork","name":"reference/coolify-api.md"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/?type=skill"},{"@type":"ListItem","position":3,"name":"coolify-image-app","item":"https://dotclaude.khaledsaeed.tech/skill/coolify-image-app/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/coolify-image-app/#code","url":"https://dotclaude.khaledsaeed.tech/skill/coolify-image-app/","name":"coolify-image-app","alternateName":"Coolify Image App","headline":"coolify-image-app: a Claude Code skill","description":"Create and configure a Coolify application that runs a prebuilt image from a registry. Use when adding an app to Coolify, fixing its health check, domains, limits or environment, or wiring its API token for a pipeline.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/deployment/coolify-image-app","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","deployment","deploy"],"hasPart":[{"@type":"CreativeWork","name":"reference/coolify-api.md"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/skills/"},{"@type":"ListItem","position":3,"name":"Deployment","item":"https://dotclaude.khaledsaeed.tech/category/deployment/"},{"@type":"ListItem","position":4,"name":"coolify-image-app","item":"https://dotclaude.khaledsaeed.tech/skill/coolify-image-app/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -52,10 +52,10 @@
     </header>
     <main class="page" id="main">
       <div class="wrap">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/?type=skill">Skills</a></li><li aria-current="page">coolify-image-app</li></ol></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/skills/">Skills</a></li><li><a href="/category/deployment/">Deployment</a></li><li aria-current="page">coolify-image-app</li></ol></nav>
         <article class="doc" data-type="skill">
           <header class="doc-head">
-            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/?category=deployment">deployment</a></span></p>
+            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/category/deployment/">deployment</a></span></p>
             <h1><code>coolify-image-app</code></h1>
             
             <p class="lede">Create and configure a Coolify application that runs a prebuilt image from a registry. Use when adding an app to Coolify, fixing its health check, domains, limits or environment, or wiring its API token for a pipeline.</p>
@@ -92,7 +92,7 @@
 <li><strong>Verify every save by reloading.</strong> Coolify&#39;s forms sometimes accept input without persisting it; reload the page and read the value back before moving on.</li>
 </ul>
 <h3 id="step-1-gather-the-facts">Step 1: Gather the facts</h3>
-<p>From the repo and the <code>coolify-vps-baseline</code> record: project and environment names, the image reference (<code>ghcr.io/&lt;owner&gt;/&lt;repo&gt;</code>), the container port, the exact domain, the health probe command the image ships (<code>node healthcheck.js</code> or similar), the memory budget, and which environment variables are runtime (build-time ones are baked into the image and must not be set here).</p>
+<p>From the repo and the <a href="/skill/coolify-vps-baseline/"><code>coolify-vps-baseline</code></a> record: project and environment names, the image reference (<code>ghcr.io/&lt;owner&gt;/&lt;repo&gt;</code>), the container port, the exact domain, the health probe command the image ships (<code>node healthcheck.js</code> or similar), the memory budget, and which environment variables are runtime (build-time ones are baked into the image and must not be set here).</p>
 <h3 id="step-2-create-the-application">Step 2: Create the application</h3>
 <p>Coolify UI, the project&#39;s environment, <strong>New resource</strong>, <strong>Docker Image</strong>: image name without a tag, tag <code>main</code>, <strong>Create application</strong>. Note the application UUID from the URL; the pipeline needs it.</p>
 <h3 id="step-3-configure-tab-by-tab">Step 3: Configure, tab by tab</h3>
@@ -136,9 +136,9 @@
 <pre><code class="language-bash">C=$(sudo docker ps --filter label=coolify.resourceName=&lt;app&gt; --format &#39;{{.Names}}&#39; | head -1)
 sudo docker inspect &quot;$C&quot; --format &#39;health={{.State.Health.Status}} mem={{.HostConfig.Memory}} ports={{.HostConfig.PortBindings}} user={{.Config.User}}&#39;
 </code></pre>
-<p>Expect <code>healthy</code>, the byte value of the limit, <code>map[]</code>, and the non-root user. Then hand over to the <code>deploy-verification</code> skill for the certificate, routing and header checks.</p>
+<p>Expect <code>healthy</code>, the byte value of the limit, <code>map[]</code>, and the non-root user. Then hand over to the <a href="/skill/deploy-verification/"><code>deploy-verification</code></a> skill for the certificate, routing and header checks.</p>
 <h3 id="step-5-wire-the-pipeline">Step 5: Wire the pipeline</h3>
-<p>The owner creates an API token at Keys &amp; Tokens, API Tokens, with <strong>Deploy, Read and Write</strong> permissions (write to patch the tag, deploy to trigger, read to poll) and stores it as the GitHub secret <code>COOLIFY_TOKEN</code>. Set the repository variables <code>COOLIFY_URL</code> and <code>COOLIFY_APP_UUID</code> yourself with <code>gh variable set</code>. The workflow that uses them is the <code>ghcr-coolify-pipeline</code> skill.</p>
+<p>The owner creates an API token at Keys &amp; Tokens, API Tokens, with <strong>Deploy, Read and Write</strong> permissions (write to patch the tag, deploy to trigger, read to poll) and stores it as the GitHub secret <code>COOLIFY_TOKEN</code>. Set the repository variables <code>COOLIFY_URL</code> and <code>COOLIFY_APP_UUID</code> yourself with <code>gh variable set</code>. The workflow that uses them is the <a href="/skill/ghcr-coolify-pipeline/"><code>ghcr-coolify-pipeline</code></a> skill.</p>
 <p>Report the application UUID, every setting as read back after reload, the deployment outcome, and the owner actions still open.</p>
 
               </div>
@@ -169,7 +169,7 @@ sudo docker inspect &quot;$C&quot; --format &#39;health={{.State.Health.Status}}
                 <ul class="side-list">
                   <li><a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/deployment/coolify-image-app" rel="noopener">Source on GitHub</a></li>
                   <li><a href="index.md">Markdown</a></li>
-                  <li><a href="/?type=skill">All skills</a></li>
+                  <li><a href="/skills/">All skills</a></li>
                 </ul>
               </div>
             </aside>

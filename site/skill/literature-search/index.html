@@ -28,7 +28,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/literature-search/#code","url":"https://dotclaude.khaledsaeed.tech/skill/literature-search/","name":"literature-search","alternateName":"Literature Search","headline":"literature-search: a Claude Code skill","description":"Find the literature for a research question by querying OpenAlex, Semantic Scholar, arXiv, and CrossRef from the shell with curl (no keys, no MCP), deduplicating by DOI, ranking by relevance, citations, and recency, and producing a reading list with verified identifiers ready for paper-reader and bibtex-manager. Use when starting a literature review, checking whether a gap is real, or looking for the papers that cite or are cited by a known key paper.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/academic/literature-search","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","academic","thesis"],"hasPart":[{"@type":"CreativeWork","name":"reference/apis.md"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/?type=skill"},{"@type":"ListItem","position":3,"name":"literature-search","item":"https://dotclaude.khaledsaeed.tech/skill/literature-search/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/literature-search/#code","url":"https://dotclaude.khaledsaeed.tech/skill/literature-search/","name":"literature-search","alternateName":"Literature Search","headline":"literature-search: a Claude Code skill","description":"Find the literature for a research question by querying OpenAlex, Semantic Scholar, arXiv, and CrossRef from the shell with curl (no keys, no MCP), deduplicating by DOI, ranking by relevance, citations, and recency, and producing a reading list with verified identifiers ready for paper-reader and bibtex-manager. Use when starting a literature review, checking whether a gap is real, or looking for the papers that cite or are cited by a known key paper.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/academic/literature-search","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","academic","thesis"],"hasPart":[{"@type":"CreativeWork","name":"reference/apis.md"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/skills/"},{"@type":"ListItem","position":3,"name":"Academic","item":"https://dotclaude.khaledsaeed.tech/category/academic/"},{"@type":"ListItem","position":4,"name":"literature-search","item":"https://dotclaude.khaledsaeed.tech/skill/literature-search/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -52,10 +52,10 @@
     </header>
     <main class="page" id="main">
       <div class="wrap">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/?type=skill">Skills</a></li><li aria-current="page">literature-search</li></ol></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/skills/">Skills</a></li><li><a href="/category/academic/">Academic</a></li><li aria-current="page">literature-search</li></ol></nav>
         <article class="doc" data-type="skill">
           <header class="doc-head">
-            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/?category=academic">academic</a></span></p>
+            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/category/academic/">academic</a></span></p>
             <h1><code>literature-search</code></h1>
             
             <p class="lede">Find the literature for a research question by querying OpenAlex, Semantic Scholar, arXiv, and CrossRef from the shell with curl (no keys, no MCP), deduplicating by DOI, ranking by relevance, citations, and recency, and producing a reading list with verified identifiers ready for paper-reader and bibtex-manager. Use when starting a literature review, checking whether a gap is real, or looking for the papers that cite or are cited by a known key paper.</p>
@@ -117,7 +117,7 @@
 <p>Respect rate limits: at most one request per second per source without a key; back off on HTTP 429.</p>
 <h3 id="procedure">Procedure</h3>
 <ol>
-<li><strong>Build the search strings.</strong> From the research question, extract two to four concept groups (the phenomenon, the method, the setting, the population). For each group list synonyms and abbreviations. Combine as <code>(a OR a&#39;) AND (b OR b&#39;)</code>. Record every string; the thesis method chapter will report them.</li>
+<li><strong>Build the search strings.</strong> From the research question, extract two to four concept groups (the phenomenon, the method, the setting, the population). For each group list synonyms and abbreviations. Combine as <code>(a OR a') AND (b OR b')</code>. Record every string; the thesis method chapter will report them.</li>
 <li><strong>Query each source</strong> with each string, most specific first. Keep the top 50 per query per source at most. Filter by year only when the student asks (<code>--since</code>), and say so in the log.</li>
 <li><strong>Normalise and deduplicate.</strong> Key on lowercase DOI; fall back to arXiv id, then to normalised title (lowercase, ASCII, no punctuation) plus first author surname. Merge fields across sources: prefer CrossRef for bibliographic fields, OpenAlex for citation count and OA link, Semantic Scholar for abstract and TL;DR.</li>
 <li><strong>Snowball once.</strong> For the three to five most relevant hits, fetch their references and their citing works from Semantic Scholar (<code>/paper/&lt;id&gt;/references</code>, <code>/paper/&lt;id&gt;/citations</code>) and add anything that appears twice or more.</li>
@@ -138,11 +138,11 @@ Abstract: (verbatim, from the source)
 </code></pre>
 </li>
 </ul>
-<p>Offer the next steps: <code>bibtex-manager</code> to turn the list into a <code>.bib</code>, <code>paper-reader</code> for structured notes on each, <code>citation-graph</code> to expand from the key papers.</p>
+<p>Offer the next steps: <a href="/skill/bibtex-manager/"><code>bibtex-manager</code></a> to turn the list into a <code>.bib</code>, <a href="/skill/paper-reader/"><code>paper-reader</code></a> for structured notes on each, <a href="/skill/citation-graph/"><code>citation-graph</code></a> to expand from the key papers.</p>
 <h3 id="rules">Rules</h3>
 <ul>
 <li>Never fabricate a paper, author, venue, or identifier. If an API returns nothing, say so and widen the search string.</li>
-<li>Never paraphrase an abstract as if it were the paper&#39;s finding; the reading happens in <code>paper-reader</code>.</li>
+<li>Never paraphrase an abstract as if it were the paper&#39;s finding; the reading happens in <a href="/skill/paper-reader/"><code>paper-reader</code></a>.</li>
 <li>Report negative results: &quot;no paper matched string 3 in any source&quot; is useful for the gap argument.</li>
 </ul>
 
@@ -174,7 +174,7 @@ Abstract: (verbatim, from the source)
                 <ul class="side-list">
                   <li><a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/academic/literature-search" rel="noopener">Source on GitHub</a></li>
                   <li><a href="index.md">Markdown</a></li>
-                  <li><a href="/?type=skill">All skills</a></li>
+                  <li><a href="/skills/">All skills</a></li>
                 </ul>
               </div>
             </aside>

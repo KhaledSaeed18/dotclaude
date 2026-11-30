@@ -28,7 +28,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/incident-postmortem/#code","url":"https://dotclaude.khaledsaeed.tech/skill/incident-postmortem/","name":"incident-postmortem","alternateName":"Incident Postmortem","headline":"incident-postmortem: a Claude Code skill","description":"Write a blameless incident postmortem from the timeline, logs, chat transcripts, and the fix: impact with numbers, a minute-by-minute timeline, root cause as a chain of contributing factors rather than a single culprit, what went well and what did not in detection and response, and action items with owners and dates that address the causes rather than the symptom. Use after an outage, a data incident, a security event, or a near miss, or when an existing postmortem reads as blame or as a fix list.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/engineering/incident-postmortem","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","engineering","engineering"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/?type=skill"},{"@type":"ListItem","position":3,"name":"incident-postmortem","item":"https://dotclaude.khaledsaeed.tech/skill/incident-postmortem/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/incident-postmortem/#code","url":"https://dotclaude.khaledsaeed.tech/skill/incident-postmortem/","name":"incident-postmortem","alternateName":"Incident Postmortem","headline":"incident-postmortem: a Claude Code skill","description":"Write a blameless incident postmortem from the timeline, logs, chat transcripts, and the fix: impact with numbers, a minute-by-minute timeline, root cause as a chain of contributing factors rather than a single culprit, what went well and what did not in detection and response, and action items with owners and dates that address the causes rather than the symptom. Use after an outage, a data incident, a security event, or a near miss, or when an existing postmortem reads as blame or as a fix list.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/engineering/incident-postmortem","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","engineering","engineering"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/skills/"},{"@type":"ListItem","position":3,"name":"Engineering","item":"https://dotclaude.khaledsaeed.tech/category/engineering/"},{"@type":"ListItem","position":4,"name":"incident-postmortem","item":"https://dotclaude.khaledsaeed.tech/skill/incident-postmortem/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -52,10 +52,10 @@
     </header>
     <main class="page" id="main">
       <div class="wrap">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/?type=skill">Skills</a></li><li aria-current="page">incident-postmortem</li></ol></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/skills/">Skills</a></li><li><a href="/category/engineering/">Engineering</a></li><li aria-current="page">incident-postmortem</li></ol></nav>
         <article class="doc" data-type="skill">
           <header class="doc-head">
-            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/?category=engineering">engineering</a></span></p>
+            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/category/engineering/">engineering</a></span></p>
             <h1><code>incident-postmortem</code></h1>
             
             <p class="lede">Write a blameless incident postmortem from the timeline, logs, chat transcripts, and the fix: impact with numbers, a minute-by-minute timeline, root cause as a chain of contributing factors rather than a single culprit, what went well and what did not in detection and response, and action items with owners and dates that address the causes rather than the symptom. Use after an outage, a data incident, a security event, or a near miss, or when an existing postmortem reads as blame or as a fix list.</p>
@@ -145,7 +145,7 @@ Two or three sentences a reader from another team can apply.
 <li><strong>Numbers over adjectives</strong> in impact; if a number is unknown, say unknown and what would have made it knowable (an action item).</li>
 <li><strong>Reviewed by someone not in the response</strong>, and shared beyond the team.</li>
 </ul>
-<p>Run <code>humanize</code>; postmortems attract inflated language.</p>
+<p>Run <a href="/skill/humanize/"><code>humanize</code></a>; postmortems attract inflated language.</p>
 
               </div>
               <p class="note">This is the skill as installed, rendered from <a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/engineering/incident-postmortem" rel="noopener">its source on GitHub</a>. <a href="index.md">Read it as Markdown</a>.</p>
@@ -175,7 +175,7 @@ Two or three sentences a reader from another team can apply.
                 <ul class="side-list">
                   <li><a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/engineering/incident-postmortem" rel="noopener">Source on GitHub</a></li>
                   <li><a href="index.md">Markdown</a></li>
-                  <li><a href="/?type=skill">All skills</a></li>
+                  <li><a href="/skills/">All skills</a></li>
                 </ul>
               </div>
             </aside>

@@ -28,7 +28,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/executing-plans/#code","url":"https://dotclaude.khaledsaeed.tech/skill/executing-plans/","name":"executing-plans","alternateName":"Executing Plans","headline":"executing-plans: a Claude Code skill","description":"Execute a written implementation plan task by task, reviewing it critically first, following each step exactly, running every verification, and stopping to ask rather than guessing when blocked. Use when you have a plan document (such as one from the writing-plans skill) and need to implement it in this session.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/engineering/executing-plans","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","engineering","engineering"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/?type=skill"},{"@type":"ListItem","position":3,"name":"executing-plans","item":"https://dotclaude.khaledsaeed.tech/skill/executing-plans/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/executing-plans/#code","url":"https://dotclaude.khaledsaeed.tech/skill/executing-plans/","name":"executing-plans","alternateName":"Executing Plans","headline":"executing-plans: a Claude Code skill","description":"Execute a written implementation plan task by task, reviewing it critically first, following each step exactly, running every verification, and stopping to ask rather than guessing when blocked. Use when you have a plan document (such as one from the writing-plans skill) and need to implement it in this session.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/engineering/executing-plans","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","engineering","engineering"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/skills/"},{"@type":"ListItem","position":3,"name":"Engineering","item":"https://dotclaude.khaledsaeed.tech/category/engineering/"},{"@type":"ListItem","position":4,"name":"executing-plans","item":"https://dotclaude.khaledsaeed.tech/skill/executing-plans/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -52,10 +52,10 @@
     </header>
     <main class="page" id="main">
       <div class="wrap">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/?type=skill">Skills</a></li><li aria-current="page">executing-plans</li></ol></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/skills/">Skills</a></li><li><a href="/category/engineering/">Engineering</a></li><li aria-current="page">executing-plans</li></ol></nav>
         <article class="doc" data-type="skill">
           <header class="doc-head">
-            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/?category=engineering">engineering</a></span></p>
+            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/category/engineering/">engineering</a></span></p>
             <h1><code>executing-plans</code></h1>
             
             <p class="lede">Execute a written implementation plan task by task, reviewing it critically first, following each step exactly, running every verification, and stopping to ask rather than guessing when blocked. Use when you have a plan document (such as one from the writing-plans skill) and need to implement it in this session.</p>
@@ -85,7 +85,7 @@
 <p>Take a finished implementation plan and turn it into working code, one task at a time, without drifting from what the plan says. The plan has already done the thinking and the decomposition; your job is faithful execution plus the judgement to stop when something is genuinely wrong.</p>
 <h3 id="step-1-load-and-review-the-plan-critically">Step 1: Load and review the plan critically</h3>
 <p>Read the whole plan before doing anything. Don&#39;t take it on faith, look for gaps, contradictions, steps that can&#39;t work, or instructions you don&#39;t actually understand. If you have real concerns, raise them with the user before you start, not halfway through. If it&#39;s sound, create a task list from it and begin.</p>
-<p>If the work isn&#39;t already isolated and the plan calls for it, set up an isolated workspace first with the <code>git-worktrees</code> skill. Never start implementing on <code>main</code> or <code>master</code> without the user&#39;s explicit consent.</p>
+<p>If the work isn&#39;t already isolated and the plan calls for it, set up an isolated workspace first with the <a href="/skill/git-worktrees/"><code>git-worktrees</code></a> skill. Never start implementing on <code>main</code> or <code>master</code> without the user&#39;s explicit consent.</p>
 <h3 id="step-2-execute-task-by-task">Step 2: Execute task by task</h3>
 <p>For each task, in order:</p>
 <ul>
@@ -105,14 +105,14 @@
 </ul>
 <p>Ask for clarification rather than improvising. If the user updates the plan in response, return to Step 1 and re-review the changed parts before continuing.</p>
 <h3 id="step-4-finish-the-work">Step 4: Finish the work</h3>
-<p>Once every task is done and its verifications pass, don&#39;t just stop, wrap up the branch deliberately using the <code>finish-branch</code> skill, which verifies the full test suite and walks through how to integrate the work (merge, PR, keep, or discard).</p>
+<p>Once every task is done and its verifications pass, don&#39;t just stop, wrap up the branch deliberately using the <a href="/skill/finish-branch/"><code>finish-branch</code></a> skill, which verifies the full test suite and walks through how to integrate the work (merge, PR, keep, or discard).</p>
 <h3 id="keep-in-mind">Keep in mind</h3>
 <ul>
 <li>Review the plan critically before trusting it; follow it exactly once you do.</li>
 <li>Never skip a verification step.</li>
 <li>When the plan references another skill, use it.</li>
 <li>Stop when blocked instead of guessing.</li>
-<li>Don&#39;t claim a task is done off a code change alone: the <code>verify-completion</code> skill is the standard here: run the check, read the output, then claim the result.</li>
+<li>Don&#39;t claim a task is done off a code change alone: the <a href="/skill/verify-completion/"><code>verify-completion</code></a> skill is the standard here: run the check, read the output, then claim the result.</li>
 </ul>
 <h3 id="attribution">Attribution</h3>
 <p>Adapted from the <code>executing-plans</code> entry of <a href="https://github.com/obra/superpowers" rel="noopener">superpowers</a> by Jesse Vincent (MIT). The structure and the core rules are theirs; the wording, the examples, and the integration with this registry&#39;s other items are this repository&#39;s.</p>
@@ -145,7 +145,7 @@
                 <ul class="side-list">
                   <li><a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/engineering/executing-plans" rel="noopener">Source on GitHub</a></li>
                   <li><a href="index.md">Markdown</a></li>
-                  <li><a href="/?type=skill">All skills</a></li>
+                  <li><a href="/skills/">All skills</a></li>
                 </ul>
               </div>
             </aside>

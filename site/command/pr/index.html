@@ -28,7 +28,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/command/pr/#code","url":"https://dotclaude.khaledsaeed.tech/command/pr/","name":"pr","alternateName":"Pr","headline":"pr: a Claude Code command","description":"Take the current branch from uncommitted work to an open pull request: commit outstanding changes with the git-commit rules if asked, push with upstream tracking, write the PR title and body with the pr-description skill from the full branch diff, link the issue, and open it with gh against the right base. Confirms before pushing and before creating. Use when a branch is ready for review or when asked to open a PR.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/commands/version-control/pr","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Command","version-control","git"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Commands","item":"https://dotclaude.khaledsaeed.tech/?type=command"},{"@type":"ListItem","position":3,"name":"pr","item":"https://dotclaude.khaledsaeed.tech/command/pr/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/command/pr/#code","url":"https://dotclaude.khaledsaeed.tech/command/pr/","name":"pr","alternateName":"Pr","headline":"pr: a Claude Code command","description":"Take the current branch from uncommitted work to an open pull request: commit outstanding changes with the git-commit rules if asked, push with upstream tracking, write the PR title and body with the pr-description skill from the full branch diff, link the issue, and open it with gh against the right base. Confirms before pushing and before creating. Use when a branch is ready for review or when asked to open a PR.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/commands/version-control/pr","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Command","version-control","git"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Commands","item":"https://dotclaude.khaledsaeed.tech/commands/"},{"@type":"ListItem","position":3,"name":"Version Control","item":"https://dotclaude.khaledsaeed.tech/category/version-control/"},{"@type":"ListItem","position":4,"name":"pr","item":"https://dotclaude.khaledsaeed.tech/command/pr/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -52,10 +52,10 @@
     </header>
     <main class="page" id="main">
       <div class="wrap">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/?type=command">Commands</a></li><li aria-current="page">pr</li></ol></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/commands/">Commands</a></li><li><a href="/category/version-control/">Version Control</a></li><li aria-current="page">pr</li></ol></nav>
         <article class="doc" data-type="command">
           <header class="doc-head">
-            <p class="doc-kind"><span class="pill" data-type="command"><span class="dot" aria-hidden="true"></span>Command</span> <span>in <a href="/?category=version-control">version-control</a></span></p>
+            <p class="doc-kind"><span class="pill" data-type="command"><span class="dot" aria-hidden="true"></span>Command</span> <span>in <a href="/category/version-control/">version-control</a></span></p>
             <h1><code>pr</code></h1>
             
             <p class="lede">Take the current branch from uncommitted work to an open pull request: commit outstanding changes with the git-commit rules if asked, push with upstream tracking, write the PR title and body with the pr-description skill from the full branch diff, link the issue, and open it with gh against the right base. Confirms before pushing and before creating. Use when a branch is ready for review or when asked to open a PR.</p>
@@ -96,9 +96,9 @@
 <ol>
 <li><strong>Refuse on a protected branch.</strong> If the current branch is the default branch (or <code>main</code>/<code>master</code>/<code>develop</code>), stop and ask for a feature branch; do not create one silently.</li>
 <li><strong>If a PR already exists</strong>, print its URL and offer to update the body instead of creating a duplicate.</li>
-<li><strong>Uncommitted changes</strong>: if any, ask whether to commit them first. If yes, apply the <code>git-commit</code> skill for one commit (explicit staging, repo rules, no AI mentions). If no, proceed with what is committed and say the working tree still has changes.</li>
+<li><strong>Uncommitted changes</strong>: if any, ask whether to commit them first. If yes, apply the <a href="/skill/git-commit/"><code>git-commit</code></a> skill for one commit (explicit staging, repo rules, no AI mentions). If no, proceed with what is committed and say the working tree still has changes.</li>
 <li><strong>Push</strong> with <code>git push -u origin &lt;branch&gt;</code> after confirming the branch and remote. A rejected push (non-fast-forward) is reported, never forced.</li>
-<li><strong>Write the PR</strong> with the <code>pr-description</code> skill from <code>git diff &lt;base&gt;...HEAD</code> and the commit messages: a title under 70 characters in the repo&#39;s convention, and a body with what changed, why, risk, and how it was tested. If a PR template exists (<code>.github/pull_request_template.md</code>), fill its sections instead. If the arguments include an issue number, add <code>Closes #&lt;n&gt;</code>.</li>
+<li><strong>Write the PR</strong> with the <a href="/skill/pr-description/"><code>pr-description</code></a> skill from <code>git diff &lt;base&gt;...HEAD</code> and the commit messages: a title under 70 characters in the repo&#39;s convention, and a body with what changed, why, risk, and how it was tested. If a PR template exists (<code>.github/pull_request_template.md</code>), fill its sections instead. If the arguments include an issue number, add <code>Closes #&lt;n&gt;</code>.</li>
 <li><strong>Show</strong> the title, body, base, and draft status, then ask for a yes before <code>gh pr create --base &lt;base&gt; --title ... --body-file ...</code> (<code>--draft</code> when asked). Base defaults to the repo&#39;s default branch.</li>
 <li><strong>Report</strong> the PR URL. Do not enable auto-merge, request reviewers, or add labels unless asked.</li>
 </ol>
@@ -133,7 +133,7 @@
                 <ul class="side-list">
                   <li><a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/commands/version-control/pr" rel="noopener">Source on GitHub</a></li>
                   <li><a href="index.md">Markdown</a></li>
-                  <li><a href="/?type=command">All commands</a></li>
+                  <li><a href="/commands/">All commands</a></li>
                 </ul>
               </div>
             </aside>

@@ -28,7 +28,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/project-name-check/#code","url":"https://dotclaude.khaledsaeed.tech/skill/project-name-check/","name":"project-name-check","alternateName":"Project Name Check","headline":"project-name-check: a Claude Code skill","description":"Vet a candidate name for a software project across package registries, domains, app stores, code hosts, and existing projects, then report which candidate is actually free. Use when picking or clearing a name for a package, library, app, CLI, extension, or repository. For a company or brand name, use business-name-check instead.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/research/project-name-check","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","research","research"],"hasPart":[{"@type":"CreativeWork","name":"docs/surfaces.md"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/?type=skill"},{"@type":"ListItem","position":3,"name":"project-name-check","item":"https://dotclaude.khaledsaeed.tech/skill/project-name-check/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/project-name-check/#code","url":"https://dotclaude.khaledsaeed.tech/skill/project-name-check/","name":"project-name-check","alternateName":"Project Name Check","headline":"project-name-check: a Claude Code skill","description":"Vet a candidate name for a software project across package registries, domains, app stores, code hosts, and existing projects, then report which candidate is actually free. Use when picking or clearing a name for a package, library, app, CLI, extension, or repository. For a company or brand name, use business-name-check instead.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/research/project-name-check","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","research","research"],"hasPart":[{"@type":"CreativeWork","name":"docs/surfaces.md"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/skills/"},{"@type":"ListItem","position":3,"name":"Research","item":"https://dotclaude.khaledsaeed.tech/category/research/"},{"@type":"ListItem","position":4,"name":"project-name-check","item":"https://dotclaude.khaledsaeed.tech/skill/project-name-check/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -52,10 +52,10 @@
     </header>
     <main class="page" id="main">
       <div class="wrap">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/?type=skill">Skills</a></li><li aria-current="page">project-name-check</li></ol></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/skills/">Skills</a></li><li><a href="/category/research/">Research</a></li><li aria-current="page">project-name-check</li></ol></nav>
         <article class="doc" data-type="skill">
           <header class="doc-head">
-            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/?category=research">research</a></span></p>
+            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/category/research/">research</a></span></p>
             <h1><code>project-name-check</code></h1>
             
             <p class="lede">Vet a candidate name for a software project across package registries, domains, app stores, code hosts, and existing projects, then report which candidate is actually free. Use when picking or clearing a name for a package, library, app, CLI, extension, or repository. For a company or brand name, use business-name-check instead.</p>
@@ -84,7 +84,7 @@
               <div class="prose">
 <p>Clear a name before it gets stamped into a repo, a package manifest, a domain, and a logo. The whole skill rests on one rule: <strong>a name is only &quot;available&quot; where you checked it, with evidence you can show.</strong> Registry APIs and RDAP answer definitively; search engines do not. Report what you verified, name what you could not, and never round an unchecked surface up to &quot;free&quot;.</p>
 <p>You investigate and report. You do not register, purchase, publish, or reserve anything.</p>
-<p>This skill covers the surfaces a <em>shipped artifact</em> lives on. If the name is for a company, a product brand, or a storefront, the surfaces that decide it are social handles, commerce platforms, company registers, and trademarks: use the <code>business-name-check</code> skill for that, or run both when the project and the company share a name.</p>
+<p>This skill covers the surfaces a <em>shipped artifact</em> lives on. If the name is for a company, a product brand, or a storefront, the surfaces that decide it are social handles, commerce platforms, company registers, and trademarks: use the <a href="/skill/business-name-check/"><code>business-name-check</code></a> skill for that, or run both when the project and the company share a name.</p>
 <h3 id="step-1-frame-the-check">Step 1: Frame the check</h3>
 <p>Work out three things before searching. Infer what you can from the working directory (<code>package.json</code>, <code>pyproject.toml</code>, <code>Cargo.toml</code>, <code>go.mod</code>, <code>*.xcodeproj</code>, <code>manifest.json</code>, README, git remote) and only ask about what is genuinely unknowable.</p>
 <ol>
@@ -185,7 +185,7 @@ domain and the org handle), and what can wait.
                 <ul class="side-list">
                   <li><a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/research/project-name-check" rel="noopener">Source on GitHub</a></li>
                   <li><a href="index.md">Markdown</a></li>
-                  <li><a href="/?type=skill">All skills</a></li>
+                  <li><a href="/skills/">All skills</a></li>
                 </ul>
               </div>
             </aside>

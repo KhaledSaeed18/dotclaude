@@ -28,7 +28,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/docx-thesis/#code","url":"https://dotclaude.khaledsaeed.tech/skill/docx-thesis/","name":"docx-thesis","alternateName":"Docx Thesis","headline":"docx-thesis: a Claude Code skill","description":"Write a thesis in Word without losing the discipline of a source-controlled workflow: author chapters in Markdown or LaTeX, convert with pandoc and a reference .docx that carries the department's styles, manage citations through Zotero with Better BibTeX so the .bib stays the source of truth, and handle the Word-specific submission checks (styles, table of contents, captions, tracked changes). Use when the department requires .docx, the supervisor comments in Word, or a LaTeX draft must become a Word document.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/academic/docx-thesis","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","academic","thesis"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/?type=skill"},{"@type":"ListItem","position":3,"name":"docx-thesis","item":"https://dotclaude.khaledsaeed.tech/skill/docx-thesis/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/docx-thesis/#code","url":"https://dotclaude.khaledsaeed.tech/skill/docx-thesis/","name":"docx-thesis","alternateName":"Docx Thesis","headline":"docx-thesis: a Claude Code skill","description":"Write a thesis in Word without losing the discipline of a source-controlled workflow: author chapters in Markdown or LaTeX, convert with pandoc and a reference .docx that carries the department's styles, manage citations through Zotero with Better BibTeX so the .bib stays the source of truth, and handle the Word-specific submission checks (styles, table of contents, captions, tracked changes). Use when the department requires .docx, the supervisor comments in Word, or a LaTeX draft must become a Word document.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/academic/docx-thesis","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","academic","thesis"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/skills/"},{"@type":"ListItem","position":3,"name":"Academic","item":"https://dotclaude.khaledsaeed.tech/category/academic/"},{"@type":"ListItem","position":4,"name":"docx-thesis","item":"https://dotclaude.khaledsaeed.tech/skill/docx-thesis/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -52,10 +52,10 @@
     </header>
     <main class="page" id="main">
       <div class="wrap">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/?type=skill">Skills</a></li><li aria-current="page">docx-thesis</li></ol></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/skills/">Skills</a></li><li><a href="/category/academic/">Academic</a></li><li aria-current="page">docx-thesis</li></ol></nav>
         <article class="doc" data-type="skill">
           <header class="doc-head">
-            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/?category=academic">academic</a></span></p>
+            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/category/academic/">academic</a></span></p>
             <h1><code>docx-thesis</code></h1>
             
             <p class="lede">Write a thesis in Word without losing the discipline of a source-controlled workflow: author chapters in Markdown or LaTeX, convert with pandoc and a reference .docx that carries the department's styles, manage citations through Zotero with Better BibTeX so the .bib stays the source of truth, and handle the Word-specific submission checks (styles, table of contents, captions, tracked changes). Use when the department requires .docx, the supervisor comments in Word, or a LaTeX draft must become a Word document.</p>
@@ -82,7 +82,7 @@
               <ul class="targets"><li><code>.claude/skills/docx-thesis/SKILL.md</code></li></ul>
               <h2 id="contents">What it does</h2>
               <div class="prose">
-<p>Word is a delivery format, not an authoring format. Author in plain text under git, convert at the end of each cycle, and treat the <code>.docx</code> as a build artifact you regenerate rather than edit. This keeps <code>citation-verifier</code>, <code>humanize</code>, and the whole pipeline working while the department gets what it asked for.</p>
+<p>Word is a delivery format, not an authoring format. Author in plain text under git, convert at the end of each cycle, and treat the <code>.docx</code> as a build artifact you regenerate rather than edit. This keeps <a href="/skill/citation-verifier/"><code>citation-verifier</code></a>, <a href="/skill/humanize/"><code>humanize</code></a>, and the whole pipeline working while the department gets what it asked for.</p>
 <h3 id="pipeline">Pipeline</h3>
 <pre><code>chapters/*.md  +  references.bib  +  template/reference.docx  +  style.csl
         │
@@ -109,12 +109,12 @@
 </li>
 </ol>
 <h3 id="zotero">Zotero</h3>
-<p>The <code>.bib</code> remains the source of truth (<code>bibtex-manager</code>). Two ways to keep Zotero in step:</p>
+<p>The <code>.bib</code> remains the source of truth (<a href="/skill/bibtex-manager/"><code>bibtex-manager</code></a>). Two ways to keep Zotero in step:</p>
 <ul>
 <li><strong>Zotero as a view</strong>: import <code>references.bib</code> (File → Import), re-import after changes. Simple, one-way.</li>
 <li><strong>Better BibTeX auto-export</strong>: install Better BibTeX, set its key format to <code>auth.lower + year + shorttitle(1,1).lower</code> so keys match the <code>.bib</code>, then right-click the thesis collection → Export → Better BibLaTeX with &quot;Keep updated&quot;. Zotero becomes the editing UI and the file stays current. Use this when the supervisor shares a Zotero group.</li>
 </ul>
-<p>If the supervisor insists on Zotero&#39;s Word plugin (live fields in the document), the <code>.docx</code> becomes the source for citations and the pipeline above stops applying to that document. Prefer the pandoc route; if the plugin is mandatory, export the bibliography from Zotero to <code>references.bib</code> weekly so <code>citation-verifier</code> still runs against the text.</p>
+<p>If the supervisor insists on Zotero&#39;s Word plugin (live fields in the document), the <code>.docx</code> becomes the source for citations and the pipeline above stops applying to that document. Prefer the pandoc route; if the plugin is mandatory, export the bibliography from Zotero to <code>references.bib</code> weekly so <a href="/skill/citation-verifier/"><code>citation-verifier</code></a> still runs against the text.</p>
 <h3 id="supervisor-comments">Supervisor comments</h3>
 <p>Supervisors comment in Word. Extract them so the fixes go back into the Markdown source:</p>
 <pre><code class="language-bash">pandoc --track-changes=all reviewed.docx -t markdown -o reviewed.md
@@ -131,7 +131,7 @@
 <li>PDF/A export if required: File → Save As → PDF → Options → PDF/A.</li>
 <li>Fonts embedded (Word does this for PDF export by default).</li>
 </ul>
-<p>Run <code>citation-verifier</code> on the Markdown source, not the <code>.docx</code>, before every build.</p>
+<p>Run <a href="/skill/citation-verifier/"><code>citation-verifier</code></a> on the Markdown source, not the <code>.docx</code>, before every build.</p>
 
               </div>
               <p class="note">This is the skill as installed, rendered from <a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/academic/docx-thesis" rel="noopener">its source on GitHub</a>. <a href="index.md">Read it as Markdown</a>.</p>
@@ -161,7 +161,7 @@
                 <ul class="side-list">
                   <li><a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/academic/docx-thesis" rel="noopener">Source on GitHub</a></li>
                   <li><a href="index.md">Markdown</a></li>
-                  <li><a href="/?type=skill">All skills</a></li>
+                  <li><a href="/skills/">All skills</a></li>
                 </ul>
               </div>
             </aside>

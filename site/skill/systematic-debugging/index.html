@@ -28,7 +28,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/systematic-debugging/#code","url":"https://dotclaude.khaledsaeed.tech/skill/systematic-debugging/","name":"systematic-debugging","alternateName":"Systematic Debugging","headline":"systematic-debugging: a Claude Code skill","description":"Debug a bug, test failure, crash, or unexpected behaviour by finding the root cause before changing anything, instead of guessing at fixes. Works in any language or stack. Use when something is broken, a test is failing, behaviour is wrong, or a previous fix didn't hold.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/engineering/systematic-debugging","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","engineering","engineering"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/?type=skill"},{"@type":"ListItem","position":3,"name":"systematic-debugging","item":"https://dotclaude.khaledsaeed.tech/skill/systematic-debugging/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/systematic-debugging/#code","url":"https://dotclaude.khaledsaeed.tech/skill/systematic-debugging/","name":"systematic-debugging","alternateName":"Systematic Debugging","headline":"systematic-debugging: a Claude Code skill","description":"Debug a bug, test failure, crash, or unexpected behaviour by finding the root cause before changing anything, instead of guessing at fixes. Works in any language or stack. Use when something is broken, a test is failing, behaviour is wrong, or a previous fix didn't hold.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/engineering/systematic-debugging","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","engineering","engineering"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/skills/"},{"@type":"ListItem","position":3,"name":"Engineering","item":"https://dotclaude.khaledsaeed.tech/category/engineering/"},{"@type":"ListItem","position":4,"name":"systematic-debugging","item":"https://dotclaude.khaledsaeed.tech/skill/systematic-debugging/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -52,10 +52,10 @@
     </header>
     <main class="page" id="main">
       <div class="wrap">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/?type=skill">Skills</a></li><li aria-current="page">systematic-debugging</li></ol></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/skills/">Skills</a></li><li><a href="/category/engineering/">Engineering</a></li><li aria-current="page">systematic-debugging</li></ol></nav>
         <article class="doc" data-type="skill">
           <header class="doc-head">
-            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/?category=engineering">engineering</a></span></p>
+            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/category/engineering/">engineering</a></span></p>
             <h1><code>systematic-debugging</code></h1>
             
             <p class="lede">Debug a bug, test failure, crash, or unexpected behaviour by finding the root cause before changing anything, instead of guessing at fixes. Works in any language or stack. Use when something is broken, a test is failing, behaviour is wrong, or a previous fix didn't hold.</p>
@@ -109,9 +109,9 @@
 </ul>
 <h3 id="step-4-fix-the-cause-and-prove-it">Step 4: Fix the cause and prove it</h3>
 <ul>
-<li>Write a failing test that reproduces the bug first, automated if there&#39;s a framework, a throwaway script if not. A fix without a test that once failed doesn&#39;t stay fixed. (Use the <code>test-driven-development</code> skill for the red-green discipline here.)</li>
+<li>Write a failing test that reproduces the bug first, automated if there&#39;s a framework, a throwaway script if not. A fix without a test that once failed doesn&#39;t stay fixed. (Use the <a href="/skill/test-driven-development/"><code>test-driven-development</code></a> skill for the red-green discipline here.)</li>
 <li>Make one change addressing the root cause. No &quot;while I&#39;m in here&quot; refactors or bundled improvements; they muddy what actually fixed it.</li>
-<li>Verify: the new test passes, the original symptom is gone, and nothing else broke. Don&#39;t claim it&#39;s fixed off a code change alone: run it. (The <code>verify-completion</code> skill covers this gate.)</li>
+<li>Verify: the new test passes, the original symptom is gone, and nothing else broke. Don&#39;t claim it&#39;s fixed off a code change alone: run it. (The <a href="/skill/verify-completion/"><code>verify-completion</code></a> skill covers this gate.)</li>
 </ul>
 <h3 id="when-fixes-keep-failing">When fixes keep failing</h3>
 <p>Count your attempts. If three fixes have failed, stop fixing. Three failures, especially when each one reveals a new problem in a different place, or each &quot;fix&quot; needs a larger refactor to work, is not a run of bad luck. It is a sign the underlying design is wrong. Step back and question the architecture itself with the user before attempting a fourth patch. That is a different conversation, not another guess.</p>
@@ -159,7 +159,7 @@
                 <ul class="side-list">
                   <li><a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/engineering/systematic-debugging" rel="noopener">Source on GitHub</a></li>
                   <li><a href="index.md">Markdown</a></li>
-                  <li><a href="/?type=skill">All skills</a></li>
+                  <li><a href="/skills/">All skills</a></li>
                 </ul>
               </div>
             </aside>

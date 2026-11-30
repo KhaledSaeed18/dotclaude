@@ -28,7 +28,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/hook/sensitive-file-guard/#code","url":"https://dotclaude.khaledsaeed.tech/hook/sensitive-file-guard/","name":"sensitive-file-guard","alternateName":"Sensitive File Guard","headline":"sensitive-file-guard: a Claude Code hook","description":"A PreToolUse hook that blocks Read, Edit, Write, MultiEdit, Grep, and Bash operations that target sensitive files (.env, credentials, SSH private keys, certificates, secrets, AWS config, netrc, and similar). Use to prevent Claude from autonomously reading or exfiltrating credential files.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/hooks/security/sensitive-file-guard","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Hook","security","security-hooks"],"hasPart":[{"@type":"CreativeWork","name":"sensitive-file-guard.mjs"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Hooks","item":"https://dotclaude.khaledsaeed.tech/?type=hook"},{"@type":"ListItem","position":3,"name":"sensitive-file-guard","item":"https://dotclaude.khaledsaeed.tech/hook/sensitive-file-guard/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/hook/sensitive-file-guard/#code","url":"https://dotclaude.khaledsaeed.tech/hook/sensitive-file-guard/","name":"sensitive-file-guard","alternateName":"Sensitive File Guard","headline":"sensitive-file-guard: a Claude Code hook","description":"A PreToolUse hook that blocks Read, Edit, Write, MultiEdit, Grep, and Bash operations that target sensitive files (.env, credentials, SSH private keys, certificates, secrets, AWS config, netrc, and similar). Use to prevent Claude from autonomously reading or exfiltrating credential files.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/hooks/security/sensitive-file-guard","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Hook","security","security-hooks"],"hasPart":[{"@type":"CreativeWork","name":"sensitive-file-guard.mjs"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Hooks","item":"https://dotclaude.khaledsaeed.tech/hooks/"},{"@type":"ListItem","position":3,"name":"Security","item":"https://dotclaude.khaledsaeed.tech/category/security/"},{"@type":"ListItem","position":4,"name":"sensitive-file-guard","item":"https://dotclaude.khaledsaeed.tech/hook/sensitive-file-guard/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -52,10 +52,10 @@
     </header>
     <main class="page" id="main">
       <div class="wrap">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/?type=hook">Hooks</a></li><li aria-current="page">sensitive-file-guard</li></ol></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/hooks/">Hooks</a></li><li><a href="/category/security/">Security</a></li><li aria-current="page">sensitive-file-guard</li></ol></nav>
         <article class="doc" data-type="hook">
           <header class="doc-head">
-            <p class="doc-kind"><span class="pill" data-type="hook"><span class="dot" aria-hidden="true"></span>Hook</span> <span>in <a href="/?category=security">security</a></span></p>
+            <p class="doc-kind"><span class="pill" data-type="hook"><span class="dot" aria-hidden="true"></span>Hook</span> <span>in <a href="/category/security/">security</a></span></p>
             <h1><code>sensitive-file-guard</code></h1>
             
             <p class="lede">A PreToolUse hook that blocks Read, Edit, Write, MultiEdit, Grep, and Bash operations that target sensitive files (.env, credentials, SSH private keys, certificates, secrets, AWS config, netrc, and similar). Use to prevent Claude from autonomously reading or exfiltrating credential files.</p>
@@ -85,7 +85,7 @@
 <h2 id="sensitive-file-guard">sensitive-file-guard</h2>
 <p>A Claude Code hook that intercepts file-access operations before they run and blocks any that target well-known sensitive-file patterns.</p>
 <ul>
-<li><strong>Closes the exfiltration gap.</strong> <code>command-guard</code> blocks destructive commands. But <code>cat .env</code> is not destructive; it reads a secret that could then be sent elsewhere. This hook prevents Claude from reading secrets in the first place.</li>
+<li><strong>Closes the exfiltration gap.</strong> <a href="/hook/command-guard/"><code>command-guard</code></a> blocks destructive commands. But <code>cat .env</code> is not destructive; it reads a secret that could then be sent elsewhere. This hook prevents Claude from reading secrets in the first place.</li>
 <li><strong>Covers six tool surfaces.</strong> Intercepts <code>Read</code>, <code>Edit</code>, <code>Write</code>, and <code>MultiEdit</code> (by file path), <code>Grep</code> (by search path and glob), and <code>Bash</code> (by command string and path extraction).</li>
 <li><strong>Fails open.</strong> Any error in the hook exits <code>0</code>, so it can never break a legitimate file operation.</li>
 <li><strong>Zero dependencies.</strong> Node standard library only (<code>node &gt;= 18</code>).</li>
@@ -267,7 +267,7 @@ echo &#39;{&quot;tool_name&quot;:&quot;Read&quot;,&quot;tool_input&quot;:{&quot;
                 <ul class="side-list">
                   <li><a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/hooks/security/sensitive-file-guard" rel="noopener">Source on GitHub</a></li>
                   <li><a href="index.md">Markdown</a></li>
-                  <li><a href="/?type=hook">All hooks</a></li>
+                  <li><a href="/hooks/">All hooks</a></li>
                 </ul>
               </div>
             </aside>

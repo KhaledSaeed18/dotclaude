@@ -28,7 +28,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/systematic-review/#code","url":"https://dotclaude.khaledsaeed.tech/skill/systematic-review/","name":"systematic-review","alternateName":"Systematic Review","headline":"systematic-review: a Claude Code skill","description":"Run a systematic literature review or mapping study to the PRISMA 2020 standard: protocol with research questions and inclusion criteria written before searching, reproducible search strings per database, screening with recorded reasons for exclusion, a PRISMA flow diagram with counts, quality assessment, data extraction into a form, and synthesis, producing a method section a reviewer can audit. Use when the thesis or a chapter is a literature review, when a supervisor asks for a systematic rather than narrative review, or when a mapping study is the first contribution.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/academic/systematic-review","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","academic","thesis"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/?type=skill"},{"@type":"ListItem","position":3,"name":"systematic-review","item":"https://dotclaude.khaledsaeed.tech/skill/systematic-review/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/systematic-review/#code","url":"https://dotclaude.khaledsaeed.tech/skill/systematic-review/","name":"systematic-review","alternateName":"Systematic Review","headline":"systematic-review: a Claude Code skill","description":"Run a systematic literature review or mapping study to the PRISMA 2020 standard: protocol with research questions and inclusion criteria written before searching, reproducible search strings per database, screening with recorded reasons for exclusion, a PRISMA flow diagram with counts, quality assessment, data extraction into a form, and synthesis, producing a method section a reviewer can audit. Use when the thesis or a chapter is a literature review, when a supervisor asks for a systematic rather than narrative review, or when a mapping study is the first contribution.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/academic/systematic-review","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","academic","thesis"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/skills/"},{"@type":"ListItem","position":3,"name":"Academic","item":"https://dotclaude.khaledsaeed.tech/category/academic/"},{"@type":"ListItem","position":4,"name":"systematic-review","item":"https://dotclaude.khaledsaeed.tech/skill/systematic-review/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -52,10 +52,10 @@
     </header>
     <main class="page" id="main">
       <div class="wrap">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/?type=skill">Skills</a></li><li aria-current="page">systematic-review</li></ol></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/skills/">Skills</a></li><li><a href="/category/academic/">Academic</a></li><li aria-current="page">systematic-review</li></ol></nav>
         <article class="doc" data-type="skill">
           <header class="doc-head">
-            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/?category=academic">academic</a></span></p>
+            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/category/academic/">academic</a></span></p>
             <h1><code>systematic-review</code></h1>
             
             <p class="lede">Run a systematic literature review or mapping study to the PRISMA 2020 standard: protocol with research questions and inclusion criteria written before searching, reproducible search strings per database, screening with recorded reasons for exclusion, a PRISMA flow diagram with counts, quality assessment, data extraction into a form, and synthesis, producing a method section a reviewer can audit. Use when the thesis or a chapter is a literature review, when a supervisor asks for a systematic rather than narrative review, or when a mapping study is the first contribution.</p>
@@ -97,7 +97,7 @@
 </ol>
 <p>Register the protocol with a date; deviations later are reported as deviations.</p>
 <h3 id="phase-2-search">Phase 2: search</h3>
-<p>Run each string in each database and record, per database: date, exact string as entered, filters applied, and the count. Export results (RIS or BibTeX) and merge with <code>literature-search</code>&#39;s deduplication (DOI, then normalised title). Record the count after deduplication. Keep every export file.</p>
+<p>Run each string in each database and record, per database: date, exact string as entered, filters applied, and the count. Export results (RIS or BibTeX) and merge with <a href="/skill/literature-search/"><code>literature-search</code></a>&#39;s deduplication (DOI, then normalised title). Record the count after deduplication. Keep every export file.</p>
 <h3 id="phase-3-screening">Phase 3: screening</h3>
 <ul>
 <li>Title/abstract: apply the criteria; record include/exclude and the criterion number for each exclusion in <code>research/slr-screening.csv</code>. The reason matters for the flow diagram and for auditability.</li>
@@ -106,9 +106,9 @@
 <li>Snowball from the included set; screen the new candidates the same way; record them as a separate source.</li>
 </ul>
 <h3 id="phase-4-extraction-and-quality">Phase 4: extraction and quality</h3>
-<p>Fill the extraction form for every included paper with <code>paper-reader</code> notes as the source; record the page or section for each extracted claim. Apply the quality checklist; record scores.</p>
+<p>Fill the extraction form for every included paper with <a href="/skill/paper-reader/"><code>paper-reader</code></a> notes as the source; record the page or section for each extracted claim. Apply the quality checklist; record scores.</p>
 <h3 id="phase-5-synthesis">Phase 5: synthesis</h3>
-<p>Group by RQ; within each, by the themes the extraction reveals (<code>lit-review-synthesis</code> applies). Report counts and distributions for the mapping questions (bubble plots or bar charts via <code>research-figures</code>). State what the included set cannot answer.</p>
+<p>Group by RQ; within each, by the themes the extraction reveals (<a href="/skill/lit-review-synthesis/"><code>lit-review-synthesis</code></a> applies). Report counts and distributions for the mapping questions (bubble plots or bar charts via <a href="/skill/research-figures/"><code>research-figures</code></a>). State what the included set cannot answer.</p>
 <h3 id="phase-6-report">Phase 6: report</h3>
 <p>The method section must contain:</p>
 <ul>
@@ -126,7 +126,7 @@
 <ul>
 <li>No criterion changes after screening starts without recording a protocol deviation.</li>
 <li>No paper included because it is well known; every paper passes the same criteria.</li>
-<li>Counts in the text, the diagram, and the sheets must agree; <code>thesis-progress</code> can check this.</li>
+<li>Counts in the text, the diagram, and the sheets must agree; <a href="/command/thesis-progress/"><code>thesis-progress</code></a> can check this.</li>
 </ul>
 
               </div>
@@ -157,7 +157,7 @@
                 <ul class="side-list">
                   <li><a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/academic/systematic-review" rel="noopener">Source on GitHub</a></li>
                   <li><a href="index.md">Markdown</a></li>
-                  <li><a href="/?type=skill">All skills</a></li>
+                  <li><a href="/skills/">All skills</a></li>
                 </ul>
               </div>
             </aside>

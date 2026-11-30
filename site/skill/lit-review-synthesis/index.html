@@ -28,7 +28,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/lit-review-synthesis/#code","url":"https://dotclaude.khaledsaeed.tech/skill/lit-review-synthesis/","name":"lit-review-synthesis","alternateName":"Lit Review Synthesis","headline":"lit-review-synthesis: a Claude Code skill","description":"Build a literature review as an argument from paper-reader notes: cluster the notes into themes, surface agreements, tensions, and methodological patterns, locate the gap the thesis fills, and draft the review chapter so that each paragraph advances a claim rather than summarising one paper. Every citation comes from the notes and the .bib. Use when the reading is done and the related-work or background chapter needs writing, or when a draft review reads like an annotated bibliography.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/academic/lit-review-synthesis","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","academic","thesis"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/?type=skill"},{"@type":"ListItem","position":3,"name":"lit-review-synthesis","item":"https://dotclaude.khaledsaeed.tech/skill/lit-review-synthesis/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/lit-review-synthesis/#code","url":"https://dotclaude.khaledsaeed.tech/skill/lit-review-synthesis/","name":"lit-review-synthesis","alternateName":"Lit Review Synthesis","headline":"lit-review-synthesis: a Claude Code skill","description":"Build a literature review as an argument from paper-reader notes: cluster the notes into themes, surface agreements, tensions, and methodological patterns, locate the gap the thesis fills, and draft the review chapter so that each paragraph advances a claim rather than summarising one paper. Every citation comes from the notes and the .bib. Use when the reading is done and the related-work or background chapter needs writing, or when a draft review reads like an annotated bibliography.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/academic/lit-review-synthesis","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","academic","thesis"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/skills/"},{"@type":"ListItem","position":3,"name":"Academic","item":"https://dotclaude.khaledsaeed.tech/category/academic/"},{"@type":"ListItem","position":4,"name":"lit-review-synthesis","item":"https://dotclaude.khaledsaeed.tech/skill/lit-review-synthesis/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -52,10 +52,10 @@
     </header>
     <main class="page" id="main">
       <div class="wrap">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/?type=skill">Skills</a></li><li aria-current="page">lit-review-synthesis</li></ol></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/skills/">Skills</a></li><li><a href="/category/academic/">Academic</a></li><li aria-current="page">lit-review-synthesis</li></ol></nav>
         <article class="doc" data-type="skill">
           <header class="doc-head">
-            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/?category=academic">academic</a></span></p>
+            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/category/academic/">academic</a></span></p>
             <h1><code>lit-review-synthesis</code></h1>
             
             <p class="lede">Build a literature review as an argument from paper-reader notes: cluster the notes into themes, surface agreements, tensions, and methodological patterns, locate the gap the thesis fills, and draft the review chapter so that each paragraph advances a claim rather than summarising one paper. Every citation comes from the notes and the .bib. Use when the reading is done and the related-work or background chapter needs writing, or when a draft review reads like an annotated bibliography.</p>
@@ -82,7 +82,7 @@
               <ul class="targets"><li><code>.claude/skills/lit-review-synthesis/SKILL.md</code></li></ul>
               <h2 id="contents">What it does</h2>
               <div class="prose">
-<p>A literature review is an argument that ends in the gap. It is not a sequence of &quot;Smith (2023) did X. Jones (2024) did Y.&quot; Every paragraph makes a point about the field, and papers appear as evidence for that point. This skill works only from <code>paper-reader</code> notes so that every sentence about a paper is traceable.</p>
+<p>A literature review is an argument that ends in the gap. It is not a sequence of &quot;Smith (2023) did X. Jones (2024) did Y.&quot; Every paragraph makes a point about the field, and papers appear as evidence for that point. This skill works only from <a href="/skill/paper-reader/"><code>paper-reader</code></a> notes so that every sentence about a paper is traceable.</p>
 <h3 id="inputs">Inputs</h3>
 <ol>
 <li><code>research/notes/*.md</code> (the notes; refuse to proceed with fewer than five, and say why).</li>
@@ -137,7 +137,7 @@ N. The gap, stated as the research question, and what this thesis does about it.
 <li>End with the gap paragraph that restates the research question in the field&#39;s terms.</li>
 </ul>
 <h3 id="step-5-check">Step 5: check</h3>
-<p>Run <code>citation-verifier</code> on the draft (Level 3 especially), then <code>humanize</code>. Report the ratio of synthesis sentences to single-paper sentences; below 1:2 the chapter is still an annotated bibliography.</p>
+<p>Run <a href="/skill/citation-verifier/"><code>citation-verifier</code></a> on the draft (Level 3 especially), then <a href="/skill/humanize/"><code>humanize</code></a>. Report the ratio of synthesis sentences to single-paper sentences; below 1:2 the chapter is still an annotated bibliography.</p>
 <h3 id="output">Output</h3>
 <p><code>chapters/02-related-work.md</code> or <code>.tex</code> (the student&#39;s choice), the evidence matrix, and the agreed outline at the top of the file as a comment.</p>
 <h3 id="attribution">Attribution</h3>
@@ -171,7 +171,7 @@ N. The gap, stated as the research question, and what this thesis does about it.
                 <ul class="side-list">
                   <li><a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/academic/lit-review-synthesis" rel="noopener">Source on GitHub</a></li>
                   <li><a href="index.md">Markdown</a></li>
-                  <li><a href="/?type=skill">All skills</a></li>
+                  <li><a href="/skills/">All skills</a></li>
                 </ul>
               </div>
             </aside>

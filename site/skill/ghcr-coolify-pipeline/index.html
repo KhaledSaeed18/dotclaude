@@ -28,7 +28,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/ghcr-coolify-pipeline/#code","url":"https://dotclaude.khaledsaeed.tech/skill/ghcr-coolify-pipeline/","name":"ghcr-coolify-pipeline","alternateName":"Ghcr Coolify Pipeline","headline":"ghcr-coolify-pipeline: a Claude Code skill","description":"Write the single GitHub Actions workflow that takes a repository from pull request to production through GHCR and Coolify. Use when adding deployment to a repo, replacing a CI-only workflow, or debugging a deploy job.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/deployment/ghcr-coolify-pipeline","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","deployment","deploy"],"hasPart":[{"@type":"CreativeWork","name":"reference/pipeline-anatomy.md"},{"@type":"CreativeWork","name":"templates/pipeline.express.yml"},{"@type":"CreativeWork","name":"templates/pipeline.nextjs.yml"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/?type=skill"},{"@type":"ListItem","position":3,"name":"ghcr-coolify-pipeline","item":"https://dotclaude.khaledsaeed.tech/skill/ghcr-coolify-pipeline/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/ghcr-coolify-pipeline/#code","url":"https://dotclaude.khaledsaeed.tech/skill/ghcr-coolify-pipeline/","name":"ghcr-coolify-pipeline","alternateName":"Ghcr Coolify Pipeline","headline":"ghcr-coolify-pipeline: a Claude Code skill","description":"Write the single GitHub Actions workflow that takes a repository from pull request to production through GHCR and Coolify. Use when adding deployment to a repo, replacing a CI-only workflow, or debugging a deploy job.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/deployment/ghcr-coolify-pipeline","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","deployment","deploy"],"hasPart":[{"@type":"CreativeWork","name":"reference/pipeline-anatomy.md"},{"@type":"CreativeWork","name":"templates/pipeline.express.yml"},{"@type":"CreativeWork","name":"templates/pipeline.nextjs.yml"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/skills/"},{"@type":"ListItem","position":3,"name":"Deployment","item":"https://dotclaude.khaledsaeed.tech/category/deployment/"},{"@type":"ListItem","position":4,"name":"ghcr-coolify-pipeline","item":"https://dotclaude.khaledsaeed.tech/skill/ghcr-coolify-pipeline/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -52,10 +52,10 @@
     </header>
     <main class="page" id="main">
       <div class="wrap">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/?type=skill">Skills</a></li><li aria-current="page">ghcr-coolify-pipeline</li></ol></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/skills/">Skills</a></li><li><a href="/category/deployment/">Deployment</a></li><li aria-current="page">ghcr-coolify-pipeline</li></ol></nav>
         <article class="doc" data-type="skill">
           <header class="doc-head">
-            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/?category=deployment">deployment</a></span></p>
+            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/category/deployment/">deployment</a></span></p>
             <h1><code>ghcr-coolify-pipeline</code></h1>
             
             <p class="lede">Write the single GitHub Actions workflow that takes a repository from pull request to production through GHCR and Coolify. Use when adding deployment to a repo, replacing a CI-only workflow, or debugging a deploy job.</p>
@@ -86,7 +86,7 @@
 <h3 id="hard-rules-never-break-these">Hard rules: never break these</h3>
 <ul>
 <li><strong>A main run is never cancelled mid-flight and deploys never overlap.</strong> <code>cancel-in-progress</code> only on pull requests; the deploy job holds its own concurrency group.</li>
-<li><strong>Only <code>main</code> publishes and deploys.</strong> Every push condition reads <code>github.ref == &#39;refs/heads/main&#39; &amp;&amp; github.event_name != &#39;pull_request&#39;</code>.</li>
+<li><strong>Only <code>main</code> publishes and deploys.</strong> Every push condition reads <code>github.ref == 'refs/heads/main' &amp;&amp; github.event_name != 'pull_request'</code>.</li>
 <li><strong>The image is proven before it is pushed.</strong> The smoke test runs the image the way production will: own user, own probe, both locales or a real database, and a timed stop.</li>
 <li><strong>Immutable tags.</strong> <code>sha-&lt;12&gt;</code> is what deploys and rollbacks pin; <code>main</code> only tracks the newest build.</li>
 <li><strong><code>shell: bash</code> with pipefail on every job that pipes curl into jq.</strong> Otherwise an empty body reaches jq silently. And never pipe curl into <code>grep -q</code>: it closes the pipe early and fails curl; write to a file first.</li>
@@ -170,7 +170,7 @@
 <p>Open a pull request; the run must be green with the deploy job skipped. After the merge, watch the main run to completion and read the <code>conclusion</code> field of each job rather than the overall badge:</p>
 <pre><code class="language-bash">gh run watch &lt;id&gt; --exit-status; gh run view &lt;id&gt; --json conclusion,jobs --jq &#39;.jobs[] | &quot;\(.name): \(.conclusion)&quot;&#39;
 </code></pre>
-<p>The first main run&#39;s live probe fails if the domain has no DNS yet; that is expected and clears with the <code>live-domain-cutover</code> skill. The <code>fix-ci</code> skill covers a failing step; the <code>github-actions-pipeline</code> skill the general workflow rules.</p>
+<p>The first main run&#39;s live probe fails if the domain has no DNS yet; that is expected and clears with the <a href="/skill/live-domain-cutover/"><code>live-domain-cutover</code></a> skill. The <a href="/skill/fix-ci/"><code>fix-ci</code></a> skill covers a failing step; the <a href="/skill/github-actions-pipeline/"><code>github-actions-pipeline</code></a> skill the general workflow rules.</p>
 <p>Report the workflow path, the gates kept, the variables set, the secrets the owner must add, and the first run&#39;s per-job result.</p>
 
               </div>
@@ -201,7 +201,7 @@
                 <ul class="side-list">
                   <li><a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/deployment/ghcr-coolify-pipeline" rel="noopener">Source on GitHub</a></li>
                   <li><a href="index.md">Markdown</a></li>
-                  <li><a href="/?type=skill">All skills</a></li>
+                  <li><a href="/skills/">All skills</a></li>
                 </ul>
               </div>
             </aside>

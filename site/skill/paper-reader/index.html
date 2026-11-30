@@ -28,7 +28,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/paper-reader/#code","url":"https://dotclaude.khaledsaeed.tech/skill/paper-reader/","name":"paper-reader","alternateName":"Paper Reader","headline":"paper-reader: a Claude Code skill","description":"Read one paper (PDF, arXiv id, DOI, or text) and produce a structured note: the claim, method, evidence, limitations, how it relates to the student's research question, and quotable passages with locations, so that lit-review-synthesis can build an argument from many notes. Use when working through a reading list, when a supervisor asks what a paper actually shows, or before citing a paper for a specific claim.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/academic/paper-reader","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","academic","thesis"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/?type=skill"},{"@type":"ListItem","position":3,"name":"paper-reader","item":"https://dotclaude.khaledsaeed.tech/skill/paper-reader/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/paper-reader/#code","url":"https://dotclaude.khaledsaeed.tech/skill/paper-reader/","name":"paper-reader","alternateName":"Paper Reader","headline":"paper-reader: a Claude Code skill","description":"Read one paper (PDF, arXiv id, DOI, or text) and produce a structured note: the claim, method, evidence, limitations, how it relates to the student's research question, and quotable passages with locations, so that lit-review-synthesis can build an argument from many notes. Use when working through a reading list, when a supervisor asks what a paper actually shows, or before citing a paper for a specific claim.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/academic/paper-reader","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","academic","thesis"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/skills/"},{"@type":"ListItem","position":3,"name":"Academic","item":"https://dotclaude.khaledsaeed.tech/category/academic/"},{"@type":"ListItem","position":4,"name":"paper-reader","item":"https://dotclaude.khaledsaeed.tech/skill/paper-reader/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -52,10 +52,10 @@
     </header>
     <main class="page" id="main">
       <div class="wrap">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/?type=skill">Skills</a></li><li aria-current="page">paper-reader</li></ol></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/skills/">Skills</a></li><li><a href="/category/academic/">Academic</a></li><li aria-current="page">paper-reader</li></ol></nav>
         <article class="doc" data-type="skill">
           <header class="doc-head">
-            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/?category=academic">academic</a></span></p>
+            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/category/academic/">academic</a></span></p>
             <h1><code>paper-reader</code></h1>
             
             <p class="lede">Read one paper (PDF, arXiv id, DOI, or text) and produce a structured note: the claim, method, evidence, limitations, how it relates to the student's research question, and quotable passages with locations, so that lit-review-synthesis can build an argument from many notes. Use when working through a reading list, when a supervisor asks what a paper actually shows, or before citing a paper for a specific claim.</p>
@@ -95,10 +95,10 @@
 <li>Method and setup: what they <em>did</em>, precisely enough to judge the claim.</li>
 <li>Results, including tables: what the evidence <em>shows</em>, including what it does not show.</li>
 <li>Related work and limitations: where they place themselves and what they concede.</li>
-<li>References: which works they lean on (candidates for <code>citation-graph</code>).</li>
+<li>References: which works they lean on (candidates for <a href="/skill/citation-graph/"><code>citation-graph</code></a>).</li>
 </ol>
 <h3 id="the-note">The note</h3>
-<p>Write one markdown file per paper under <code>research/notes/</code>, named <code>&lt;firstauthor&gt;&lt;year&gt;-&lt;short-title&gt;.md</code>, with the BibTeX key in the front matter so <code>citation-verifier</code> and <code>lit-review-synthesis</code> can join them:</p>
+<p>Write one markdown file per paper under <code>research/notes/</code>, named <code>&lt;firstauthor&gt;&lt;year&gt;-&lt;short-title&gt;.md</code>, with the BibTeX key in the front matter so <a href="/skill/citation-verifier/"><code>citation-verifier</code></a> and <a href="/skill/lit-review-synthesis/"><code>lit-review-synthesis</code></a> can join them:</p>
 <pre><code class="language-markdown">---
 key: smith2023feedback
 title: ...
@@ -143,7 +143,7 @@ References worth chasing, with the reason.
 <li>Numbers are copied, not rounded or recalled. If a number is unreadable in the extraction, write <code>[unreadable, check Table N]</code>.</li>
 <li>Never invent a page number. If the source is LaTeX or HTML with no pagination, cite the section.</li>
 <li>The note is in the student&#39;s voice for the student&#39;s purpose; &quot;relevance: low&quot; is a valid and useful outcome.</li>
-<li>When reading several papers, do not compare them here; that is <code>lit-review-synthesis</code>. One paper, one note.</li>
+<li>When reading several papers, do not compare them here; that is <a href="/skill/lit-review-synthesis/"><code>lit-review-synthesis</code></a>. One paper, one note.</li>
 </ul>
 
               </div>
@@ -174,7 +174,7 @@ References worth chasing, with the reason.
                 <ul class="side-list">
                   <li><a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/academic/paper-reader" rel="noopener">Source on GitHub</a></li>
                   <li><a href="index.md">Markdown</a></li>
-                  <li><a href="/?type=skill">All skills</a></li>
+                  <li><a href="/skills/">All skills</a></li>
                 </ul>
               </div>
             </aside>

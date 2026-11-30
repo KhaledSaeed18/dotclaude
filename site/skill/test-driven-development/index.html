@@ -28,7 +28,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/test-driven-development/#code","url":"https://dotclaude.khaledsaeed.tech/skill/test-driven-development/","name":"test-driven-development","alternateName":"Test Driven Development","headline":"test-driven-development: a Claude Code skill","description":"Implement a feature or bugfix test-first using the red-green-refactor cycle. Write a failing test, watch it fail, write the minimal code to pass, then clean up. Works in any language or test runner. Use when building new behaviour or fixing a bug and you want the test to actually prove the code works.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/engineering/test-driven-development","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","engineering","engineering"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/?type=skill"},{"@type":"ListItem","position":3,"name":"test-driven-development","item":"https://dotclaude.khaledsaeed.tech/skill/test-driven-development/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/test-driven-development/#code","url":"https://dotclaude.khaledsaeed.tech/skill/test-driven-development/","name":"test-driven-development","alternateName":"Test Driven Development","headline":"test-driven-development: a Claude Code skill","description":"Implement a feature or bugfix test-first using the red-green-refactor cycle. Write a failing test, watch it fail, write the minimal code to pass, then clean up. Works in any language or test runner. Use when building new behaviour or fixing a bug and you want the test to actually prove the code works.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/engineering/test-driven-development","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","engineering","engineering"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/skills/"},{"@type":"ListItem","position":3,"name":"Engineering","item":"https://dotclaude.khaledsaeed.tech/category/engineering/"},{"@type":"ListItem","position":4,"name":"test-driven-development","item":"https://dotclaude.khaledsaeed.tech/skill/test-driven-development/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -52,10 +52,10 @@
     </header>
     <main class="page" id="main">
       <div class="wrap">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/?type=skill">Skills</a></li><li aria-current="page">test-driven-development</li></ol></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/skills/">Skills</a></li><li><a href="/category/engineering/">Engineering</a></li><li aria-current="page">test-driven-development</li></ol></nav>
         <article class="doc" data-type="skill">
           <header class="doc-head">
-            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/?category=engineering">engineering</a></span></p>
+            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/category/engineering/">engineering</a></span></p>
             <h1><code>test-driven-development</code></h1>
             
             <p class="lede">Implement a feature or bugfix test-first using the red-green-refactor cycle. Write a failing test, watch it fail, write the minimal code to pass, then clean up. Works in any language or test runner. Use when building new behaviour or fixing a bug and you want the test to actually prove the code works.</p>
@@ -92,8 +92,8 @@
 <h3 id="the-cycle-red-green-refactor">The cycle: red → green → refactor</h3>
 <h4 id="red-write-one-failing-test">Red: write one failing test</h4>
 <p>Write a single test for one behaviour, with a name that describes that behaviour. Exercise the real code, not a mock of it: a test that asserts a mock was called tests the mock, not your logic. Mock only what you genuinely can&#39;t run (network, clock, filesystem) and only when unavoidable.</p>
-<p>Good: <code>test(&#39;retries a failed operation three times before giving up&#39;)</code>, clear name, one behaviour, real code path.
-Avoid: <code>test(&#39;retry works&#39;)</code> driving a pre-scripted mock, vague, and it verifies the mock&#39;s script rather than the implementation.</p>
+<p>Good: <code>test('retries a failed operation three times before giving up')</code>, clear name, one behaviour, real code path.
+Avoid: <code>test('retry works')</code> driving a pre-scripted mock, vague, and it verifies the mock&#39;s script rather than the implementation.</p>
 <p>Expected values come from an independent source of truth (a known-good literal, a worked example, the spec), never recomputed the way the code computes them. <code>expect(add(a, b)).toBe(a + b)</code> passes by construction and can never disagree with the code; it is a tautology wearing a test&#39;s clothes. Same for a hand-derived snapshot built with the same reasoning as the implementation.</p>
 <h4 id="verify-red-watch-it-fail-for-the-right-reason">Verify red: watch it fail, for the right reason</h4>
 <p>Run the test. This step is not optional. Confirm it <em>fails</em> (not errors out on a typo or import), and that it fails because the behaviour is missing: the assertion you expect, not &quot;function not defined&quot; hiding a different problem. If it passes, you&#39;re testing something that already exists; fix the test. If it errors, fix the error and re-run until it fails cleanly.</p>
@@ -163,7 +163,7 @@ Avoid: <code>test(&#39;retry works&#39;)</code> driving a pre-scripted mock, vag
                 <ul class="side-list">
                   <li><a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/engineering/test-driven-development" rel="noopener">Source on GitHub</a></li>
                   <li><a href="index.md">Markdown</a></li>
-                  <li><a href="/?type=skill">All skills</a></li>
+                  <li><a href="/skills/">All skills</a></li>
                 </ul>
               </div>
             </aside>

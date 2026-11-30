@@ -28,7 +28,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/decision-log/#code","url":"https://dotclaude.khaledsaeed.tech/skill/decision-log/","name":"decision-log","alternateName":"Decision Log","headline":"decision-log: a Claude Code skill","description":"Keep a lightweight decision log for a project or a person: one dated line per decision with the choice, the reason, the alternatives, who decided, and a revisit trigger, in a single Markdown file that is grepped rather than browsed, so that why did we do that has an answer six months later. Lighter than an ADR; use for product, process, and scope decisions that do not warrant one. Use when a decision is made in chat or a meeting, when the same debate keeps recurring, or when onboarding someone into a project's history.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/productivity/decision-log","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","productivity","productivity"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/?type=skill"},{"@type":"ListItem","position":3,"name":"decision-log","item":"https://dotclaude.khaledsaeed.tech/skill/decision-log/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/decision-log/#code","url":"https://dotclaude.khaledsaeed.tech/skill/decision-log/","name":"decision-log","alternateName":"Decision Log","headline":"decision-log: a Claude Code skill","description":"Keep a lightweight decision log for a project or a person: one dated line per decision with the choice, the reason, the alternatives, who decided, and a revisit trigger, in a single Markdown file that is grepped rather than browsed, so that why did we do that has an answer six months later. Lighter than an ADR; use for product, process, and scope decisions that do not warrant one. Use when a decision is made in chat or a meeting, when the same debate keeps recurring, or when onboarding someone into a project's history.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/productivity/decision-log","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","productivity","productivity"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/skills/"},{"@type":"ListItem","position":3,"name":"Productivity","item":"https://dotclaude.khaledsaeed.tech/category/productivity/"},{"@type":"ListItem","position":4,"name":"decision-log","item":"https://dotclaude.khaledsaeed.tech/skill/decision-log/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -52,10 +52,10 @@
     </header>
     <main class="page" id="main">
       <div class="wrap">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/?type=skill">Skills</a></li><li aria-current="page">decision-log</li></ol></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/skills/">Skills</a></li><li><a href="/category/productivity/">Productivity</a></li><li aria-current="page">decision-log</li></ol></nav>
         <article class="doc" data-type="skill">
           <header class="doc-head">
-            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/?category=productivity">productivity</a></span></p>
+            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/category/productivity/">productivity</a></span></p>
             <h1><code>decision-log</code></h1>
             
             <p class="lede">Keep a lightweight decision log for a project or a person: one dated line per decision with the choice, the reason, the alternatives, who decided, and a revisit trigger, in a single Markdown file that is grepped rather than browsed, so that why did we do that has an answer six months later. Lighter than an ADR; use for product, process, and scope decisions that do not warrant one. Use when a decision is made in chat or a meeting, when the same debate keeps recurring, or when onboarding someone into a project's history.</p>
@@ -113,9 +113,9 @@ Format: date | decision | reason | alternatives | who | revisit when
 <p>With <code>review</code> (or when asked), list every line whose revisit trigger may have fired (ask the user about each condition you cannot check), decisions older than a year with no trigger, and reversals, so a project can prune what no longer applies.</p>
 <h3 id="relationship-to-other-records">Relationship to other records</h3>
 <ul>
-<li><strong>ADR</strong> (<code>adr-writing</code>): architecture, long-lived, multi-page. The log gets one line pointing at it.</li>
-<li><strong>Research log</strong> (<code>/research-log</code>): the thesis&#39;s daily record; thesis-level decisions appear in both, the log line linking to the research log entry.</li>
-<li><strong>Meeting notes</strong> (<code>meeting-notes</code>): decisions there are copied here the same day, one line each.</li>
+<li><strong>ADR</strong> (<a href="/skill/adr-writing/"><code>adr-writing</code></a>): architecture, long-lived, multi-page. The log gets one line pointing at it.</li>
+<li><strong>Research log</strong> (<a href="/command/research-log/"><code>/research-log</code></a>): the thesis&#39;s daily record; thesis-level decisions appear in both, the log line linking to the research log entry.</li>
+<li><strong>Meeting notes</strong> (<a href="/skill/meeting-notes/"><code>meeting-notes</code></a>): decisions there are copied here the same day, one line each.</li>
 </ul>
 
               </div>
@@ -146,7 +146,7 @@ Format: date | decision | reason | alternatives | who | revisit when
                 <ul class="side-list">
                   <li><a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/productivity/decision-log" rel="noopener">Source on GitHub</a></li>
                   <li><a href="index.md">Markdown</a></li>
-                  <li><a href="/?type=skill">All skills</a></li>
+                  <li><a href="/skills/">All skills</a></li>
                 </ul>
               </div>
             </aside>

@@ -28,7 +28,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/agent/deploy-reviewer/#code","url":"https://dotclaude.khaledsaeed.tech/agent/deploy-reviewer/","name":"deploy-reviewer","alternateName":"Deploy Reviewer","headline":"deploy-reviewer: a Claude Code agent","description":"Use this agent to review a repository's deployment setup read-only. Use when a Dockerfile, pipeline, health probe or Coolify configuration needs a second pair of eyes before it ships.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/agents/deployment/deploy-reviewer","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Agent","deployment","deploy"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Agents","item":"https://dotclaude.khaledsaeed.tech/?type=agent"},{"@type":"ListItem","position":3,"name":"deploy-reviewer","item":"https://dotclaude.khaledsaeed.tech/agent/deploy-reviewer/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/agent/deploy-reviewer/#code","url":"https://dotclaude.khaledsaeed.tech/agent/deploy-reviewer/","name":"deploy-reviewer","alternateName":"Deploy Reviewer","headline":"deploy-reviewer: a Claude Code agent","description":"Use this agent to review a repository's deployment setup read-only. Use when a Dockerfile, pipeline, health probe or Coolify configuration needs a second pair of eyes before it ships.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/agents/deployment/deploy-reviewer","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Agent","deployment","deploy"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Agents","item":"https://dotclaude.khaledsaeed.tech/agents/"},{"@type":"ListItem","position":3,"name":"Deployment","item":"https://dotclaude.khaledsaeed.tech/category/deployment/"},{"@type":"ListItem","position":4,"name":"deploy-reviewer","item":"https://dotclaude.khaledsaeed.tech/agent/deploy-reviewer/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -52,10 +52,10 @@
     </header>
     <main class="page" id="main">
       <div class="wrap">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/?type=agent">Agents</a></li><li aria-current="page">deploy-reviewer</li></ol></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/agents/">Agents</a></li><li><a href="/category/deployment/">Deployment</a></li><li aria-current="page">deploy-reviewer</li></ol></nav>
         <article class="doc" data-type="agent">
           <header class="doc-head">
-            <p class="doc-kind"><span class="pill" data-type="agent"><span class="dot" aria-hidden="true"></span>Agent</span> <span>in <a href="/?category=deployment">deployment</a></span></p>
+            <p class="doc-kind"><span class="pill" data-type="agent"><span class="dot" aria-hidden="true"></span>Agent</span> <span>in <a href="/category/deployment/">deployment</a></span></p>
             <h1><code>deploy-reviewer</code></h1>
             
             <p class="lede">Use this agent to review a repository's deployment setup read-only. Use when a Dockerfile, pipeline, health probe or Coolify configuration needs a second pair of eyes before it ships.</p>
@@ -126,7 +126,7 @@
 <ol>
 <li>Inventory: <code>ls</code> the deployment files, read the Dockerfile, ignore file, probe, entrypoint or shutdown script, the workflow, <code>next.config</code> or the server entry, and the deployment doc.</li>
 <li>Run <code>actionlint</code> (via Docker when installed) and <code>shellcheck -x</code> on scripts; include their output as findings.</li>
-<li>Walk the checklist; for each miss, write the finding with file, line, quote, consequence and the fix in one sentence (naming the <code>nextjs-coolify-image</code>, <code>express-prisma-coolify-image</code>, <code>ghcr-coolify-pipeline</code>, <code>coolify-image-app</code> or <code>vps-ops-toolkit</code> skill when one applies).</li>
+<li>Walk the checklist; for each miss, write the finding with file, line, quote, consequence and the fix in one sentence (naming the <a href="/skill/nextjs-coolify-image/"><code>nextjs-coolify-image</code></a>, <a href="/skill/express-prisma-coolify-image/"><code>express-prisma-coolify-image</code></a>, <a href="/skill/ghcr-coolify-pipeline/"><code>ghcr-coolify-pipeline</code></a>, <a href="/skill/coolify-image-app/"><code>coolify-image-app</code></a> or <a href="/skill/vps-ops-toolkit/"><code>vps-ops-toolkit</code></a> skill when one applies).</li>
 <li>Order the findings by consequence.</li>
 </ol>
 <h3 id="report">Report</h3>
@@ -174,7 +174,7 @@ Checked: &lt;list of files read, tools run&gt;
                 <ul class="side-list">
                   <li><a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/agents/deployment/deploy-reviewer" rel="noopener">Source on GitHub</a></li>
                   <li><a href="index.md">Markdown</a></li>
-                  <li><a href="/?type=agent">All agents</a></li>
+                  <li><a href="/agents/">All agents</a></li>
                 </ul>
               </div>
             </aside>

@@ -28,7 +28,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/command/cutover/#code","url":"https://dotclaude.khaledsaeed.tech/command/cutover/","name":"cutover","alternateName":"Cutover","headline":"cutover: a Claude Code command","description":"Drive a live domain migration step by step, with the owner doing DNS and the agent verifying each stage. Use when moving a production domain to a new host.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/commands/deployment/cutover","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Command","deployment","deploy"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Commands","item":"https://dotclaude.khaledsaeed.tech/?type=command"},{"@type":"ListItem","position":3,"name":"cutover","item":"https://dotclaude.khaledsaeed.tech/command/cutover/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/command/cutover/#code","url":"https://dotclaude.khaledsaeed.tech/command/cutover/","name":"cutover","alternateName":"Cutover","headline":"cutover: a Claude Code command","description":"Drive a live domain migration step by step, with the owner doing DNS and the agent verifying each stage. Use when moving a production domain to a new host.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/commands/deployment/cutover","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Command","deployment","deploy"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Commands","item":"https://dotclaude.khaledsaeed.tech/commands/"},{"@type":"ListItem","position":3,"name":"Deployment","item":"https://dotclaude.khaledsaeed.tech/category/deployment/"},{"@type":"ListItem","position":4,"name":"cutover","item":"https://dotclaude.khaledsaeed.tech/command/cutover/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -52,10 +52,10 @@
     </header>
     <main class="page" id="main">
       <div class="wrap">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/?type=command">Commands</a></li><li aria-current="page">cutover</li></ol></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/commands/">Commands</a></li><li><a href="/category/deployment/">Deployment</a></li><li aria-current="page">cutover</li></ol></nav>
         <article class="doc" data-type="command">
           <header class="doc-head">
-            <p class="doc-kind"><span class="pill" data-type="command"><span class="dot" aria-hidden="true"></span>Command</span> <span>in <a href="/?category=deployment">deployment</a></span></p>
+            <p class="doc-kind"><span class="pill" data-type="command"><span class="dot" aria-hidden="true"></span>Command</span> <span>in <a href="/category/deployment/">deployment</a></span></p>
             <h1><code>cutover</code></h1>
             
             <p class="lede">Drive a live domain migration step by step, with the owner doing DNS and the agent verifying each stage. Use when moving a production domain to a new host.</p>
@@ -85,15 +85,15 @@
 <h3 id="context">Context</h3>
 <p>Request: <code>$ARGUMENTS</code></p>
 <p><strong>Current DNS and deployment doc:</strong></p>
-<p>!<code>D=$(echo &quot;$ARGUMENTS&quot; | awk &#39;{print $1}&#39;); [ -n &quot;$D&quot; ] &amp;&amp; dig +noall +answer &quot;$D&quot; 2&gt;/dev/null; dig +short NS &quot;$(echo &quot;$D&quot; | awk -F. &#39;{print $(NF-1)&quot;.&quot;$NF}&#39;)&quot; 2&gt;/dev/null | head -2; ls docs/engineering/DEPLOYMENT.md 2&gt;/dev/null</code></p>
+<p>!<code>D=$(echo &quot;$ARGUMENTS&quot; | awk '{print $1}'); [ -n &quot;$D&quot; ] &amp;&amp; dig +noall +answer &quot;$D&quot; 2&gt;/dev/null; dig +short NS &quot;$(echo &quot;$D&quot; | awk -F. '{print $(NF-1)&quot;.&quot;$NF}')&quot; 2&gt;/dev/null | head -2; ls docs/engineering/DEPLOYMENT.md 2&gt;/dev/null</code></p>
 <h3 id="task">Task</h3>
-<p>Run the <code>live-domain-cutover</code> skill as a guided session. You verify; the owner edits DNS and hosting consoles from exact steps you give. Never advance a stage on an assumption: each stage ends with a verification whose output you show.</p>
+<p>Run the <a href="/skill/live-domain-cutover/"><code>live-domain-cutover</code></a> skill as a guided session. You verify; the owner edits DNS and hosting consoles from exact steps you give. Never advance a stage on an assumption: each stage ends with a verification whose output you show.</p>
 <h4 id="stage-1-record">Stage 1: Record</h4>
 <p>Write the current record (type, value, TTL) and the authoritative servers into the deployment doc as the rollback value. Give the owner the TTL change (1 min on the existing record) and wait for &quot;done&quot;; confirm with <code>dig @&lt;ns&gt;</code>.</p>
 <h4 id="stage-2-rehearse">Stage 2: Rehearse</h4>
-<p>Give the owner the rehearsal record (<code>&lt;name&gt;-next</code> A to the new host, TTL 1 min). Deploy the app on that name only, then run the <code>deploy-verification</code> skill there in full, including a rolling-update probe and the header comparison with the old host. Fix and redeploy until every check passes. Report the checklist.</p>
+<p>Give the owner the rehearsal record (<code>&lt;name&gt;-next</code> A to the new host, TTL 1 min). Deploy the app on that name only, then run the <a href="/skill/deploy-verification/"><code>deploy-verification</code></a> skill there in full, including a rolling-update probe and the header comparison with the old host. Fix and redeploy until every check passes. Report the checklist.</p>
 <h4 id="stage-3-switch">Stage 3: Switch</h4>
-<p>Agree a time. Give the owner the two edits (delete the old record, add the A record, TTL 1 min) and wait. Then: poll the authoritative server and two public resolvers; set the real domain as the only domain in Coolify and redeploy; watch the certificate until it verifies; switch the pipeline&#39;s probe variable; run <code>deploy-verification</code> on the real domain; ask the owner to reload their signed-in tab and confirm the session survived.</p>
+<p>Agree a time. Give the owner the two edits (delete the old record, add the A record, TTL 1 min) and wait. Then: poll the authoritative server and two public resolvers; set the real domain as the only domain in Coolify and redeploy; watch the certificate until it verifies; switch the pipeline&#39;s probe variable; run <a href="/skill/deploy-verification/"><code>deploy-verification</code></a> on the real domain; ask the owner to reload their signed-in tab and confirm the session survived.</p>
 <h4 id="stage-4-soak-and-remove">Stage 4: Soak and remove</h4>
 <p>Record the cutover time and results in the deployment doc. Ask the owner how long to soak. When they declare it over, give the removal steps (DNS cleanup and TTL back to Automatic, old host domain, Git connection and project, GitHub app access and environments, hook secrets in other repositories), verify each with <code>dig</code>, <code>gh api</code> and <code>gh secret list</code>, and finish the docs: migration section removed, follow-ups for other repositories listed.</p>
 <p>End with a timeline of timestamps and a one-line status per stage. If anything failed at Stage 3, lead with the rollback instruction (restore the recorded value) before any analysis.</p>
@@ -126,7 +126,7 @@
                 <ul class="side-list">
                   <li><a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/commands/deployment/cutover" rel="noopener">Source on GitHub</a></li>
                   <li><a href="index.md">Markdown</a></li>
-                  <li><a href="/?type=command">All commands</a></li>
+                  <li><a href="/commands/">All commands</a></li>
                 </ul>
               </div>
             </aside>

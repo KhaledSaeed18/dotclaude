@@ -28,7 +28,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/hook/session-context/#code","url":"https://dotclaude.khaledsaeed.tech/hook/session-context/","name":"session-context","alternateName":"Session Context","headline":"session-context: a Claude Code hook","description":"A SessionStart hook that orients every new session before the first prompt by injecting the current branch, ahead/behind status, uncommitted files, the last few commits, and any HANDOFF.md left by a previous session as context. Reads only; writes nothing. Use when sessions keep starting cold, re-discovering repo state, or missing a handoff document that was written for them.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/hooks/workflow/session-context","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Hook","workflow","workflow-hooks"],"hasPart":[{"@type":"CreativeWork","name":"session-context.mjs"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Hooks","item":"https://dotclaude.khaledsaeed.tech/?type=hook"},{"@type":"ListItem","position":3,"name":"session-context","item":"https://dotclaude.khaledsaeed.tech/hook/session-context/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/hook/session-context/#code","url":"https://dotclaude.khaledsaeed.tech/hook/session-context/","name":"session-context","alternateName":"Session Context","headline":"session-context: a Claude Code hook","description":"A SessionStart hook that orients every new session before the first prompt by injecting the current branch, ahead/behind status, uncommitted files, the last few commits, and any HANDOFF.md left by a previous session as context. Reads only; writes nothing. Use when sessions keep starting cold, re-discovering repo state, or missing a handoff document that was written for them.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/hooks/workflow/session-context","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Hook","workflow","workflow-hooks"],"hasPart":[{"@type":"CreativeWork","name":"session-context.mjs"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Hooks","item":"https://dotclaude.khaledsaeed.tech/hooks/"},{"@type":"ListItem","position":3,"name":"Workflow","item":"https://dotclaude.khaledsaeed.tech/category/workflow/"},{"@type":"ListItem","position":4,"name":"session-context","item":"https://dotclaude.khaledsaeed.tech/hook/session-context/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -52,10 +52,10 @@
     </header>
     <main class="page" id="main">
       <div class="wrap">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/?type=hook">Hooks</a></li><li aria-current="page">session-context</li></ol></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/hooks/">Hooks</a></li><li><a href="/category/workflow/">Workflow</a></li><li aria-current="page">session-context</li></ol></nav>
         <article class="doc" data-type="hook">
           <header class="doc-head">
-            <p class="doc-kind"><span class="pill" data-type="hook"><span class="dot" aria-hidden="true"></span>Hook</span> <span>in <a href="/?category=workflow">workflow</a></span></p>
+            <p class="doc-kind"><span class="pill" data-type="hook"><span class="dot" aria-hidden="true"></span>Hook</span> <span>in <a href="/category/workflow/">workflow</a></span></p>
             <h1><code>session-context</code></h1>
             
             <p class="lede">A SessionStart hook that orients every new session before the first prompt by injecting the current branch, ahead/behind status, uncommitted files, the last few commits, and any HANDOFF.md left by a previous session as context. Reads only; writes nothing. Use when sessions keep starting cold, re-discovering repo state, or missing a handoff document that was written for them.</p>
@@ -89,7 +89,7 @@
 <li><strong>Branch</strong> and, when there is an upstream, how far ahead or behind it is.</li>
 <li><strong>Uncommitted changes</strong> as <code>git status --porcelain</code> lines, first ten plus a count.</li>
 <li><strong>Recent commits</strong>, three by default.</li>
-<li><strong>Handoff document</strong> (<code>HANDOFF.md</code> by default, the file the <code>handoff</code> skill writes), capped at 4000 characters.</li>
+<li><strong>Handoff document</strong> (<code>HANDOFF.md</code> by default, the file the <a href="/skill/handoff/"><code>handoff</code></a> skill writes), capped at 4000 characters.</li>
 </ul>
 <p>Output is emitted as <code>additionalContext</code>, so it enters Claude&#39;s context without appearing as a user message. Outside a git repository the git sections are skipped; with nothing to say, the hook says nothing.</p>
 <h3 id="files">Files</h3>
@@ -179,7 +179,7 @@
                 <ul class="side-list">
                   <li><a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/hooks/workflow/session-context" rel="noopener">Source on GitHub</a></li>
                   <li><a href="index.md">Markdown</a></li>
-                  <li><a href="/?type=hook">All hooks</a></li>
+                  <li><a href="/hooks/">All hooks</a></li>
                 </ul>
               </div>
             </aside>

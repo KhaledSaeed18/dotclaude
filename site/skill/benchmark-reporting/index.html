@@ -28,7 +28,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/benchmark-reporting/#code","url":"https://dotclaude.khaledsaeed.tech/skill/benchmark-reporting/","name":"benchmark-reporting","alternateName":"Benchmark Reporting","headline":"benchmark-reporting: a Claude Code skill","description":"Report computational benchmarks and experimental comparisons the way examiners and reviewers expect: fair baselines run under the same conditions, multiple seeds with variance, hardware and configuration disclosed, tables generated from result files with consistent precision and the best result marked by rule, ablations that isolate each component, and honest treatment of losses and failure cases. Use when writing the results chapter of a systems or ML thesis, when a comparison table needs to be built, or when a reviewer questions whether a comparison is fair.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/academic/benchmark-reporting","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","academic","thesis"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/?type=skill"},{"@type":"ListItem","position":3,"name":"benchmark-reporting","item":"https://dotclaude.khaledsaeed.tech/skill/benchmark-reporting/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/benchmark-reporting/#code","url":"https://dotclaude.khaledsaeed.tech/skill/benchmark-reporting/","name":"benchmark-reporting","alternateName":"Benchmark Reporting","headline":"benchmark-reporting: a Claude Code skill","description":"Report computational benchmarks and experimental comparisons the way examiners and reviewers expect: fair baselines run under the same conditions, multiple seeds with variance, hardware and configuration disclosed, tables generated from result files with consistent precision and the best result marked by rule, ablations that isolate each component, and honest treatment of losses and failure cases. Use when writing the results chapter of a systems or ML thesis, when a comparison table needs to be built, or when a reviewer questions whether a comparison is fair.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/academic/benchmark-reporting","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","academic","thesis"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/skills/"},{"@type":"ListItem","position":3,"name":"Academic","item":"https://dotclaude.khaledsaeed.tech/category/academic/"},{"@type":"ListItem","position":4,"name":"benchmark-reporting","item":"https://dotclaude.khaledsaeed.tech/skill/benchmark-reporting/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -52,10 +52,10 @@
     </header>
     <main class="page" id="main">
       <div class="wrap">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/?type=skill">Skills</a></li><li aria-current="page">benchmark-reporting</li></ol></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/skills/">Skills</a></li><li><a href="/category/academic/">Academic</a></li><li aria-current="page">benchmark-reporting</li></ol></nav>
         <article class="doc" data-type="skill">
           <header class="doc-head">
-            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/?category=academic">academic</a></span></p>
+            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/category/academic/">academic</a></span></p>
             <h1><code>benchmark-reporting</code></h1>
             
             <p class="lede">Report computational benchmarks and experimental comparisons the way examiners and reviewers expect: fair baselines run under the same conditions, multiple seeds with variance, hardware and configuration disclosed, tables generated from result files with consistent precision and the best result marked by rule, ablations that isolate each component, and honest treatment of losses and failure cases. Use when writing the results chapter of a systems or ML thesis, when a comparison table needs to be built, or when a reviewer questions whether a comparison is fair.</p>
@@ -93,11 +93,11 @@
 <h3 id="variance">Variance</h3>
 <ul>
 <li>Every number is a mean over ≥ 3 seeds (or runs, or folds) with SD or a 95% CI, and n stated in the caption. A single run is reported as such and not compared.</li>
-<li>Statistical comparison where it matters (<code>statistics-advisor</code>): a paired test across seeds or folds, effect size, corrected for the number of comparisons.</li>
+<li>Statistical comparison where it matters (<a href="/skill/statistics-advisor/"><code>statistics-advisor</code></a>): a paired test across seeds or folds, effect size, corrected for the number of comparisons.</li>
 <li>Do not bold a &quot;best&quot; whose CI overlaps the runner-up; bold all that are statistically indistinguishable from the best, and say the rule in the caption.</li>
 </ul>
 <h3 id="disclosure">Disclosure</h3>
-<p>A configuration section or appendix table per experiment: hardware (GPU model and count, CPU, RAM), software versions, dataset version and splits, hyperparameters per system, training budget, inference settings, total compute used (GPU-hours). Cite the commit hash from <code>experiment-reproducibility</code>.</p>
+<p>A configuration section or appendix table per experiment: hardware (GPU model and count, CPU, RAM), software versions, dataset version and splits, hyperparameters per system, training budget, inference settings, total compute used (GPU-hours). Cite the commit hash from <a href="/skill/experiment-reproducibility/"><code>experiment-reproducibility</code></a>.</p>
 <h3 id="tables">Tables</h3>
 <p>Generated from <code>results/*.csv</code> by a script into <code>tables/*.tex</code> (or Markdown), never typed:</p>
 <ul>
@@ -117,7 +117,7 @@ agg = df.groupby([&quot;system&quot;,&quot;dataset&quot;,&quot;metric&quot;]).va
 <h3 id="ablations">Ablations</h3>
 <p>One row per removed or replaced component, everything else fixed, same seeds. The full system&#39;s row and the closest baseline&#39;s row appear in the same table for reference. Report the delta with its CI. An ablation that removes two things at once tells the reader nothing.</p>
 <h3 id="scaling-and-sensitivity">Scaling and sensitivity</h3>
-<p>When the claim involves size or a parameter: a line plot across the range with bands (<code>research-figures</code>), including the point where the advantage disappears if there is one.</p>
+<p>When the claim involves size or a parameter: a line plot across the range with bands (<a href="/skill/research-figures/"><code>research-figures</code></a>), including the point where the advantage disappears if there is one.</p>
 <h3 id="losses-and-failures">Losses and failures</h3>
 <p>Report every dataset or setting where the proposed system does not win, in the main table, and discuss why in the discussion chapter. A results chapter with no losses invites the examiner to look for what was left out. Include a qualitative failure analysis (a small table of representative errors with categories and counts) when the task allows.</p>
 <h3 id="efficiency">Efficiency</h3>
@@ -153,7 +153,7 @@ agg = df.groupby([&quot;system&quot;,&quot;dataset&quot;,&quot;metric&quot;]).va
                 <ul class="side-list">
                   <li><a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/academic/benchmark-reporting" rel="noopener">Source on GitHub</a></li>
                   <li><a href="index.md">Markdown</a></li>
-                  <li><a href="/?type=skill">All skills</a></li>
+                  <li><a href="/skills/">All skills</a></li>
                 </ul>
               </div>
             </aside>

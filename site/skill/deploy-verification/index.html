@@ -28,7 +28,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/deploy-verification/#code","url":"https://dotclaude.khaledsaeed.tech/skill/deploy-verification/","name":"deploy-verification","alternateName":"Deploy Verification","headline":"deploy-verification: a Claude Code skill","description":"Prove a deployment from the server side. Use when a deploy finished and needs sign-off, when a rolling update may have dropped requests, or when a proxy, certificate, header or client address needs checking.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/deployment/deploy-verification","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","deployment","deploy"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/?type=skill"},{"@type":"ListItem","position":3,"name":"deploy-verification","item":"https://dotclaude.khaledsaeed.tech/skill/deploy-verification/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/deploy-verification/#code","url":"https://dotclaude.khaledsaeed.tech/skill/deploy-verification/","name":"deploy-verification","alternateName":"Deploy Verification","headline":"deploy-verification: a Claude Code skill","description":"Prove a deployment from the server side. Use when a deploy finished and needs sign-off, when a rolling update may have dropped requests, or when a proxy, certificate, header or client address needs checking.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/deployment/deploy-verification","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","deployment","deploy"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/skills/"},{"@type":"ListItem","position":3,"name":"Deployment","item":"https://dotclaude.khaledsaeed.tech/category/deployment/"},{"@type":"ListItem","position":4,"name":"deploy-verification","item":"https://dotclaude.khaledsaeed.tech/skill/deploy-verification/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -52,10 +52,10 @@
     </header>
     <main class="page" id="main">
       <div class="wrap">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/?type=skill">Skills</a></li><li aria-current="page">deploy-verification</li></ol></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/skills/">Skills</a></li><li><a href="/category/deployment/">Deployment</a></li><li aria-current="page">deploy-verification</li></ol></nav>
         <article class="doc" data-type="skill">
           <header class="doc-head">
-            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/?category=deployment">deployment</a></span></p>
+            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/category/deployment/">deployment</a></span></p>
             <h1><code>deploy-verification</code></h1>
             
             <p class="lede">Prove a deployment from the server side. Use when a deploy finished and needs sign-off, when a rolling update may have dropped requests, or when a proxy, certificate, header or client address needs checking.</p>
@@ -85,7 +85,7 @@
 <p>A deploy is verified when the certificate verifies for the name, the container matches its contract, every public probe answers, a rolling update drops nothing, and the backend sees real client addresses. Measure from the server, not from a laptop: ISP paths produce false timeouts and hide proxy behaviour.</p>
 <h3 id="hard-rules-never-break-these">Hard rules: never break these</h3>
 <ul>
-<li><strong>Probe from the server over one SSH connection</strong> (ControlMaster, see the <code>coolify-vps-baseline</code> skill). A laptop result is a hint, not evidence.</li>
+<li><strong>Probe from the server over one SSH connection</strong> (ControlMaster, see the <a href="/skill/coolify-vps-baseline/"><code>coolify-vps-baseline</code></a> skill). A laptop result is a hint, not evidence.</li>
 <li><strong>Read-only on production data.</strong> Open pages, call health routes, send probes to routes that do not exist; never submit a form or an action in a live app.</li>
 <li><strong>Never type credentials.</strong> When a signed-in check is needed, the owner signs in; you navigate.</li>
 <li><strong>A green pipeline is not a verified deploy.</strong> Read each job&#39;s <code>conclusion</code> and then run these checks anyway.</li>
@@ -112,14 +112,14 @@ sudo docker exec &quot;$C&quot; id -u
 until [ &quot;$(gh run view &lt;id&gt; --json jobs --jq &#39;.jobs[] | select(.name==&quot;Deploy to Coolify&quot;) | .status&#39;)&quot; = in_progress ]; do sleep 10; done
 ssh -o ControlPath=$S &lt;alias&gt; &#39;for i in $(seq 1 150); do curl -s -o /dev/null -w &quot;%{http_code} %{time_total} $(date -u +%T)\n&quot; --max-time 3 https://&#39;$D&#39;/healthz; sleep 1; done &gt; /tmp/rollover.log; cut -d&quot; &quot; -f1 /tmp/rollover.log | sort | uniq -c; sort -k2 -n /tmp/rollover.log | tail -1&#39;
 </code></pre>
-<p>Expect every line <code>200</code>. Any <code>502</code> lines clustered in a window are the old container draining while the proxy still routes to it; read the deployment log (the <code>coolify-vps-baseline</code> skill shows the query) and fix the shutdown (the <code>nextjs-coolify-image</code> skill). Confirm the deploy job&#39;s start and end timestamps fall inside the probe window, or the test proved nothing.</p>
+<p>Expect every line <code>200</code>. Any <code>502</code> lines clustered in a window are the old container draining while the proxy still routes to it; read the deployment log (the <a href="/skill/coolify-vps-baseline/"><code>coolify-vps-baseline</code></a> skill shows the query) and fix the shutdown (the <a href="/skill/nextjs-coolify-image/"><code>nextjs-coolify-image</code></a> skill). Confirm the deploy job&#39;s start and end timestamps fall inside the probe window, or the test proved nothing.</p>
 <h3 id="step-4-client-address-through-the-proxy">Step 4: Client address through the proxy</h3>
 <p>Send a request to a route that does not exist with a forged <code>X-Forwarded-For</code>, from the server and from the workstation, then read what the backend logged for it:</p>
 <pre><code class="language-bash">curl -s -o /dev/null -H &#39;X-Forwarded-For: 203.0.113.9&#39; https://$D/api/v1/zzz-probe-forged
 A=$(sudo docker ps --filter label=coolify.resourceName=&lt;api&gt; --format &#39;{{.Names}}&#39; | head -1)
 sudo docker logs --since 2m &quot;$A&quot; 2&gt;&amp;1 | grep -o &#39;zzz-probe-[a-z]* - IP: [0-9a-f.:]*&#39;
 </code></pre>
-<p>The logged address must be the real peer (the server&#39;s public address, your workstation&#39;s address), never <code>203.0.113.9</code>. The mechanism is the <code>proxy-client-address</code> skill.</p>
+<p>The logged address must be the real peer (the server&#39;s public address, your workstation&#39;s address), never <code>203.0.113.9</code>. The mechanism is the <a href="/skill/proxy-client-address/"><code>proxy-client-address</code></a> skill.</p>
 <h3 id="step-5-signed-in-pages">Step 5: Signed-in pages</h3>
 <p>With the owner signed in, open the landing page, one data-heavy page and one page per locale; read the network log for same-origin <code>/api/</code> calls answering 200 and for any cross-origin call (there should be none when the app proxies its API). Note long-lived streams: they are what makes shutdown timing matter.</p>
 <p>Produce a checklist with one line per check: command, expected, observed, pass or fail. Record it in the project&#39;s deployment doc with the date.</p>
@@ -152,7 +152,7 @@ sudo docker logs --since 2m &quot;$A&quot; 2&gt;&amp;1 | grep -o &#39;zzz-probe-
                 <ul class="side-list">
                   <li><a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/deployment/deploy-verification" rel="noopener">Source on GitHub</a></li>
                   <li><a href="index.md">Markdown</a></li>
-                  <li><a href="/?type=skill">All skills</a></li>
+                  <li><a href="/skills/">All skills</a></li>
                 </ul>
               </div>
             </aside>

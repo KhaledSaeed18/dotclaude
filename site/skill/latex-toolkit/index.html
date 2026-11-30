@@ -28,7 +28,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/latex-toolkit/#code","url":"https://dotclaude.khaledsaeed.tech/skill/latex-toolkit/","name":"latex-toolkit","alternateName":"Latex Toolkit","headline":"latex-toolkit: a Claude Code skill","description":"Set up, build, and debug a LaTeX thesis: project layout with one file per chapter, latexmk builds, biblatex or natbib bibliography wiring, university template adoption, compile-error diagnosis from the .log (undefined control sequence, missing $, overfull boxes, undefined citations), cross-references, figures and tables, and the packages worth using. Use when starting a LaTeX thesis, when a build fails, when references show as question marks, or when adopting a department template.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/academic/latex-toolkit","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","academic","thesis"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/?type=skill"},{"@type":"ListItem","position":3,"name":"latex-toolkit","item":"https://dotclaude.khaledsaeed.tech/skill/latex-toolkit/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/latex-toolkit/#code","url":"https://dotclaude.khaledsaeed.tech/skill/latex-toolkit/","name":"latex-toolkit","alternateName":"Latex Toolkit","headline":"latex-toolkit: a Claude Code skill","description":"Set up, build, and debug a LaTeX thesis: project layout with one file per chapter, latexmk builds, biblatex or natbib bibliography wiring, university template adoption, compile-error diagnosis from the .log (undefined control sequence, missing $, overfull boxes, undefined citations), cross-references, figures and tables, and the packages worth using. Use when starting a LaTeX thesis, when a build fails, when references show as question marks, or when adopting a department template.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/academic/latex-toolkit","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","academic","thesis"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/skills/"},{"@type":"ListItem","position":3,"name":"Academic","item":"https://dotclaude.khaledsaeed.tech/category/academic/"},{"@type":"ListItem","position":4,"name":"latex-toolkit","item":"https://dotclaude.khaledsaeed.tech/skill/latex-toolkit/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -52,10 +52,10 @@
     </header>
     <main class="page" id="main">
       <div class="wrap">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/?type=skill">Skills</a></li><li aria-current="page">latex-toolkit</li></ol></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/skills/">Skills</a></li><li><a href="/category/academic/">Academic</a></li><li aria-current="page">latex-toolkit</li></ol></nav>
         <article class="doc" data-type="skill">
           <header class="doc-head">
-            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/?category=academic">academic</a></span></p>
+            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/category/academic/">academic</a></span></p>
             <h1><code>latex-toolkit</code></h1>
             
             <p class="lede">Set up, build, and debug a LaTeX thesis: project layout with one file per chapter, latexmk builds, biblatex or natbib bibliography wiring, university template adoption, compile-error diagnosis from the .log (undefined control sequence, missing $, overfull boxes, undefined citations), cross-references, figures and tables, and the packages worth using. Use when starting a LaTeX thesis, when a build fails, when references show as question marks, or when adopting a department template.</p>
@@ -148,7 +148,7 @@ $pdflatex = &#39;pdflatex -interaction=nonstopmode -file-line-error -synctex=1 %
 <tr>
 <td><code>Citation ... undefined</code> (warning)</td>
 <td>key not in <code>.bib</code>, or bibliography step not run</td>
-<td>run latexmk fully; <code>citation-guard</code> catches missing keys</td>
+<td>run latexmk fully; <a href="/hook/citation-guard/"><code>citation-guard</code></a> catches missing keys</td>
 </tr>
 <tr>
 <td><code>Reference ... undefined</code> (warning)</td>
@@ -176,20 +176,20 @@ $pdflatex = &#39;pdflatex -interaction=nonstopmode -file-line-error -synctex=1 %
 <td>load once, in the preamble, before the template&#39;s own load</td>
 </tr>
 </tbody></table>
-<p>When the log is huge, filter: <code>grep -n -A3 &#39;^!&#39; main.log | head -40</code>.</p>
+<p>When the log is huge, filter: <code>grep -n -A3 '^!' main.log | head -40</code>.</p>
 <h3 id="packages-worth-loading">Packages worth loading</h3>
 <p><code>geometry</code> (margins per template), <code>graphicx</code>, <code>booktabs</code> (tables that look printed), <code>siunitx</code> (numbers and units, aligned decimals), <code>subcaption</code>, <code>cleveref</code> (<code>\cref{}</code> writes &quot;Figure 3&quot; for you; load last), <code>hyperref</code> (load before cleveref, after everything else), <code>microtype</code>, <code>csquotes</code> (with biblatex), <code>listings</code> or <code>minted</code> (code; minted needs <code>-shell-escape</code> and Pygments), <code>algorithm2e</code> or <code>algpseudocode</code>, <code>todonotes</code> (drafting only), <code>glossaries</code> or <code>acronym</code> (acronyms defined once).</p>
 <h3 id="templates">Templates</h3>
 <p>Department templates come as a <code>.cls</code> or a <code>.sty</code> plus an example. Keep the template unmodified in the repo, put customisations in <code>preamble.tex</code>, and check what the class already loads (<code>grep RequirePackage thesis.cls</code>) before loading packages again. If the template hard-codes <code>bibtex</code>, use natbib; do not fight it a week before submission.</p>
 <h3 id="figures-and-tables">Figures and tables</h3>
 <ul>
-<li>Figures as PDF (vector) from matplotlib (<code>savefig(&#39;x.pdf&#39;)</code>) or SVG converted with <code>inkscape --export-type=pdf</code>; PNG at 300 dpi only for raster content.</li>
+<li>Figures as PDF (vector) from matplotlib (<code>savefig('x.pdf')</code>) or SVG converted with <code>inkscape --export-type=pdf</code>; PNG at 300 dpi only for raster content.</li>
 <li>Width in text units: <code>\includegraphics[width=0.8\linewidth]{figures/x.pdf}</code>.</li>
 <li>Tables generated by scripts into <code>tables/*.tex</code> and <code>\input</code>; <code>booktabs</code> rules (<code>\toprule</code>, <code>\midrule</code>, <code>\bottomrule</code>), no vertical lines, units in headers, <code>siunitx</code> <code>S</code> columns for numbers.</li>
 <li>Captions below tables and figures alike unless the template differs; <code>\label</code> after <code>\caption</code>.</li>
 </ul>
 <h3 id="word-count-and-progress">Word count and progress</h3>
-<p><code>texcount -inc -total main.tex</code> counts words excluding markup; <code>thesis-progress</code> uses it.</p>
+<p><code>texcount -inc -total main.tex</code> counts words excluding markup; <a href="/command/thesis-progress/"><code>thesis-progress</code></a> uses it.</p>
 <h3 id="overleaf">Overleaf</h3>
 <p>Overleaf projects sync with git (<code>git clone https://git.overleaf.com/&lt;id&gt;</code>). Keep the same layout; Overleaf runs latexmk with the main file set in the menu. Keep <code>references.bib</code> as the source of truth in git and let Overleaf read it; do not let two people edit the <code>.bib</code> in the browser.</p>
 <h3 id="attribution">Attribution</h3>
@@ -223,7 +223,7 @@ $pdflatex = &#39;pdflatex -interaction=nonstopmode -file-line-error -synctex=1 %
                 <ul class="side-list">
                   <li><a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/academic/latex-toolkit" rel="noopener">Source on GitHub</a></li>
                   <li><a href="index.md">Markdown</a></li>
-                  <li><a href="/?type=skill">All skills</a></li>
+                  <li><a href="/skills/">All skills</a></li>
                 </ul>
               </div>
             </aside>

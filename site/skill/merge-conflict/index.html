@@ -28,7 +28,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/merge-conflict/#code","url":"https://dotclaude.khaledsaeed.tech/skill/merge-conflict/","name":"merge-conflict","alternateName":"Merge Conflict","headline":"merge-conflict: a Claude Code skill","description":"Resolve Git merge, rebase, cherry-pick, revert, and stash conflicts safely by understanding both sides and the operation in progress before integrating, then verifying the result builds and passes tests. Use when a merge/rebase/cherry-pick stops with conflicts or \"needs merge\".","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/version-control/merge-conflict","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","version-control","git"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/?type=skill"},{"@type":"ListItem","position":3,"name":"merge-conflict","item":"https://dotclaude.khaledsaeed.tech/skill/merge-conflict/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/merge-conflict/#code","url":"https://dotclaude.khaledsaeed.tech/skill/merge-conflict/","name":"merge-conflict","alternateName":"Merge Conflict","headline":"merge-conflict: a Claude Code skill","description":"Resolve Git merge, rebase, cherry-pick, revert, and stash conflicts safely by understanding both sides and the operation in progress before integrating, then verifying the result builds and passes tests. Use when a merge/rebase/cherry-pick stops with conflicts or \"needs merge\".","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/version-control/merge-conflict","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","version-control","git"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/skills/"},{"@type":"ListItem","position":3,"name":"Version Control","item":"https://dotclaude.khaledsaeed.tech/category/version-control/"},{"@type":"ListItem","position":4,"name":"merge-conflict","item":"https://dotclaude.khaledsaeed.tech/skill/merge-conflict/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -52,10 +52,10 @@
     </header>
     <main class="page" id="main">
       <div class="wrap">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/?type=skill">Skills</a></li><li aria-current="page">merge-conflict</li></ol></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/skills/">Skills</a></li><li><a href="/category/version-control/">Version Control</a></li><li aria-current="page">merge-conflict</li></ol></nav>
         <article class="doc" data-type="skill">
           <header class="doc-head">
-            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/?category=version-control">version-control</a></span></p>
+            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/category/version-control/">version-control</a></span></p>
             <h1><code>merge-conflict</code></h1>
             
             <p class="lede">Resolve Git merge, rebase, cherry-pick, revert, and stash conflicts safely by understanding both sides and the operation in progress before integrating, then verifying the result builds and passes tests. Use when a merge/rebase/cherry-pick stops with conflicts or &quot;needs merge&quot;.</p>
@@ -89,7 +89,7 @@
 <li><strong>Never reflexively accept <code>--ours</code> or <code>--theirs</code>.</strong> Whole-file side-picking is almost always wrong and discards real work. Resolve hunk by hunk.</li>
 <li><strong>Know which side is which.</strong> It flips by operation. In a <code>merge</code>, <em>ours</em> = the branch you&#39;re on, <em>theirs</em> = the branch being merged. In a <code>rebase</code>, it&#39;s <strong>reversed</strong>: <em>ours</em> = the branch you&#39;re replaying onto (upstream), <em>theirs</em> = your commits being replayed. Confirm before using either.</li>
 <li><strong>Verify after resolving.</strong> The merge succeeding means the markers are gone, not that the code is correct. Build, lint, and run tests before you consider it done.</li>
-<li><strong>Don&#39;t commit a half-resolved or unverified state</strong>, and confirm before finalizing (<code>commit</code> / <code>--continue</code>) or aborting.</li>
+<li><strong>Don&#39;t commit a half-resolved or unverified state</strong>, and confirm before finalizing (<a href="/command/commit/"><code>commit</code></a> / <code>--continue</code>) or aborting.</li>
 <li><strong>When in doubt, it&#39;s safe to bail.</strong> Conflicts are recoverable: <code>git merge --abort</code> / <code>git rebase --abort</code> / <code>git cherry-pick --abort</code> returns you to where you started. Prefer that over guessing.</li>
 </ul>
 <h3 id="step-1-identify-the-operation-in-progress">Step 1: Identify the operation in progress</h3>
@@ -173,7 +173,7 @@
                 <ul class="side-list">
                   <li><a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/version-control/merge-conflict" rel="noopener">Source on GitHub</a></li>
                   <li><a href="index.md">Markdown</a></li>
-                  <li><a href="/?type=skill">All skills</a></li>
+                  <li><a href="/skills/">All skills</a></li>
                 </ul>
               </div>
             </aside>

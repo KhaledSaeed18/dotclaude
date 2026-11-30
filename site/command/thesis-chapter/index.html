@@ -28,7 +28,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/command/thesis-chapter/#code","url":"https://dotclaude.khaledsaeed.tech/command/thesis-chapter/","name":"thesis-chapter","alternateName":"Thesis Chapter","headline":"thesis-chapter: a Claude Code command","description":"Draft or revise one thesis chapter from the outline, the research question record, the reading notes, and the results, applying the academic-writing skill section by section and finishing with citation verification and a humanize pass, so a chapter arrives structured, traceable, and free of invented references. Use when a chapter is due, when starting a chapter from an approved outline, or when a draft chapter needs a full revision pass.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/commands/academic/thesis-chapter","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Command","academic","thesis"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Commands","item":"https://dotclaude.khaledsaeed.tech/?type=command"},{"@type":"ListItem","position":3,"name":"thesis-chapter","item":"https://dotclaude.khaledsaeed.tech/command/thesis-chapter/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/command/thesis-chapter/#code","url":"https://dotclaude.khaledsaeed.tech/command/thesis-chapter/","name":"thesis-chapter","alternateName":"Thesis Chapter","headline":"thesis-chapter: a Claude Code command","description":"Draft or revise one thesis chapter from the outline, the research question record, the reading notes, and the results, applying the academic-writing skill section by section and finishing with citation verification and a humanize pass, so a chapter arrives structured, traceable, and free of invented references. Use when a chapter is due, when starting a chapter from an approved outline, or when a draft chapter needs a full revision pass.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/commands/academic/thesis-chapter","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Command","academic","thesis"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Commands","item":"https://dotclaude.khaledsaeed.tech/commands/"},{"@type":"ListItem","position":3,"name":"Academic","item":"https://dotclaude.khaledsaeed.tech/category/academic/"},{"@type":"ListItem","position":4,"name":"thesis-chapter","item":"https://dotclaude.khaledsaeed.tech/command/thesis-chapter/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -52,10 +52,10 @@
     </header>
     <main class="page" id="main">
       <div class="wrap">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/?type=command">Commands</a></li><li aria-current="page">thesis-chapter</li></ol></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/commands/">Commands</a></li><li><a href="/category/academic/">Academic</a></li><li aria-current="page">thesis-chapter</li></ol></nav>
         <article class="doc" data-type="command">
           <header class="doc-head">
-            <p class="doc-kind"><span class="pill" data-type="command"><span class="dot" aria-hidden="true"></span>Command</span> <span>in <a href="/?category=academic">academic</a></span></p>
+            <p class="doc-kind"><span class="pill" data-type="command"><span class="dot" aria-hidden="true"></span>Command</span> <span>in <a href="/category/academic/">academic</a></span></p>
             <h1><code>thesis-chapter</code></h1>
             
             <p class="lede">Draft or revise one thesis chapter from the outline, the research question record, the reading notes, and the results, applying the academic-writing skill section by section and finishing with citation verification and a humanize pass, so a chapter arrives structured, traceable, and free of invented references. Use when a chapter is due, when starting a chapter from an approved outline, or when a draft chapter needs a full revision pass.</p>
@@ -102,20 +102,20 @@
 <li>Read every note in <code>research/notes/</code> marked relevant to this chapter, and any results files or tables it must present.</li>
 </ul>
 <h4 id="step-2-draft-or-revise">Step 2: Draft or revise</h4>
-<p>Apply <code>academic-writing</code> for the section types in this chapter. Constraints:</p>
+<p>Apply <a href="/skill/academic-writing/"><code>academic-writing</code></a> for the section types in this chapter. Constraints:</p>
 <ul>
 <li>Every paragraph starts with its claim.</li>
-<li>Every citation is a key that exists in the <code>.bib</code>; the <code>citation-guard</code> hook reports misses as you write. Never add a key that is not in the file; leave <code>[[CITE: what is needed]]</code> for the student.</li>
+<li>Every citation is a key that exists in the <code>.bib</code>; the <a href="/hook/citation-guard/"><code>citation-guard</code></a> hook reports misses as you write. Never add a key that is not in the file; leave <code>[[CITE: what is needed]]</code> for the student.</li>
 <li>Every number comes from a results file or a note, with its source in a comment (<code>% from results/latency.csv row 12</code> or <code>&lt;!-- ... --&gt;</code>).</li>
-<li>Figures and tables are referenced by label before they appear; missing ones are placeholders <code>[[FIG: what it should show]]</code> so <code>research-figures</code> can produce them.</li>
+<li>Figures and tables are referenced by label before they appear; missing ones are placeholders <code>[[FIG: what it should show]]</code> so <a href="/skill/research-figures/"><code>research-figures</code></a> can produce them.</li>
 <li>Match the document&#39;s format: LaTeX (<code>\section</code>, <code>\cite</code>, <code>\cref</code>) or Pandoc Markdown (<code>#</code>, <code>[@key]</code>, <code>@fig:x</code>).</li>
 <li>With <code>--length</code>, aim within 10% of the target; otherwise use the chapter plan&#39;s target or the department norm.</li>
 <li>With <code>--revise</code>, keep the student&#39;s sentences where they work; change structure and wording only where the section rules require it, and list what changed.</li>
 </ul>
 <h4 id="step-3-verify">Step 3: Verify</h4>
 <ol>
-<li>Run <code>citation-verifier</code> Level 1 on the file (keys exist); report any misses.</li>
-<li>Run <code>humanize</code> in file mode with the academic exemptions.</li>
+<li>Run <a href="/skill/citation-verifier/"><code>citation-verifier</code></a> Level 1 on the file (keys exist); report any misses.</li>
+<li>Run <a href="/skill/humanize/"><code>humanize</code></a> in file mode with the academic exemptions.</li>
 <li>Word count (<code>texcount -inc file.tex</code> or <code>pandoc file.md -t plain | wc -w</code>).</li>
 </ol>
 <h4 id="step-4-report">Step 4: Report</h4>
@@ -123,7 +123,7 @@
 <li>Path written, word count against target.</li>
 <li>Research questions addressed and where.</li>
 <li>All <code>[[FILL]]</code>, <code>[[CITE]]</code>, and <code>[[FIG]]</code> placeholders with line numbers.</li>
-<li>Suggested next: <code>thesis-reviewer</code> on the chapter, then <code>/research-log</code>.</li>
+<li>Suggested next: <a href="/agent/thesis-reviewer/"><code>thesis-reviewer</code></a> on the chapter, then <a href="/command/research-log/"><code>/research-log</code></a>.</li>
 </ul>
 
               </div>
@@ -154,7 +154,7 @@
                 <ul class="side-list">
                   <li><a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/commands/academic/thesis-chapter" rel="noopener">Source on GitHub</a></li>
                   <li><a href="index.md">Markdown</a></li>
-                  <li><a href="/?type=command">All commands</a></li>
+                  <li><a href="/commands/">All commands</a></li>
                 </ul>
               </div>
             </aside>

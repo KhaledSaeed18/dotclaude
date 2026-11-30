@@ -28,7 +28,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/hook/branch-protect/#code","url":"https://dotclaude.khaledsaeed.tech/hook/branch-protect/","name":"branch-protect","alternateName":"Branch Protect","headline":"branch-protect: a Claude Code hook","description":"A UserPromptSubmit hook that, once per session, tells Claude the checkout is on a protected branch (main, master, develop, or a configured list) so it creates a feature branch before editing or committing. Advisory context only; it never blocks. Use alongside git-guard when work keeps landing directly on main because nobody branched first.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/hooks/workflow/branch-protect","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Hook","workflow","workflow-hooks"],"hasPart":[{"@type":"CreativeWork","name":"branch-protect.mjs"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Hooks","item":"https://dotclaude.khaledsaeed.tech/?type=hook"},{"@type":"ListItem","position":3,"name":"branch-protect","item":"https://dotclaude.khaledsaeed.tech/hook/branch-protect/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/hook/branch-protect/#code","url":"https://dotclaude.khaledsaeed.tech/hook/branch-protect/","name":"branch-protect","alternateName":"Branch Protect","headline":"branch-protect: a Claude Code hook","description":"A UserPromptSubmit hook that, once per session, tells Claude the checkout is on a protected branch (main, master, develop, or a configured list) so it creates a feature branch before editing or committing. Advisory context only; it never blocks. Use alongside git-guard when work keeps landing directly on main because nobody branched first.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/hooks/workflow/branch-protect","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Hook","workflow","workflow-hooks"],"hasPart":[{"@type":"CreativeWork","name":"branch-protect.mjs"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Hooks","item":"https://dotclaude.khaledsaeed.tech/hooks/"},{"@type":"ListItem","position":3,"name":"Workflow","item":"https://dotclaude.khaledsaeed.tech/category/workflow/"},{"@type":"ListItem","position":4,"name":"branch-protect","item":"https://dotclaude.khaledsaeed.tech/hook/branch-protect/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -52,10 +52,10 @@
     </header>
     <main class="page" id="main">
       <div class="wrap">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/?type=hook">Hooks</a></li><li aria-current="page">branch-protect</li></ol></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/hooks/">Hooks</a></li><li><a href="/category/workflow/">Workflow</a></li><li aria-current="page">branch-protect</li></ol></nav>
         <article class="doc" data-type="hook">
           <header class="doc-head">
-            <p class="doc-kind"><span class="pill" data-type="hook"><span class="dot" aria-hidden="true"></span>Hook</span> <span>in <a href="/?category=workflow">workflow</a></span></p>
+            <p class="doc-kind"><span class="pill" data-type="hook"><span class="dot" aria-hidden="true"></span>Hook</span> <span>in <a href="/category/workflow/">workflow</a></span></p>
             <h1><code>branch-protect</code></h1>
             
             <p class="lede">A UserPromptSubmit hook that, once per session, tells Claude the checkout is on a protected branch (main, master, develop, or a configured list) so it creates a feature branch before editing or committing. Advisory context only; it never blocks. Use alongside git-guard when work keeps landing directly on main because nobody branched first.</p>
@@ -87,7 +87,7 @@
 <blockquote>
 <p>Note from the branch-protect hook: this checkout is on the protected branch &quot;main&quot;. Before committing or editing files, create a feature branch (<code>git switch -c &lt;name&gt;</code>) unless the user explicitly asked to work on main.</p>
 </blockquote>
-<p>It says this once per session per branch (tracked by a marker in the temp directory keyed on the session id), so it does not nag. Switching to another protected branch mid-session triggers it again. The hard stops for force-pushing to or deleting the branch live in <code>git-guard</code>; this hook only nudges the workflow earlier, before there is anything to push.</p>
+<p>It says this once per session per branch (tracked by a marker in the temp directory keyed on the session id), so it does not nag. Switching to another protected branch mid-session triggers it again. The hard stops for force-pushing to or deleting the branch live in <a href="/hook/git-guard/"><code>git-guard</code></a>; this hook only nudges the workflow earlier, before there is anything to push.</p>
 <h3 id="files">Files</h3>
 <table>
 <thead>
@@ -172,7 +172,7 @@ echo &#39;{&quot;hook_event_name&quot;:&quot;UserPromptSubmit&quot;,&quot;cwd&qu
                 <ul class="side-list">
                   <li><a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/hooks/workflow/branch-protect" rel="noopener">Source on GitHub</a></li>
                   <li><a href="index.md">Markdown</a></li>
-                  <li><a href="/?type=hook">All hooks</a></li>
+                  <li><a href="/hooks/">All hooks</a></li>
                 </ul>
               </div>
             </aside>

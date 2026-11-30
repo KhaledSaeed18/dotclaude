@@ -28,7 +28,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/command/deploy-setup/#code","url":"https://dotclaude.khaledsaeed.tech/command/deploy-setup/","name":"deploy-setup","alternateName":"Deploy Setup","headline":"deploy-setup: a Claude Code command","description":"Add container packaging and a GHCR to Coolify pipeline to the current repository, then list the owner actions left. Use when a project needs to go from code to automatic deploys on a VPS.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/commands/deployment/deploy-setup","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Command","deployment","deploy"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Commands","item":"https://dotclaude.khaledsaeed.tech/?type=command"},{"@type":"ListItem","position":3,"name":"deploy-setup","item":"https://dotclaude.khaledsaeed.tech/command/deploy-setup/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/command/deploy-setup/#code","url":"https://dotclaude.khaledsaeed.tech/command/deploy-setup/","name":"deploy-setup","alternateName":"Deploy Setup","headline":"deploy-setup: a Claude Code command","description":"Add container packaging and a GHCR to Coolify pipeline to the current repository, then list the owner actions left. Use when a project needs to go from code to automatic deploys on a VPS.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/commands/deployment/deploy-setup","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Command","deployment","deploy"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Commands","item":"https://dotclaude.khaledsaeed.tech/commands/"},{"@type":"ListItem","position":3,"name":"Deployment","item":"https://dotclaude.khaledsaeed.tech/category/deployment/"},{"@type":"ListItem","position":4,"name":"deploy-setup","item":"https://dotclaude.khaledsaeed.tech/command/deploy-setup/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -52,10 +52,10 @@
     </header>
     <main class="page" id="main">
       <div class="wrap">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/?type=command">Commands</a></li><li aria-current="page">deploy-setup</li></ol></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/commands/">Commands</a></li><li><a href="/category/deployment/">Deployment</a></li><li aria-current="page">deploy-setup</li></ol></nav>
         <article class="doc" data-type="command">
           <header class="doc-head">
-            <p class="doc-kind"><span class="pill" data-type="command"><span class="dot" aria-hidden="true"></span>Command</span> <span>in <a href="/?category=deployment">deployment</a></span></p>
+            <p class="doc-kind"><span class="pill" data-type="command"><span class="dot" aria-hidden="true"></span>Command</span> <span>in <a href="/category/deployment/">deployment</a></span></p>
             <h1><code>deploy-setup</code></h1>
             
             <p class="lede">Add container packaging and a GHCR to Coolify pipeline to the current repository, then list the owner actions left. Use when a project needs to go from code to automatic deploys on a VPS.</p>
@@ -93,9 +93,9 @@
 <h4 id="phase-0-branch-and-detect">Phase 0: Branch and detect</h4>
 <p>Create <code>ci/coolify-pipeline</code> from the default branch. Detect the stack: a <code>next</code> dependency means Next.js; <code>express</code> with <code>prisma</code> means the API. If both or neither, ask. Pin <code>packageManager</code> in <code>package.json</code> and the Node major in <code>.nvmrc</code> if missing; run the install with <code>--frozen-lockfile</code> to prove the lockfile still matches.</p>
 <h4 id="phase-1-package-the-image">Phase 1: Package the image</h4>
-<p>Apply the <code>nextjs-coolify-image</code> skill or the <code>express-prisma-coolify-image</code> skill: Dockerfile, ignore allowlist, probe, shutdown or entrypoint, health route, config changes. Build locally with the production inputs, build the image, and run the smoke checks the skill lists. Do not continue until they pass locally.</p>
+<p>Apply the <a href="/skill/nextjs-coolify-image/"><code>nextjs-coolify-image</code></a> skill or the <a href="/skill/express-prisma-coolify-image/"><code>express-prisma-coolify-image</code></a> skill: Dockerfile, ignore allowlist, probe, shutdown or entrypoint, health route, config changes. Build locally with the production inputs, build the image, and run the smoke checks the skill lists. Do not continue until they pass locally.</p>
 <h4 id="phase-2-pipeline">Phase 2: Pipeline</h4>
-<p>Apply the <code>ghcr-coolify-pipeline</code> skill: write <code>.github/workflows/pipeline.yml</code> from the matching template, keep every existing quality gate, delete the old CI workflow, adapt the change classifier, run actionlint. Set the repository variables you own (<code>SITE_URL</code>, the API origin, <code>COOLIFY_URL</code>, <code>COOLIFY_APP_UUID</code> once known).</p>
+<p>Apply the <a href="/skill/ghcr-coolify-pipeline/"><code>ghcr-coolify-pipeline</code></a> skill: write <code>.github/workflows/pipeline.yml</code> from the matching template, keep every existing quality gate, delete the old CI workflow, adapt the change classifier, run actionlint. Set the repository variables you own (<code>SITE_URL</code>, the API origin, <code>COOLIFY_URL</code>, <code>COOLIFY_APP_UUID</code> once known).</p>
 <h4 id="phase-3-documentation">Phase 3: Documentation</h4>
 <p>Write <code>docs/engineering/DEPLOYMENT.md</code> (or the repository&#39;s equivalent place): where it runs, the pipeline table, build-time versus runtime inputs, the health probe, the Coolify settings, rollback, the rollover check command, the local image check. Add a pointer from the repository&#39;s agent instructions file.</p>
 <h4 id="phase-4-open-the-pull-request">Phase 4: Open the pull request</h4>
@@ -103,13 +103,13 @@
 <h4 id="phase-5-owner-checklist">Phase 5: Owner checklist</h4>
 <p>Stop with one numbered list, each item click-by-click:</p>
 <ol>
-<li>Create the Coolify application (or authorise you to do it in the browser) per the <code>coolify-image-app</code> skill.</li>
+<li>Create the Coolify application (or authorise you to do it in the browser) per the <a href="/skill/coolify-image-app/"><code>coolify-image-app</code></a> skill.</li>
 <li>Create the Coolify API token (deploy, read, write) and add the <code>COOLIFY_TOKEN</code> secret.</li>
 <li>Add any runtime secrets to the Coolify app.</li>
 <li>Merge the PR; the first main run publishes the image and deploys.</li>
-<li>DNS, when the domain is new or moving (the <code>live-domain-cutover</code> skill).</li>
+<li>DNS, when the domain is new or moving (the <a href="/skill/live-domain-cutover/"><code>live-domain-cutover</code></a> skill).</li>
 </ol>
-<p>Unless <code>--branch-only</code> was passed, continue once the owner reports each item done: run the first deploy, then the <code>deploy-verification</code> skill, and record the results in the deployment doc.</p>
+<p>Unless <code>--branch-only</code> was passed, continue once the owner reports each item done: run the first deploy, then the <a href="/skill/deploy-verification/"><code>deploy-verification</code></a> skill, and record the results in the deployment doc.</p>
 
               </div>
               <p class="note">This is the command as installed, rendered from <a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/commands/deployment/deploy-setup" rel="noopener">its source on GitHub</a>. <a href="index.md">Read it as Markdown</a>.</p>
@@ -139,7 +139,7 @@
                 <ul class="side-list">
                   <li><a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/commands/deployment/deploy-setup" rel="noopener">Source on GitHub</a></li>
                   <li><a href="index.md">Markdown</a></li>
-                  <li><a href="/?type=command">All commands</a></li>
+                  <li><a href="/commands/">All commands</a></li>
                 </ul>
               </div>
             </aside>

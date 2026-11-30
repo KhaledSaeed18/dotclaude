@@ -28,7 +28,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/hook/typecheck-on-edit/#code","url":"https://dotclaude.khaledsaeed.tech/hook/typecheck-on-edit/","name":"typecheck-on-edit","alternateName":"Typecheck On Edit","headline":"typecheck-on-edit: a Claude Code hook","description":"A PostToolUse hook that type-checks the project after Claude edits a TypeScript, Python, or Go file and returns the errors as context immediately, listing the edited file's errors first. Uses only the project's own tsc, pyright or mypy, or go vet, and stays silent when none applies. Use to catch type errors in the same step as the edit that caused them instead of at the end of the session.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/hooks/workflow/typecheck-on-edit","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Hook","workflow","workflow-hooks"],"hasPart":[{"@type":"CreativeWork","name":"typecheck-on-edit.mjs"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Hooks","item":"https://dotclaude.khaledsaeed.tech/?type=hook"},{"@type":"ListItem","position":3,"name":"typecheck-on-edit","item":"https://dotclaude.khaledsaeed.tech/hook/typecheck-on-edit/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/hook/typecheck-on-edit/#code","url":"https://dotclaude.khaledsaeed.tech/hook/typecheck-on-edit/","name":"typecheck-on-edit","alternateName":"Typecheck On Edit","headline":"typecheck-on-edit: a Claude Code hook","description":"A PostToolUse hook that type-checks the project after Claude edits a TypeScript, Python, or Go file and returns the errors as context immediately, listing the edited file's errors first. Uses only the project's own tsc, pyright or mypy, or go vet, and stays silent when none applies. Use to catch type errors in the same step as the edit that caused them instead of at the end of the session.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/hooks/workflow/typecheck-on-edit","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Hook","workflow","workflow-hooks"],"hasPart":[{"@type":"CreativeWork","name":"typecheck-on-edit.mjs"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Hooks","item":"https://dotclaude.khaledsaeed.tech/hooks/"},{"@type":"ListItem","position":3,"name":"Workflow","item":"https://dotclaude.khaledsaeed.tech/category/workflow/"},{"@type":"ListItem","position":4,"name":"typecheck-on-edit","item":"https://dotclaude.khaledsaeed.tech/hook/typecheck-on-edit/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -52,10 +52,10 @@
     </header>
     <main class="page" id="main">
       <div class="wrap">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/?type=hook">Hooks</a></li><li aria-current="page">typecheck-on-edit</li></ol></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/hooks/">Hooks</a></li><li><a href="/category/workflow/">Workflow</a></li><li aria-current="page">typecheck-on-edit</li></ol></nav>
         <article class="doc" data-type="hook">
           <header class="doc-head">
-            <p class="doc-kind"><span class="pill" data-type="hook"><span class="dot" aria-hidden="true"></span>Hook</span> <span>in <a href="/?category=workflow">workflow</a></span></p>
+            <p class="doc-kind"><span class="pill" data-type="hook"><span class="dot" aria-hidden="true"></span>Hook</span> <span>in <a href="/category/workflow/">workflow</a></span></p>
             <h1><code>typecheck-on-edit</code></h1>
             
             <p class="lede">A PostToolUse hook that type-checks the project after Claude edits a TypeScript, Python, or Go file and returns the errors as context immediately, listing the edited file's errors first. Uses only the project's own tsc, pyright or mypy, or go vet, and stays silent when none applies. Use to catch type errors in the same step as the edit that caused them instead of at the end of the session.</p>
@@ -83,7 +83,7 @@
               <h2 id="contents">What it does</h2>
               <div class="prose">
 <h2 id="typecheck-on-edit">typecheck-on-edit</h2>
-<p>A Claude Code hook that pairs with <code>format-on-edit</code>: after each edit it runs the type checker the project already has and, when errors exist, adds them to Claude&#39;s context so the next action is the fix.</p>
+<p>A Claude Code hook that pairs with <a href="/hook/format-on-edit/"><code>format-on-edit</code></a>: after each edit it runs the type checker the project already has and, when errors exist, adds them to Claude&#39;s context so the next action is the fix.</p>
 <ul>
 <li><strong>TypeScript</strong>: finds the nearest <code>tsconfig.json</code> above the edited file and runs the project&#39;s own <code>node_modules/.bin/tsc --noEmit</code> against it. Never a network fetch.</li>
 <li><strong>Python</strong>: <code>pyright</code> from <code>node_modules/.bin</code> or on <code>PATH</code>, else <code>mypy</code>, on the edited file.</li>
@@ -180,7 +180,7 @@ echo &#39;{&quot;tool_name&quot;:&quot;Edit&quot;,&quot;tool_input&quot;:{&quot;
                 <ul class="side-list">
                   <li><a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/hooks/workflow/typecheck-on-edit" rel="noopener">Source on GitHub</a></li>
                   <li><a href="index.md">Markdown</a></li>
-                  <li><a href="/?type=hook">All hooks</a></li>
+                  <li><a href="/hooks/">All hooks</a></li>
                 </ul>
               </div>
             </aside>

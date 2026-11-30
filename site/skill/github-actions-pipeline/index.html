@@ -28,7 +28,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/github-actions-pipeline/#code","url":"https://dotclaude.khaledsaeed.tech/skill/github-actions-pipeline/","name":"github-actions-pipeline","alternateName":"Github Actions Pipeline","headline":"github-actions-pipeline: a Claude Code skill","description":"Design, write, or fix GitHub Actions workflows for a project: a CI pipeline with the right triggers, concurrency, caching, matrix, and least-privilege permissions; pinned actions; reusable workflows and composite actions; deploy workflows with environments and OIDC instead of long-lived secrets; and the debugging moves for slow, flaky, or failing runs. Use when adding CI to a repository, when a pipeline is slow or flaky, when a workflow needs deploy or release steps, or when a security review flags workflow permissions.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/engineering/github-actions-pipeline","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","engineering","engineering"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/?type=skill"},{"@type":"ListItem","position":3,"name":"github-actions-pipeline","item":"https://dotclaude.khaledsaeed.tech/skill/github-actions-pipeline/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/github-actions-pipeline/#code","url":"https://dotclaude.khaledsaeed.tech/skill/github-actions-pipeline/","name":"github-actions-pipeline","alternateName":"Github Actions Pipeline","headline":"github-actions-pipeline: a Claude Code skill","description":"Design, write, or fix GitHub Actions workflows for a project: a CI pipeline with the right triggers, concurrency, caching, matrix, and least-privilege permissions; pinned actions; reusable workflows and composite actions; deploy workflows with environments and OIDC instead of long-lived secrets; and the debugging moves for slow, flaky, or failing runs. Use when adding CI to a repository, when a pipeline is slow or flaky, when a workflow needs deploy or release steps, or when a security review flags workflow permissions.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/engineering/github-actions-pipeline","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","engineering","engineering"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/skills/"},{"@type":"ListItem","position":3,"name":"Engineering","item":"https://dotclaude.khaledsaeed.tech/category/engineering/"},{"@type":"ListItem","position":4,"name":"github-actions-pipeline","item":"https://dotclaude.khaledsaeed.tech/skill/github-actions-pipeline/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -52,10 +52,10 @@
     </header>
     <main class="page" id="main">
       <div class="wrap">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/?type=skill">Skills</a></li><li aria-current="page">github-actions-pipeline</li></ol></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/skills/">Skills</a></li><li><a href="/category/engineering/">Engineering</a></li><li aria-current="page">github-actions-pipeline</li></ol></nav>
         <article class="doc" data-type="skill">
           <header class="doc-head">
-            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/?category=engineering">engineering</a></span></p>
+            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/category/engineering/">engineering</a></span></p>
             <h1><code>github-actions-pipeline</code></h1>
             
             <p class="lede">Design, write, or fix GitHub Actions workflows for a project: a CI pipeline with the right triggers, concurrency, caching, matrix, and least-privilege permissions; pinned actions; reusable workflows and composite actions; deploy workflows with environments and OIDC instead of long-lived secrets; and the debugging moves for slow, flaky, or failing runs. Use when adding CI to a repository, when a pipeline is slow or flaky, when a workflow needs deploy or release steps, or when a security review flags workflow permissions.</p>
@@ -171,10 +171,10 @@ jobs:
 </code></pre>
 <p>Environments carry the protection rules (required reviewers, wait timers, branch restrictions) and the environment-scoped secrets. Deploy from an artifact built in the tested job (<code>actions/download-artifact</code>), not from a fresh build, so what was tested is what ships.</p>
 <h3 id="releases">Releases</h3>
-<p>Tag-triggered (<code>on: push: tags: [&#39;v*&#39;]</code>), build, create the release with <code>gh release create</code> or <code>softprops/action-gh-release</code>, attach artifacts, publish packages with provenance (<code>npm publish --provenance</code> needs <code>id-token: write</code>).</p>
+<p>Tag-triggered (<code>on: push: tags: ['v*']</code>), build, create the release with <code>gh release create</code> or <code>softprops/action-gh-release</code>, attach artifacts, publish packages with provenance (<code>npm publish --provenance</code> needs <code>id-token: write</code>).</p>
 <h3 id="debugging">Debugging</h3>
 <ul>
-<li>Re-run with debug logging (<code>ACTIONS_STEP_DEBUG</code> secret or the &quot;enable debug logging&quot; checkbox) and read the raw log; <code>gh run view &lt;id&gt; --log-failed</code> gets the failing step&#39;s log locally (the <code>fix-ci</code> skill covers the loop).</li>
+<li>Re-run with debug logging (<code>ACTIONS_STEP_DEBUG</code> secret or the &quot;enable debug logging&quot; checkbox) and read the raw log; <code>gh run view &lt;id&gt; --log-failed</code> gets the failing step&#39;s log locally (the <a href="/skill/fix-ci/"><code>fix-ci</code></a> skill covers the loop).</li>
 <li>Reproduce locally with the same commands and the same tool versions; <code>act</code> for a rough approximation of the runner.</li>
 <li>For a flaky test, capture the seed and the artifact, and quarantine with a tracked issue rather than a retry.</li>
 <li>Timing: the run summary shows per-step durations; the slowest step is usually dependency install without cache or a test suite that should be sharded.</li>
@@ -210,7 +210,7 @@ jobs:
                 <ul class="side-list">
                   <li><a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/engineering/github-actions-pipeline" rel="noopener">Source on GitHub</a></li>
                   <li><a href="index.md">Markdown</a></li>
-                  <li><a href="/?type=skill">All skills</a></li>
+                  <li><a href="/skills/">All skills</a></li>
                 </ul>
               </div>
             </aside>

@@ -28,7 +28,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/command/prime/#code","url":"https://dotclaude.khaledsaeed.tech/command/prime/","name":"prime","alternateName":"Prime","headline":"prime: a Claude Code command","description":"Load project context into the session by reading key files and recent history. Primes the model with package metadata, architecture notes, recent commits, and directory structure so it can give better answers immediately. Use at the start of a session when switching to an unfamiliar repository or after a long break from a project.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/commands/productivity/prime","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Command","productivity","productivity"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Commands","item":"https://dotclaude.khaledsaeed.tech/?type=command"},{"@type":"ListItem","position":3,"name":"prime","item":"https://dotclaude.khaledsaeed.tech/command/prime/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/command/prime/#code","url":"https://dotclaude.khaledsaeed.tech/command/prime/","name":"prime","alternateName":"Prime","headline":"prime: a Claude Code command","description":"Load project context into the session by reading key files and recent history. Primes the model with package metadata, architecture notes, recent commits, and directory structure so it can give better answers immediately. Use at the start of a session when switching to an unfamiliar repository or after a long break from a project.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/commands/productivity/prime","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Command","productivity","productivity"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Commands","item":"https://dotclaude.khaledsaeed.tech/commands/"},{"@type":"ListItem","position":3,"name":"Productivity","item":"https://dotclaude.khaledsaeed.tech/category/productivity/"},{"@type":"ListItem","position":4,"name":"prime","item":"https://dotclaude.khaledsaeed.tech/command/prime/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -52,10 +52,10 @@
     </header>
     <main class="page" id="main">
       <div class="wrap">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/?type=command">Commands</a></li><li aria-current="page">prime</li></ol></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/commands/">Commands</a></li><li><a href="/category/productivity/">Productivity</a></li><li aria-current="page">prime</li></ol></nav>
         <article class="doc" data-type="command">
           <header class="doc-head">
-            <p class="doc-kind"><span class="pill" data-type="command"><span class="dot" aria-hidden="true"></span>Command</span> <span>in <a href="/?category=productivity">productivity</a></span></p>
+            <p class="doc-kind"><span class="pill" data-type="command"><span class="dot" aria-hidden="true"></span>Command</span> <span>in <a href="/category/productivity/">productivity</a></span></p>
             <h1><code>prime</code></h1>
             
             <p class="lede">Load project context into the session by reading key files and recent history. Primes the model with package metadata, architecture notes, recent commits, and directory structure so it can give better answers immediately. Use at the start of a session when switching to an unfamiliar repository or after a long break from a project.</p>
@@ -87,7 +87,7 @@
 <p><strong>Project manifest:</strong></p>
 <p>!<code>cat package.json 2&gt;/dev/null || cat pyproject.toml 2&gt;/dev/null || cat Cargo.toml 2&gt;/dev/null || cat go.mod 2&gt;/dev/null || echo &quot;(no manifest found)&quot;</code></p>
 <p><strong>Directory structure (top two levels):</strong></p>
-<p>!<code>find . -maxdepth 2 -not -path &#39;*/.git/*&#39; -not -path &#39;*/node_modules/*&#39; -not -path &#39;*/__pycache__/*&#39; -not -path &#39;*/dist/*&#39; -not -path &#39;*/.next/*&#39; | sort | head -60</code></p>
+<p>!<code>find . -maxdepth 2 -not -path '*/.git/*' -not -path '*/node_modules/*' -not -path '*/__pycache__/*' -not -path '*/dist/*' -not -path '*/.next/*' | sort | head -60</code></p>
 <p><strong>Recent commits:</strong></p>
 <p>!<code>git log --oneline -15 2&gt;/dev/null || echo &quot;(not a git repository)&quot;</code></p>
 <p><strong>Active branch and status:</strong></p>
@@ -146,7 +146,7 @@
                 <ul class="side-list">
                   <li><a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/commands/productivity/prime" rel="noopener">Source on GitHub</a></li>
                   <li><a href="index.md">Markdown</a></li>
-                  <li><a href="/?type=command">All commands</a></li>
+                  <li><a href="/commands/">All commands</a></li>
                 </ul>
               </div>
             </aside>

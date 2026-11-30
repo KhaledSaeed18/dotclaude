@@ -28,7 +28,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/accessibility-audit/#code","url":"https://dotclaude.khaledsaeed.tech/skill/accessibility-audit/","name":"accessibility-audit","alternateName":"Accessibility Audit","headline":"accessibility-audit: a Claude Code skill","description":"Audit UI code or a running page against WCAG 2.2 AA, covering semantics, keyboard access, focus, labels, contrast, ARIA misuse, and motion, using axe-core in a real browser when available and code review when not, with findings ranked by user impact. Use when building or reviewing UI components, before shipping user-facing pages, or when accessibility compliance is required.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/testing/accessibility-audit","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","testing","testing"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/?type=skill"},{"@type":"ListItem","position":3,"name":"accessibility-audit","item":"https://dotclaude.khaledsaeed.tech/skill/accessibility-audit/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/accessibility-audit/#code","url":"https://dotclaude.khaledsaeed.tech/skill/accessibility-audit/","name":"accessibility-audit","alternateName":"Accessibility Audit","headline":"accessibility-audit: a Claude Code skill","description":"Audit UI code or a running page against WCAG 2.2 AA, covering semantics, keyboard access, focus, labels, contrast, ARIA misuse, and motion, using axe-core in a real browser when available and code review when not, with findings ranked by user impact. Use when building or reviewing UI components, before shipping user-facing pages, or when accessibility compliance is required.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/testing/accessibility-audit","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","testing","testing"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/skills/"},{"@type":"ListItem","position":3,"name":"Testing","item":"https://dotclaude.khaledsaeed.tech/category/testing/"},{"@type":"ListItem","position":4,"name":"accessibility-audit","item":"https://dotclaude.khaledsaeed.tech/skill/accessibility-audit/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -52,10 +52,10 @@
     </header>
     <main class="page" id="main">
       <div class="wrap">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/?type=skill">Skills</a></li><li aria-current="page">accessibility-audit</li></ol></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/skills/">Skills</a></li><li><a href="/category/testing/">Testing</a></li><li aria-current="page">accessibility-audit</li></ol></nav>
         <article class="doc" data-type="skill">
           <header class="doc-head">
-            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/?category=testing">testing</a></span></p>
+            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/category/testing/">testing</a></span></p>
             <h1><code>accessibility-audit</code></h1>
             
             <p class="lede">Audit UI code or a running page against WCAG 2.2 AA, covering semantics, keyboard access, focus, labels, contrast, ARIA misuse, and motion, using axe-core in a real browser when available and code review when not, with findings ranked by user impact. Use when building or reviewing UI components, before shipping user-facing pages, or when accessibility compliance is required.</p>
@@ -86,7 +86,7 @@
 <h3 id="step-1-scope-and-method">Step 1: Scope and method</h3>
 <p>Identify what is being audited (components in a diff, a page, a whole flow) and pick the method:</p>
 <ul>
-<li><strong>Running app available:</strong> audit in the browser. Use the <code>webapp-testing</code> skill&#39;s Playwright setup and inject axe-core for the automated pass, then do the manual keyboard walk below.</li>
+<li><strong>Running app available:</strong> audit in the browser. Use the <a href="/skill/webapp-testing/"><code>webapp-testing</code></a> skill&#39;s Playwright setup and inject axe-core for the automated pass, then do the manual keyboard walk below.</li>
 <li><strong>Code only:</strong> review the markup and interaction logic directly. State that contrast and reading-order findings are provisional until seen rendered.</li>
 </ul>
 <p>For the automated pass with Playwright:</p>
@@ -157,7 +157,7 @@ const results = await page.evaluate(() =&gt; axe.run());
                 <ul class="side-list">
                   <li><a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/testing/accessibility-audit" rel="noopener">Source on GitHub</a></li>
                   <li><a href="index.md">Markdown</a></li>
-                  <li><a href="/?type=skill">All skills</a></li>
+                  <li><a href="/skills/">All skills</a></li>
                 </ul>
               </div>
             </aside>

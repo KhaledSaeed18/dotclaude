@@ -312,13 +312,24 @@ test.describe("item page", () => {
     await expect(page.locator(".prose")).toBeVisible();
     await expect(page.locator(".pager a[rel='prev']")).toBeVisible();
     await expect(page.locator(".pager a[rel='next']")).toBeVisible();
-    // Breadcrumb filter links use the query, not the old hash.
-    await expect(page.locator(".breadcrumb a").nth(1)).toHaveAttribute("href", /^\/\?type=/);
+    // Breadcrumbs lead to the type and category hubs.
+    await expect(page.locator(".breadcrumb a").nth(1)).toHaveAttribute("href", `/${item?.type}s/`);
+    await expect(page.locator(".breadcrumb a").nth(2)).toHaveAttribute(
+      "href",
+      `/category/${item?.category}/`,
+    );
     if (item && item.plugins.length > 0) {
       await expect(
         page.locator(".side-block", { hasText: `Also in ${item.plugins[0]}` }),
       ).toBeVisible();
     }
+  });
+
+  test("an item named in another item's text links to it", async ({ page }) => {
+    // lit-review-synthesis mentions `paper-reader`, a skill.
+    const reader = data.items.find((i) => i.name === "paper-reader");
+    await page.goto("/skill/lit-review-synthesis/");
+    await expect(page.locator(`.prose a[href="/${reader?.key}/"]`).first()).toBeVisible();
   });
 
   test("the table of contents jumps to headings in the manifest", async ({ page }) => {

@@ -28,7 +28,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/command/weekly-review/#code","url":"https://dotclaude.khaledsaeed.tech/command/weekly-review/","name":"weekly-review","alternateName":"Weekly Review","headline":"weekly-review: a Claude Code command","description":"Produce a weekly review from the evidence in the repository and the workspace: commits and pull requests merged or open, issues closed and opened, decisions logged, research log entries, action items done and overdue, and what stalled, then a short plan for next week; written to a dated file so reviews accumulate. Use at the end of a working week, before a one-on-one or a status update, or when the week felt busy and it is unclear what got done.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/commands/productivity/weekly-review","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Command","productivity","productivity"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Commands","item":"https://dotclaude.khaledsaeed.tech/?type=command"},{"@type":"ListItem","position":3,"name":"weekly-review","item":"https://dotclaude.khaledsaeed.tech/command/weekly-review/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/command/weekly-review/#code","url":"https://dotclaude.khaledsaeed.tech/command/weekly-review/","name":"weekly-review","alternateName":"Weekly Review","headline":"weekly-review: a Claude Code command","description":"Produce a weekly review from the evidence in the repository and the workspace: commits and pull requests merged or open, issues closed and opened, decisions logged, research log entries, action items done and overdue, and what stalled, then a short plan for next week; written to a dated file so reviews accumulate. Use at the end of a working week, before a one-on-one or a status update, or when the week felt busy and it is unclear what got done.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/commands/productivity/weekly-review","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Command","productivity","productivity"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Commands","item":"https://dotclaude.khaledsaeed.tech/commands/"},{"@type":"ListItem","position":3,"name":"Productivity","item":"https://dotclaude.khaledsaeed.tech/category/productivity/"},{"@type":"ListItem","position":4,"name":"weekly-review","item":"https://dotclaude.khaledsaeed.tech/command/weekly-review/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -52,10 +52,10 @@
     </header>
     <main class="page" id="main">
       <div class="wrap">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/?type=command">Commands</a></li><li aria-current="page">weekly-review</li></ol></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/commands/">Commands</a></li><li><a href="/category/productivity/">Productivity</a></li><li aria-current="page">weekly-review</li></ol></nav>
         <article class="doc" data-type="command">
           <header class="doc-head">
-            <p class="doc-kind"><span class="pill" data-type="command"><span class="dot" aria-hidden="true"></span>Command</span> <span>in <a href="/?category=productivity">productivity</a></span></p>
+            <p class="doc-kind"><span class="pill" data-type="command"><span class="dot" aria-hidden="true"></span>Command</span> <span>in <a href="/category/productivity/">productivity</a></span></p>
             <h1><code>weekly-review</code></h1>
             
             <p class="lede">Produce a weekly review from the evidence in the repository and the workspace: commits and pull requests merged or open, issues closed and opened, decisions logged, research log entries, action items done and overdue, and what stalled, then a short plan for next week; written to a dated file so reviews accumulate. Use at the end of a working week, before a one-on-one or a status update, or when the week felt busy and it is unclear what got done.</p>
@@ -84,17 +84,17 @@
               <div class="prose">
 <h3 id="context">Context</h3>
 <p>Options: <code>$ARGUMENTS</code></p>
-<p>Today: !<code>date +%Y-%m-%d</code>  |  Week start: !<code>date -v-7d +%Y-%m-%d 2&gt;/dev/null || date -d &#39;7 days ago&#39; +%Y-%m-%d</code></p>
+<p>Today: !<code>date +%Y-%m-%d</code>  |  Week start: !<code>date -v-7d +%Y-%m-%d 2&gt;/dev/null || date -d '7 days ago' +%Y-%m-%d</code></p>
 <p><strong>Commits this week (all branches):</strong></p>
-<p>!<code>git log --all --since=&#39;7 days ago&#39; --format=&#39;  %ad %h %s (%an)&#39; --date=short 2&gt;/dev/null | head -40</code></p>
+<p>!<code>git log --all --since='7 days ago' --format='  %ad %h %s (%an)' --date=short 2&gt;/dev/null | head -40</code></p>
 <p><strong>Pull requests touched this week:</strong></p>
-<p>!<code>gh pr list --state all --search &quot;updated:&gt;=$(date -v-7d +%Y-%m-%d 2&gt;/dev/null || date -d &#39;7 days ago&#39; +%Y-%m-%d)&quot; --json number,title,state,mergedAt,author --jq &#39;.[] | &quot;  #\(.number) [\(.state)] \(.title)&quot;&#39; 2&gt;/dev/null | head -20</code></p>
+<p>!<code>gh pr list --state all --search &quot;updated:&gt;=$(date -v-7d +%Y-%m-%d 2&gt;/dev/null || date -d '7 days ago' +%Y-%m-%d)&quot; --json number,title,state,mergedAt,author --jq '.[] | &quot;  #\(.number) [\(.state)] \(.title)&quot;' 2&gt;/dev/null | head -20</code></p>
 <p><strong>Issues closed this week:</strong></p>
-<p>!<code>gh issue list --state closed --search &quot;closed:&gt;=$(date -v-7d +%Y-%m-%d 2&gt;/dev/null || date -d &#39;7 days ago&#39; +%Y-%m-%d)&quot; --json number,title --jq &#39;.[] | &quot;  #\(.number) \(.title)&quot;&#39; 2&gt;/dev/null | head -20</code></p>
+<p>!<code>gh issue list --state closed --search &quot;closed:&gt;=$(date -v-7d +%Y-%m-%d 2&gt;/dev/null || date -d '7 days ago' +%Y-%m-%d)&quot; --json number,title --jq '.[] | &quot;  #\(.number) \(.title)&quot;' 2&gt;/dev/null | head -20</code></p>
 <p><strong>Decision log and research log entries this week:</strong></p>
 <p>!<code>grep -h &quot;^- $(date +%Y-%m)&quot; DECISIONS.md docs/DECISIONS.md 2&gt;/dev/null | tail -10; grep -c &quot;^## $(date +%Y-%m)&quot; RESEARCH_LOG.md 2&gt;/dev/null | xargs -I{} echo &quot;{} research log entries this month&quot;</code></p>
 <p><strong>Previous review&#39;s plan:</strong></p>
-<p>!<code>f=$(ls reviews/*.md docs/reviews/*.md 2&gt;/dev/null | sort | tail -1); [ -n &quot;$f&quot; ] &amp;&amp; awk &#39;/^## Next week/{f=1;next} /^## /{f=0} f&#39; &quot;$f&quot; | head -15 || echo &quot;(no previous review)&quot;</code></p>
+<p>!<code>f=$(ls reviews/*.md docs/reviews/*.md 2&gt;/dev/null | sort | tail -1); [ -n &quot;$f&quot; ] &amp;&amp; awk '/^## Next week/{f=1;next} /^## /{f=0} f' &quot;$f&quot; | head -15 || echo &quot;(no previous review)&quot;</code></p>
 <h3 id="task">Task</h3>
 <p>Write <code>reviews/&lt;week-end-date&gt;.md</code> (or the existing reviews directory). Use <code>--since</code> to change the window and <code>--author</code> to filter commits to one person in a shared repo.</p>
 <h4 id="structure">Structure</h4>
@@ -127,7 +127,7 @@ Commits, PRs merged, issues closed, notes written, words added to chapters (if a
 <li>Evidence for everything; the review is a record, not a feeling. If the week has little evidence, say so; that is also information.</li>
 <li>Carry over unfinished plan items explicitly with their age.</li>
 <li>Keep it under a page. Detail links out.</li>
-<li>End the reply with the three headline items and the file path. Offer <code>supervisor-update</code> or <code>email-draft</code> if the review feeds a status message.</li>
+<li>End the reply with the three headline items and the file path. Offer <a href="/skill/supervisor-update/"><code>supervisor-update</code></a> or <a href="/skill/email-draft/"><code>email-draft</code></a> if the review feeds a status message.</li>
 </ul>
 
               </div>
@@ -158,7 +158,7 @@ Commits, PRs merged, issues closed, notes written, words added to chapters (if a
                 <ul class="side-list">
                   <li><a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/commands/productivity/weekly-review" rel="noopener">Source on GitHub</a></li>
                   <li><a href="index.md">Markdown</a></li>
-                  <li><a href="/?type=command">All commands</a></li>
+                  <li><a href="/commands/">All commands</a></li>
                 </ul>
               </div>
             </aside>

@@ -28,7 +28,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/command/review-pr/#code","url":"https://dotclaude.khaledsaeed.tech/command/review-pr/","name":"review-pr","alternateName":"Review Pr","headline":"review-pr: a Claude Code command","description":"Review a pull request or the current branch with four specialist agents in parallel (code-reviewer for correctness and security, silent-failure-hunter, test-gap-analyzer, type-design-reviewer), then merge their findings into one severity-ranked review with file:line anchors and no duplicates, optionally posted to the PR with gh. Use when a PR is ready for review, before requesting human review, or when a branch needs a thorough second opinion in one pass.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/commands/review/review-pr","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Command","review","pr-toolkit"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Commands","item":"https://dotclaude.khaledsaeed.tech/?type=command"},{"@type":"ListItem","position":3,"name":"review-pr","item":"https://dotclaude.khaledsaeed.tech/command/review-pr/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/command/review-pr/#code","url":"https://dotclaude.khaledsaeed.tech/command/review-pr/","name":"review-pr","alternateName":"Review Pr","headline":"review-pr: a Claude Code command","description":"Review a pull request or the current branch with four specialist agents in parallel (code-reviewer for correctness and security, silent-failure-hunter, test-gap-analyzer, type-design-reviewer), then merge their findings into one severity-ranked review with file:line anchors and no duplicates, optionally posted to the PR with gh. Use when a PR is ready for review, before requesting human review, or when a branch needs a thorough second opinion in one pass.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/commands/review/review-pr","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Command","review","pr-toolkit"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Commands","item":"https://dotclaude.khaledsaeed.tech/commands/"},{"@type":"ListItem","position":3,"name":"Review","item":"https://dotclaude.khaledsaeed.tech/category/review/"},{"@type":"ListItem","position":4,"name":"review-pr","item":"https://dotclaude.khaledsaeed.tech/command/review-pr/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -52,10 +52,10 @@
     </header>
     <main class="page" id="main">
       <div class="wrap">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/?type=command">Commands</a></li><li aria-current="page">review-pr</li></ol></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/commands/">Commands</a></li><li><a href="/category/review/">Review</a></li><li aria-current="page">review-pr</li></ol></nav>
         <article class="doc" data-type="command">
           <header class="doc-head">
-            <p class="doc-kind"><span class="pill" data-type="command"><span class="dot" aria-hidden="true"></span>Command</span> <span>in <a href="/?category=review">review</a></span></p>
+            <p class="doc-kind"><span class="pill" data-type="command"><span class="dot" aria-hidden="true"></span>Command</span> <span>in <a href="/category/review/">review</a></span></p>
             <h1><code>review-pr</code></h1>
             
             <p class="lede">Review a pull request or the current branch with four specialist agents in parallel (code-reviewer for correctness and security, silent-failure-hunter, test-gap-analyzer, type-design-reviewer), then merge their findings into one severity-ranked review with file:line anchors and no duplicates, optionally posted to the PR with gh. Use when a PR is ready for review, before requesting human review, or when a branch needs a thorough second opinion in one pass.</p>
@@ -99,10 +99,10 @@
 <h4 id="step-2-fan-out">Step 2: Fan out</h4>
 <p>Launch these four agents <strong>in parallel</strong>, each with the same scope (the diff range and the intent), and let each work in its own context:</p>
 <ol>
-<li><code>code-reviewer</code>: correctness, security, maintainability, stack-specific issues.</li>
-<li><code>silent-failure-hunter</code>: swallowed errors, ignored results, wrong statuses.</li>
-<li><code>test-gap-analyzer</code>: behaviours with no asserting test, as test specs.</li>
-<li><code>type-design-reviewer</code>: types that permit invalid states, boundary casts.</li>
+<li><a href="/agent/code-reviewer/"><code>code-reviewer</code></a>: correctness, security, maintainability, stack-specific issues.</li>
+<li><a href="/agent/silent-failure-hunter/"><code>silent-failure-hunter</code></a>: swallowed errors, ignored results, wrong statuses.</li>
+<li><a href="/agent/test-gap-analyzer/"><code>test-gap-analyzer</code></a>: behaviours with no asserting test, as test specs.</li>
+<li><a href="/agent/type-design-reviewer/"><code>type-design-reviewer</code></a>: types that permit invalid states, boundary casts.</li>
 </ol>
 <p>Give each the explicit diff command (<code>git diff &lt;base&gt;...HEAD</code>) and the PR title and body, and tell each to return its standard report.</p>
 <h4 id="step-3-merge">Step 3: Merge</h4>
@@ -170,7 +170,7 @@ REVIEW
                 <ul class="side-list">
                   <li><a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/commands/review/review-pr" rel="noopener">Source on GitHub</a></li>
                   <li><a href="index.md">Markdown</a></li>
-                  <li><a href="/?type=command">All commands</a></li>
+                  <li><a href="/commands/">All commands</a></li>
                 </ul>
               </div>
             </aside>

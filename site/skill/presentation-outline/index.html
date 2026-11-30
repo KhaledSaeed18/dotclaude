@@ -28,7 +28,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/presentation-outline/#code","url":"https://dotclaude.khaledsaeed.tech/skill/presentation-outline/","name":"presentation-outline","alternateName":"Presentation Outline","headline":"presentation-outline: a Claude Code skill","description":"Structure a talk, thesis defence, or project presentation as a slide-by-slide outline with one message per slide, an opening that states the point, evidence slides that carry a claim in the title, a timed run of show, anticipated questions with answers, and speaker notes, sized to the slot. Produces the outline and notes, not the slide design. Use when preparing a defence, a conference or team talk, a demo, or a status presentation, or when a deck has content but no argument.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/writing/presentation-outline","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","writing","writing"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/?type=skill"},{"@type":"ListItem","position":3,"name":"presentation-outline","item":"https://dotclaude.khaledsaeed.tech/skill/presentation-outline/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/presentation-outline/#code","url":"https://dotclaude.khaledsaeed.tech/skill/presentation-outline/","name":"presentation-outline","alternateName":"Presentation Outline","headline":"presentation-outline: a Claude Code skill","description":"Structure a talk, thesis defence, or project presentation as a slide-by-slide outline with one message per slide, an opening that states the point, evidence slides that carry a claim in the title, a timed run of show, anticipated questions with answers, and speaker notes, sized to the slot. Produces the outline and notes, not the slide design. Use when preparing a defence, a conference or team talk, a demo, or a status presentation, or when a deck has content but no argument.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/writing/presentation-outline","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","writing","writing"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/skills/"},{"@type":"ListItem","position":3,"name":"Writing","item":"https://dotclaude.khaledsaeed.tech/category/writing/"},{"@type":"ListItem","position":4,"name":"presentation-outline","item":"https://dotclaude.khaledsaeed.tech/skill/presentation-outline/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -52,10 +52,10 @@
     </header>
     <main class="page" id="main">
       <div class="wrap">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/?type=skill">Skills</a></li><li aria-current="page">presentation-outline</li></ol></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/skills/">Skills</a></li><li><a href="/category/writing/">Writing</a></li><li aria-current="page">presentation-outline</li></ol></nav>
         <article class="doc" data-type="skill">
           <header class="doc-head">
-            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/?category=writing">writing</a></span></p>
+            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/category/writing/">writing</a></span></p>
             <h1><code>presentation-outline</code></h1>
             
             <p class="lede">Structure a talk, thesis defence, or project presentation as a slide-by-slide outline with one message per slide, an opening that states the point, evidence slides that carry a claim in the title, a timed run of show, anticipated questions with answers, and speaker notes, sized to the slot. Produces the outline and notes, not the slide design. Use when preparing a defence, a conference or team talk, a demo, or a status presentation, or when a deck has content but no argument.</p>
@@ -111,13 +111,13 @@
 <p>Each slide gets:</p>
 <ul>
 <li><strong>Title as the claim</strong> (&quot;Variant B halves latency at every input size&quot;), not a topic (&quot;Results&quot;).</li>
-<li><strong>One visual or three bullets</strong>, not both; a figure from <code>research-figures</code> at slide resolution, direct-labelled.</li>
+<li><strong>One visual or three bullets</strong>, not both; a figure from <a href="/skill/research-figures/"><code>research-figures</code></a> at slide resolution, direct-labelled.</li>
 <li><strong>Speaker note</strong>: the two to four sentences said on the slide, in speaking voice; the transition to the next slide.</li>
 <li><strong>Time</strong>: minutes allotted.</li>
 </ul>
 <p>Cut any slide whose title is not a claim or whose removal does not weaken the argument.</p>
 <h3 id="step-5-questions">Step 5: questions</h3>
-<p>List the eight likely questions (for a defence, take them from <code>thesis-reviewer</code>&#39;s report), each with a two-sentence answer and the backup slide that supports it. Rehearse the three hardest aloud.</p>
+<p>List the eight likely questions (for a defence, take them from <a href="/agent/thesis-reviewer/"><code>thesis-reviewer</code></a>&#39;s report), each with a two-sentence answer and the backup slide that supports it. Rehearse the three hardest aloud.</p>
 <h3 id="output">Output</h3>
 <pre><code class="language-markdown"># &lt;Talk title&gt;: outline (slot 30 min: 20 talk + 10 Q&amp;A)
 
@@ -140,7 +140,7 @@ Total: 19 min
 ## Rehearsal plan
 Run 1 alone with a timer; run 2 to a colleague for the questions; run 3 the day before, standing.
 </code></pre>
-<p>Run <code>humanize</code> on the notes; spoken language tolerates fewer tells than written.</p>
+<p>Run <a href="/skill/humanize/"><code>humanize</code></a> on the notes; spoken language tolerates fewer tells than written.</p>
 
               </div>
               <p class="note">This is the skill as installed, rendered from <a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/writing/presentation-outline" rel="noopener">its source on GitHub</a>. <a href="index.md">Read it as Markdown</a>.</p>
@@ -170,7 +170,7 @@ Run 1 alone with a timer; run 2 to a colleague for the questions; run 3 the day 
                 <ul class="side-list">
                   <li><a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/writing/presentation-outline" rel="noopener">Source on GitHub</a></li>
                   <li><a href="index.md">Markdown</a></li>
-                  <li><a href="/?type=skill">All skills</a></li>
+                  <li><a href="/skills/">All skills</a></li>
                 </ul>
               </div>
             </aside>

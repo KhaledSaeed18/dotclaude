@@ -28,7 +28,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/command/commit/#code","url":"https://dotclaude.khaledsaeed.tech/command/commit/","name":"commit","alternateName":"Commit","headline":"commit: a Claude Code command","description":"Create one well-formed commit from the current changes using the git-commit skill's rules: inspect the diff, honour the repo's commitlint and hooks, stage only understood files explicitly, write a conventional message whose body says why, and confirm before committing. Never pushes. Use when a piece of work is ready to be recorded in history, or when asked to commit.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/commands/version-control/commit","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Command","version-control","git"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Commands","item":"https://dotclaude.khaledsaeed.tech/?type=command"},{"@type":"ListItem","position":3,"name":"commit","item":"https://dotclaude.khaledsaeed.tech/command/commit/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/command/commit/#code","url":"https://dotclaude.khaledsaeed.tech/command/commit/","name":"commit","alternateName":"Commit","headline":"commit: a Claude Code command","description":"Create one well-formed commit from the current changes using the git-commit skill's rules: inspect the diff, honour the repo's commitlint and hooks, stage only understood files explicitly, write a conventional message whose body says why, and confirm before committing. Never pushes. Use when a piece of work is ready to be recorded in history, or when asked to commit.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/commands/version-control/commit","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Command","version-control","git"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Commands","item":"https://dotclaude.khaledsaeed.tech/commands/"},{"@type":"ListItem","position":3,"name":"Version Control","item":"https://dotclaude.khaledsaeed.tech/category/version-control/"},{"@type":"ListItem","position":4,"name":"commit","item":"https://dotclaude.khaledsaeed.tech/command/commit/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -52,10 +52,10 @@
     </header>
     <main class="page" id="main">
       <div class="wrap">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/?type=command">Commands</a></li><li aria-current="page">commit</li></ol></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/commands/">Commands</a></li><li><a href="/category/version-control/">Version Control</a></li><li aria-current="page">commit</li></ol></nav>
         <article class="doc" data-type="command">
           <header class="doc-head">
-            <p class="doc-kind"><span class="pill" data-type="command"><span class="dot" aria-hidden="true"></span>Command</span> <span>in <a href="/?category=version-control">version-control</a></span></p>
+            <p class="doc-kind"><span class="pill" data-type="command"><span class="dot" aria-hidden="true"></span>Command</span> <span>in <a href="/category/version-control/">version-control</a></span></p>
             <h1><code>commit</code></h1>
             
             <p class="lede">Create one well-formed commit from the current changes using the git-commit skill's rules: inspect the diff, honour the repo's commitlint and hooks, stage only understood files explicitly, write a conventional message whose body says why, and confirm before committing. Never pushes. Use when a piece of work is ready to be recorded in history, or when asked to commit.</p>
@@ -89,9 +89,9 @@
 <p><strong>Branch and recent style:</strong></p>
 <p>!<code>git branch --show-current 2&gt;/dev/null; git log --oneline -8 2&gt;/dev/null</code></p>
 <p><strong>Staged and unstaged summary:</strong></p>
-<p>!<code>git diff --staged --stat 2&gt;/dev/null | tail -5; echo &#39;---&#39;; git diff --stat 2&gt;/dev/null | tail -5</code></p>
+<p>!<code>git diff --staged --stat 2&gt;/dev/null | tail -5; echo '---'; git diff --stat 2&gt;/dev/null | tail -5</code></p>
 <h3 id="task">Task</h3>
-<p>Apply the <code>git-commit</code> skill end to end for exactly one commit. In short:</p>
+<p>Apply the <a href="/skill/git-commit/"><code>git-commit</code></a> skill end to end for exactly one commit. In short:</p>
 <ol>
 <li>Read the actual diffs (<code>git diff</code>, <code>git diff --staged</code>). Do not commit what you have not read.</li>
 <li>Find and obey the repo&#39;s rules: commitlint config, pre-commit or husky hooks, CONTRIBUTING, the message style visible in the log above.</li>
@@ -99,7 +99,7 @@
 <li>Stage files explicitly by path. Never <code>git add -A</code> or <code>git add .</code>. Never stage generated output, secrets, or dependencies; flag anything untracked that should be ignored.</li>
 <li>Write the message: conventional type and scope matching the repo&#39;s convention, subject in the imperative under 72 characters, a body that explains why and what a reviewer needs to know. No AI or co-author mentions of any kind.</li>
 <li>Show the file list and the full message, then ask for a yes before running <code>git commit</code>. If a hook fails, fix the cause and retry; never <code>--no-verify</code>.</li>
-<li>Report the commit hash and subject. Do not push; that is <code>/pr</code> or an explicit request.</li>
+<li>Report the commit hash and subject. Do not push; that is <a href="/command/pr/"><code>/pr</code></a> or an explicit request.</li>
 </ol>
 <p>If there is nothing to commit, say so and stop.</p>
 <h3 id="inspired-by">Inspired by</h3>
@@ -133,7 +133,7 @@
                 <ul class="side-list">
                   <li><a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/commands/version-control/commit" rel="noopener">Source on GitHub</a></li>
                   <li><a href="index.md">Markdown</a></li>
-                  <li><a href="/?type=command">All commands</a></li>
+                  <li><a href="/commands/">All commands</a></li>
                 </ul>
               </div>
             </aside>

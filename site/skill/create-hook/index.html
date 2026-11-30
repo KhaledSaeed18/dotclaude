@@ -28,7 +28,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/create-hook/#code","url":"https://dotclaude.khaledsaeed.tech/skill/create-hook/","name":"create-hook","alternateName":"Create Hook","headline":"create-hook: a Claude Code skill","description":"Author a new Claude Code hook for this repository end to end by scaffolding it with pnpm new, writing the hook script and its settings.json wiring, documenting activation in HOOK.md, then regenerating the registry. Use when creating, scaffolding, or reviewing a hook in this repo.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/engineering/create-hook","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","engineering"],"hasPart":[{"@type":"CreativeWork","name":"reference/events.md"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/?type=skill"},{"@type":"ListItem","position":3,"name":"create-hook","item":"https://dotclaude.khaledsaeed.tech/skill/create-hook/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/create-hook/#code","url":"https://dotclaude.khaledsaeed.tech/skill/create-hook/","name":"create-hook","alternateName":"Create Hook","headline":"create-hook: a Claude Code skill","description":"Author a new Claude Code hook for this repository end to end by scaffolding it with pnpm new, writing the hook script and its settings.json wiring, documenting activation in HOOK.md, then regenerating the registry. Use when creating, scaffolding, or reviewing a hook in this repo.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/engineering/create-hook","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","engineering"],"hasPart":[{"@type":"CreativeWork","name":"reference/events.md"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/skills/"},{"@type":"ListItem","position":3,"name":"Engineering","item":"https://dotclaude.khaledsaeed.tech/category/engineering/"},{"@type":"ListItem","position":4,"name":"create-hook","item":"https://dotclaude.khaledsaeed.tech/skill/create-hook/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -52,10 +52,10 @@
     </header>
     <main class="page" id="main">
       <div class="wrap">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/?type=skill">Skills</a></li><li aria-current="page">create-hook</li></ol></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/skills/">Skills</a></li><li><a href="/category/engineering/">Engineering</a></li><li aria-current="page">create-hook</li></ol></nav>
         <article class="doc" data-type="skill">
           <header class="doc-head">
-            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/?category=engineering">engineering</a></span></p>
+            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/category/engineering/">engineering</a></span></p>
             <h1><code>create-hook</code></h1>
             
             <p class="lede">Author a new Claude Code hook for this repository end to end by scaffolding it with pnpm new, writing the hook script and its settings.json wiring, documenting activation in HOOK.md, then regenerating the registry. Use when creating, scaffolding, or reviewing a hook in this repo.</p>
@@ -119,7 +119,7 @@
 <li>Frontmatter <code>name</code> + <code>description</code> (the description is the catalog/registry text).</li>
 <li>What the hook does, its safety properties (non-blocking, redaction), and its runtime requirement.</li>
 <li>A <strong>Files</strong> table (script + <code>HOOK.md</code>).</li>
-<li>An <strong>Activate it</strong> section with the exact <code>settings.json</code> block to paste, calling out that the installer cannot do this step. Use <code>${CLAUDE_PROJECT_DIR}</code> in the command path. See the existing <code>tool-call-logger</code> hook for the established shape.</li>
+<li>An <strong>Activate it</strong> section with the exact <code>settings.json</code> block to paste, calling out that the installer cannot do this step. Use <code>${CLAUDE_PROJECT_DIR}</code> in the command path. See the existing <a href="/hook/tool-call-logger/"><code>tool-call-logger</code></a> hook for the established shape.</li>
 </ol>
 <h3 id="step-5-regenerate-and-validate">Step 5: Regenerate and validate</h3>
 <pre><code>pnpm gen
@@ -159,7 +159,7 @@ pnpm validate
                 <ul class="side-list">
                   <li><a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/engineering/create-hook" rel="noopener">Source on GitHub</a></li>
                   <li><a href="index.md">Markdown</a></li>
-                  <li><a href="/?type=skill">All skills</a></li>
+                  <li><a href="/skills/">All skills</a></li>
                 </ul>
               </div>
             </aside>

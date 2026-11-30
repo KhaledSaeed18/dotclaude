@@ -28,7 +28,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/proxy-client-address/#code","url":"https://dotclaude.khaledsaeed.tech/skill/proxy-client-address/","name":"proxy-client-address","alternateName":"Proxy Client Address","headline":"proxy-client-address: a Claude Code skill","description":"Forward the real client address from a server-side proxy to a backend without trusting forgeable headers. Use when an API behind a BFF or reverse proxy rate-limits or audits every user as one address.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/deployment/proxy-client-address","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","deployment","deploy"],"hasPart":[{"@type":"CreativeWork","name":"reference/snippets.md"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/?type=skill"},{"@type":"ListItem","position":3,"name":"proxy-client-address","item":"https://dotclaude.khaledsaeed.tech/skill/proxy-client-address/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/proxy-client-address/#code","url":"https://dotclaude.khaledsaeed.tech/skill/proxy-client-address/","name":"proxy-client-address","alternateName":"Proxy Client Address","headline":"proxy-client-address: a Claude Code skill","description":"Forward the real client address from a server-side proxy to a backend without trusting forgeable headers. Use when an API behind a BFF or reverse proxy rate-limits or audits every user as one address.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/deployment/proxy-client-address","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","deployment","deploy"],"hasPart":[{"@type":"CreativeWork","name":"reference/snippets.md"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/skills/"},{"@type":"ListItem","position":3,"name":"Deployment","item":"https://dotclaude.khaledsaeed.tech/category/deployment/"},{"@type":"ListItem","position":4,"name":"proxy-client-address","item":"https://dotclaude.khaledsaeed.tech/skill/proxy-client-address/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -52,10 +52,10 @@
     </header>
     <main class="page" id="main">
       <div class="wrap">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/?type=skill">Skills</a></li><li aria-current="page">proxy-client-address</li></ol></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/skills/">Skills</a></li><li><a href="/category/deployment/">Deployment</a></li><li aria-current="page">proxy-client-address</li></ol></nav>
         <article class="doc" data-type="skill">
           <header class="doc-head">
-            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/?category=deployment">deployment</a></span></p>
+            <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/category/deployment/">deployment</a></span></p>
             <h1><code>proxy-client-address</code></h1>
             
             <p class="lede">Forward the real client address from a server-side proxy to a backend without trusting forgeable headers. Use when an API behind a BFF or reverse proxy rate-limits or audits every user as one address.</p>
@@ -92,7 +92,7 @@
 <li><strong>Without the secret, behave as before.</strong> The front-end falls back to the plain rewrite; the API falls back to <code>req.ip</code>. Rollout is safe in any order.</li>
 </ul>
 <h3 id="step-1-establish-the-proxys-behaviour">Step 1: Establish the proxy&#39;s behaviour</h3>
-<p>Read the edge proxy&#39;s configuration (Traefik: <code>docker inspect coolify-proxy --format &#39;{{json .Args}}&#39; | grep -i forwarded</code>). With no trusted IPs configured, Traefik discards client-sent <code>X-Forwarded-*</code> and writes the peer address itself, so the <strong>last</strong> entry is the client; a platform edge behaves the same. If trusted IPs or <code>insecure</code> are set, the client&#39;s forged entries survive in front of the real one and the last entry is still the real one. A Node server does not append. Document the finding.</p>
+<p>Read the edge proxy&#39;s configuration (Traefik: <code>docker inspect coolify-proxy --format '{{json .Args}}' | grep -i forwarded</code>). With no trusted IPs configured, Traefik discards client-sent <code>X-Forwarded-*</code> and writes the peer address itself, so the <strong>last</strong> entry is the client; a platform edge behaves the same. If trusted IPs or <code>insecure</code> are set, the client&#39;s forged entries survive in front of the real one and the last entry is still the real one. A Node server does not append. Document the finding.</p>
 <h3 id="step-2-front-end-side-the-bff">Step 2: Front-end side (the BFF)</h3>
 <p>In the Next.js proxy (or middleware), for <code>/api/*</code> requests: when the secret is configured, rewrite to the API origin with two added request headers, else return nothing and let <code>next.config</code> rewrites handle it. Server-side fetches (Server Components) add the same headers from <code>next/headers</code>. Snippets in <a href="https://github.com/KhaledSaeed18/dotclaude/blob/main/skills/deployment/proxy-client-address/reference/snippets.md" rel="noopener">reference/snippets.md</a>.</p>
 <h3 id="step-3-api-side">Step 3: API side</h3>
@@ -101,7 +101,7 @@
 <ol>
 <li>Ship both code sides (they are inert without the secret).</li>
 <li>Owner sets <code>API_PROXY_SECRET</code> on the front-end app and <code>DASHBOARD_PROXY_SECRET</code> (or the chosen name) on the API, same value, then redeploys both.</li>
-<li>Prove it: a request through the front-end to a non-existent API route with a forged <code>X-Forwarded-For: 203.0.113.9</code>, from two different networks, must be logged by the API with each real address; the same forged header plus a wrong secret sent straight to the API must be logged with the sender&#39;s address. The <code>deploy-verification</code> skill has the commands.</li>
+<li>Prove it: a request through the front-end to a non-existent API route with a forged <code>X-Forwarded-For: 203.0.113.9</code>, from two different networks, must be logged by the API with each real address; the same forged header plus a wrong secret sent straight to the API must be logged with the sender&#39;s address. The <a href="/skill/deploy-verification/"><code>deploy-verification</code></a> skill has the commands.</li>
 </ol>
 <p>Report the proxy finding, the header names chosen, the variable names on each side, and the proof lines from the API log.</p>
 
@@ -133,7 +133,7 @@
                 <ul class="side-list">
                   <li><a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/deployment/proxy-client-address" rel="noopener">Source on GitHub</a></li>
                   <li><a href="index.md">Markdown</a></li>
-                  <li><a href="/?type=skill">All skills</a></li>
+                  <li><a href="/skills/">All skills</a></li>
                 </ul>
               </div>
             </aside>

@@ -28,7 +28,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/command/research-log/#code","url":"https://dotclaude.khaledsaeed.tech/command/research-log/","name":"research-log","alternateName":"Research Log","headline":"research-log: a Claude Code command","description":"Append a dated entry to the thesis research log (RESEARCH_LOG.md) recording what was read, done, decided, and what comes next, pulling the day's evidence from git history, new reading notes, and the conversation, so progress is never reconstructed from memory before a supervisor meeting. Use at the end of a working session, after a decision, or when asked what happened this week.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/commands/academic/research-log","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Command","academic","thesis"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Commands","item":"https://dotclaude.khaledsaeed.tech/?type=command"},{"@type":"ListItem","position":3,"name":"research-log","item":"https://dotclaude.khaledsaeed.tech/command/research-log/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/command/research-log/#code","url":"https://dotclaude.khaledsaeed.tech/command/research-log/","name":"research-log","alternateName":"Research Log","headline":"research-log: a Claude Code command","description":"Append a dated entry to the thesis research log (RESEARCH_LOG.md) recording what was read, done, decided, and what comes next, pulling the day's evidence from git history, new reading notes, and the conversation, so progress is never reconstructed from memory before a supervisor meeting. Use at the end of a working session, after a decision, or when asked what happened this week.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/commands/academic/research-log","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Command","academic","thesis"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Commands","item":"https://dotclaude.khaledsaeed.tech/commands/"},{"@type":"ListItem","position":3,"name":"Academic","item":"https://dotclaude.khaledsaeed.tech/category/academic/"},{"@type":"ListItem","position":4,"name":"research-log","item":"https://dotclaude.khaledsaeed.tech/command/research-log/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -52,10 +52,10 @@
     </header>
     <main class="page" id="main">
       <div class="wrap">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/?type=command">Commands</a></li><li aria-current="page">research-log</li></ol></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/commands/">Commands</a></li><li><a href="/category/academic/">Academic</a></li><li aria-current="page">research-log</li></ol></nav>
         <article class="doc" data-type="command">
           <header class="doc-head">
-            <p class="doc-kind"><span class="pill" data-type="command"><span class="dot" aria-hidden="true"></span>Command</span> <span>in <a href="/?category=academic">academic</a></span></p>
+            <p class="doc-kind"><span class="pill" data-type="command"><span class="dot" aria-hidden="true"></span>Command</span> <span>in <a href="/category/academic/">academic</a></span></p>
             <h1><code>research-log</code></h1>
             
             <p class="lede">Append a dated entry to the thesis research log (RESEARCH_LOG.md) recording what was read, done, decided, and what comes next, pulling the day's evidence from git history, new reading notes, and the conversation, so progress is never reconstructed from memory before a supervisor meeting. Use at the end of a working session, after a decision, or when asked what happened this week.</p>
@@ -85,13 +85,13 @@
 <h3 id="context">Context</h3>
 <p>Today: !<code>date +%Y-%m-%d</code></p>
 <p><strong>Notes added or changed in the last 7 days:</strong></p>
-<p>!<code>find research/notes -name &#39;*.md&#39; -mtime -7 2&gt;/dev/null | sort || echo &quot;(no research/notes directory)&quot;</code></p>
+<p>!<code>find research/notes -name '*.md' -mtime -7 2&gt;/dev/null | sort || echo &quot;(no research/notes directory)&quot;</code></p>
 <p><strong>Commits in the last 7 days:</strong></p>
-<p>!<code>git log --since=&#39;7 days ago&#39; --format=&#39;  %ad %s&#39; --date=short 2&gt;/dev/null || echo &quot;(not a git repository)&quot;</code></p>
+<p>!<code>git log --since='7 days ago' --format='  %ad %s' --date=short 2&gt;/dev/null || echo &quot;(not a git repository)&quot;</code></p>
 <p><strong>Working tree:</strong></p>
 <p>!<code>git status --short 2&gt;/dev/null | head -20</code></p>
 <p><strong>Last log entry:</strong></p>
-<p>!<code>awk &#39;/^## /{n++} n==1&#39; RESEARCH_LOG.md 2&gt;/dev/null | head -40 || echo &quot;(no RESEARCH_LOG.md yet)&quot;</code></p>
+<p>!<code>awk '/^## /{n++} n==1' RESEARCH_LOG.md 2&gt;/dev/null | head -40 || echo &quot;(no RESEARCH_LOG.md yet)&quot;</code></p>
 <h3 id="task">Task</h3>
 <p>Append one entry to <code>RESEARCH_LOG.md</code> (create it with a <code># Research log</code> heading if absent). Entries are newest-first, so insert after the title, before the previous entry.</p>
 <p>Arguments, if any: <code>$ARGUMENTS</code>. Treat them as the student&#39;s own summary and fold them in verbatim under the right headings; do not rephrase their words.</p>
@@ -150,7 +150,7 @@
                 <ul class="side-list">
                   <li><a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/commands/academic/research-log" rel="noopener">Source on GitHub</a></li>
                   <li><a href="index.md">Markdown</a></li>
-                  <li><a href="/?type=command">All commands</a></li>
+                  <li><a href="/commands/">All commands</a></li>
                 </ul>
               </div>
             </aside>
