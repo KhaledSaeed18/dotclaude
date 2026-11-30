@@ -82,7 +82,7 @@ function escapeRegExp(s) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-/** Split a shell string on unquoted &&, ||, ;, | and newlines. */
+/** Split a shell string on unquoted &&, ||, ;, |, parentheses and newlines. */
 function splitCommands(command) {
   const parts = [];
   let current = "";
@@ -99,7 +99,7 @@ function splitCommands(command) {
       current += ch;
       continue;
     }
-    if (ch === "\n" || ch === ";") {
+    if (ch === "\n" || ch === ";" || ch === "(" || ch === ")") {
       parts.push(current);
       current = "";
       continue;
@@ -127,10 +127,27 @@ function tokens(part) {
   return [...part.matchAll(re)].map((m) => m[1] ?? m[2] ?? m[3]);
 }
 
+const WRAPPERS = new Set(["env", "sudo", "command", "exec", "nohup", "time"]);
+
 /** The subcommand and its args, skipping `git -C dir` style global options. */
 function parseGit(argv) {
-  if (argv[0] !== "git") return null;
-  let i = 1;
+  // Skip `NAME=value` assignments and command wrappers (with their options)
+  // so `GIT_TRACE=1 git ...` and `sudo git ...` are seen as git commands.
+  let start = 0;
+  while (start < argv.length) {
+    const tok = argv[start];
+    if (/^[A-Za-z_][A-Za-z0-9_]*=/.test(tok)) {
+      start += 1;
+    } else if (WRAPPERS.has(tok)) {
+      start += 1;
+      while (start < argv.length && argv[start].startsWith("-")) start += 1;
+    } else {
+      break;
+    }
+  }
+  // Accept a path to git (`/usr/bin/git`) by its basename.
+  if (argv[start]?.split("/").pop() !== "git") return null;
+  let i = start + 1;
   while (i < argv.length && argv[i].startsWith("-")) {
     if (["-C", "-c", "--git-dir", "--work-tree"].includes(argv[i])) i += 2;
     else i += 1;
@@ -138,7 +155,7 @@ function parseGit(argv) {
   return { sub: argv[i], args: argv.slice(i + 1) };
 }
 
-function pushTargets(args) {
+function pushTargets(args, current) {
   // Everything after the remote that is not an option is a refspec.
   const positional = args.filter((a) => !a.startsWith("-"));
   const refspecs = positional.slice(1);
@@ -147,7 +164,9 @@ function pushTargets(args) {
     const forced = raw.startsWith("+");
     const spec = forced ? raw.slice(1) : raw;
     const [src, dst] = spec.split(":");
-    const target = dst !== undefined ? dst : src;
+    let target = dst !== undefined ? dst : src;
+    // HEAD and @ name the current branch.
+    if (target === "HEAD" || target === "@") target = current() ?? target;
     return {
       forced,
       deleteOnly: dst !== undefined && src === "",
@@ -165,14 +184,19 @@ function checkOne(part, config, cwd, dirtyCache) {
   const patterns = config.protectedBranches;
 
   if (sub === "push") {
-    const targets = pushTargets(args);
     const current = () => git(cwd, ["rev-parse", "--abbrev-ref", "HEAD"]);
-    // --force, -f, --force-with-lease[=ref], and -f folded into short flags (-uf).
+    const targets = pushTargets(args, current);
+    // --force, -f, --force-with-lease[=ref], unambiguous abbreviations of
+    // --force-with-lease (--force-w and longer), and -f folded into short
+    // flags (-uf).
     const force =
       config.allowForcePush !== true &&
       args.some(
         (a) =>
-          a === "--force" || a.startsWith("--force-with-lease") || /^-[a-zA-Z]*f[a-zA-Z]*$/.test(a),
+          a === "--force" ||
+          a.startsWith("--force-with-lease") ||
+          (a.startsWith("--force-w") && "--force-with-lease".startsWith(a.split("=")[0])) ||
+          /^-[a-zA-Z]*f[a-zA-Z]*$/.test(a),
       );
     if (has("--delete", "-d")) {
       const named = targets.map((t) => t.branch).find((b) => isProtected(b, patterns));

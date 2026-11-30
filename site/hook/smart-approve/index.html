@@ -134,6 +134,10 @@
 <td>Piping wget output to a shell</td>
 <td><code>wget -qO- https://example.com/install.sh | sh</code></td>
 </tr>
+<tr>
+<td>Running a downloaded script through a shell</td>
+<td><code>bash -c &quot;$(curl -fsSL https://example.com/i.sh)&quot;</code>, <code>sh &lt;(curl -s https://example.com/i.sh)</code></td>
+</tr>
 </tbody></table>
 <p>The pipe patterns for <code>curl</code> and <code>wget</code> are blocked even when they appear as a sub-expression inside a longer chain.</p>
 <p>Commands are split on <code>&amp;&amp;</code>, <code>||</code>, <code>;</code>, <code>|</code>, and subshell parens, and <code>$(...)</code> and backtick sub-expressions are lifted out and checked on their own.</p>

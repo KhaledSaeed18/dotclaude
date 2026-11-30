@@ -19,6 +19,8 @@ A Claude Code hook that guards the git footguns `command-guard` does not cover. 
 | `git clean -f` | always | deletes untracked files |
 | `git stash drop` / `clear` | always | discards stashed work |
 
+The same rules apply when git is wrapped or abbreviated: `env`/`sudo`/`command` prefixes, `NAME=value` assignments, a full path such as `/usr/bin/git`, subshell parentheses, `HEAD` or `@` as a push target, and unambiguous `--force-with-lease` abbreviations such as `--force-w`.
+
 Protected branches default to `main`, `master`, and `develop`. Patterns may contain `*` (`release/*`). Compound commands (`&&`, `||`, `;`, `|`) are split and each part is checked; quoted strings are respected, so `echo "git push --force"` passes.
 
 The block message names the operation and the safer alternative (feature branch and PR, stash first, `git clean -n`).

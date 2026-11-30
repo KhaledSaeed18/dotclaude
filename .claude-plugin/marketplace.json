@@ -110,7 +110,7 @@
     },
     {
       "name": "security-hooks",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "source": "./.claude-plugin/plugins/security-hooks",
       "description": "Deterministic guardrails, active immediately after install: a compound-command deny list, sensitive-file protection, and prompt-injection screening.",
       "author": {
@@ -248,7 +248,7 @@
     },
     {
       "name": "workflow-hooks",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "source": "./.claude-plugin/plugins/workflow-hooks",
       "description": "Session workflow guardrails, active on install: a session-start situation report, a stop gate that runs the tests before Claude finishes, type errors fed back after each edit, git footgun protection, a branch-first nudge, and a subagent audit log.",
       "author": {

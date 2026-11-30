@@ -30,6 +30,10 @@ const GIT_GUARD = hook("git-guard");
 const BRANCH_PROTECT = hook("branch-protect");
 const SUBAGENT_SUMMARY = hook("subagent-summary");
 
+
+/** Node binary the hooks run under; CI points this at Node 18 to honour the hooks' engine floor. */
+const HOOK_NODE = process.env.HOOK_NODE || process.execPath;
+
 interface HookResult {
   status: number;
   stdout: string;
@@ -37,7 +41,7 @@ interface HookResult {
 }
 
 function runHook(script: string, event: unknown, env: Record<string, string> = {}): HookResult {
-  const res = spawnSync(process.execPath, [script], {
+  const res = spawnSync(HOOK_NODE, [script], {
     input: typeof event === "string" ? event : JSON.stringify(event),
     encoding: "utf8",
     env: { ...process.env, ...env },
@@ -362,6 +366,23 @@ describe("git-guard", () => {
     allowed("git push origin feature --force", dir);
     allowed("git push origin main", dir);
     allowed("git push -u origin main", dir);
+  });
+
+  it("cannot be bypassed by prefixes, HEAD, or abbreviated flags", () => {
+    const dir = makeRepo();
+    blocked("git push --force origin main", dir);
+    blocked("GIT_TRACE=1 git push --force origin main", dir);
+    blocked("env git push -f origin main", dir);
+    blocked("sudo git push -f origin main", dir);
+    blocked("/usr/bin/git push -f origin main", dir);
+    blocked("(git push -f origin main)", dir);
+    blocked("git push -f origin HEAD", dir);
+    blocked("git push --force-w origin main", dir);
+    blocked("git push --force-with origin main", dir);
+    allowed("git push -f origin feature", dir);
+    allowed("GIT_TRACE=1 git status", dir);
+    allowed("env FOO=1 git push origin main", dir);
+    allowed("git push origin HEAD", dir);
   });
 
   it("blocks deleting protected branches by every route", () => {

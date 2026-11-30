@@ -44,8 +44,8 @@
     "hash": "5e2168362594046a5b81af1e542b4f3d55e92cb6d8fd89c0c891a1e61639c321"
   },
   "security-hooks": {
-    "version": "1.1.0",
-    "hash": "82e7020144a02570be02147bc52156dfdbc94499b3563e9bacb6a179c1dea2d7"
+    "version": "1.1.1",
+    "hash": "55b28ba8e345fc06f88484034608fa4b95f3ff16b511afa93b951f337d9919e1"
   },
   "testing": {
     "version": "1.1.0",
@@ -60,8 +60,8 @@
     "hash": "ae11083e702076420618a02006e80b1ba988ad127948c9068eb6846a4aa58ba0"
   },
   "workflow-hooks": {
-    "version": "1.1.0",
-    "hash": "4bd7051efcca41fa8bb215e648e837cb624189d11aefeba8c28acc76f65d44c2"
+    "version": "1.1.1",
+    "hash": "3a3392f4ae24aed47910a63c5f312a14f8aec01d527861b766b8ede05e3a39ba"
   },
   "writing": {
     "version": "1.1.0",

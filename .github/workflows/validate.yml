@@ -18,6 +18,12 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
+          node-version: 18
+      - name: Record Node 18 for the hook tests
+        run: echo "HOOK_NODE=$(command -v node)" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-node@v7
+        with:
           node-version: 22
           cache: pnpm
 

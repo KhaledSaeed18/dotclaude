@@ -17,13 +17,17 @@ const CITATION_GUARD = join(
   "citation-guard.mjs",
 );
 
+
+/** Node binary the hooks run under; CI points this at Node 18 to honour the hooks' engine floor. */
+const HOOK_NODE = process.env.HOOK_NODE || process.execPath;
+
 interface HookResult {
   status: number;
   stdout: string;
 }
 
 function runHook(script: string, event: unknown, env: Record<string, string> = {}): HookResult {
-  const res = spawnSync(process.execPath, [script], {
+  const res = spawnSync(HOOK_NODE, [script], {
     input: typeof event === "string" ? event : JSON.stringify(event),
     encoding: "utf8",
     env: { ...process.env, ...env },

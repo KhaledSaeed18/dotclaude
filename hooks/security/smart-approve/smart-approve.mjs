@@ -26,7 +26,10 @@ import { stdin } from "node:process";
  */
 const RULES = [
   {
-    test: /\brm\b(?=[^|;&]*\s-\S*r)(?=[^|;&]*\s-\S*f)[^|;&]*\s(\/|~|\$HOME|\/\*)(\s|$|\/)/,
+    // Case-insensitive: macOS file systems ignore case (`RM`) and `-R` is
+    // the same flag as `-r`. Quotes around a whole target token (`"/"`) are
+    // stripped before matching, see the normalization in main.
+    test: /\brm\b(?=[^|;&]*\s-\S*r)(?=[^|;&]*\s-\S*f)[^|;&]*\s(\/|~|\$HOME|\/\*)(\s|$|\/)/i,
     reason: "recursive force delete targeting the filesystem root or home directory",
   },
   {
@@ -49,25 +52,41 @@ const RULES = [
     test: /\bchmod\s+-R\s+0?777\s+\/(\s|$)/,
     reason: "recursive chmod 777 on the filesystem root",
   },
+  // The interpreter may be any common shell, optionally behind sudo.
   {
-    test: /\bcurl\b.*\|\s*(ba)?sh\b/,
+    test: /\bcurl\b.*\|\s*(?:sudo\s+(?:-\S+\s+)*)?(?:ba|z|k|da|fi)?sh\b/,
     reason: "piping curl output directly to a shell interpreter (remote code execution risk)",
   },
   {
-    test: /\bwget\b.*\|\s*(ba)?sh\b/,
+    test: /\bwget\b.*\|\s*(?:sudo\s+(?:-\S+\s+)*)?(?:ba|z|k|da|fi)?sh\b/,
     reason: "piping wget output directly to a shell interpreter (remote code execution risk)",
+  },
+  // Substitution forms: `bash -c "$(curl ...)"` and `sh <(curl ...)`.
+  {
+    test: /\b(?:ba|z|k|da)?sh\b[^|;&]*(?:-c\s*["']?\$\(|<\()\s*(?:curl|wget)\b/,
+    reason: "executing a downloaded script through a shell",
   },
 ];
 
-/** Force-pushing to a shared branch is a separate, three-part check. */
-function isForcePushToProtected(cmd) {
-  return (
-    /\bgit\s+push\b/.test(cmd) &&
-    /(-f\b|--force\b|--force-with-lease\b)/.test(cmd) &&
-    // main/master must stand alone (whitespace, refspec colon, or string
-    // edges) so branch names like fix-main-menu are not caught.
-    /(?:^|[\s:])(main|master)(?=$|[\s'";&|])/.test(cmd)
-  );
+/**
+ * Force-pushing to a shared branch is a three-part check (a push, a force
+ * flag or `+` refspec, a protected name) that must all hold inside ONE
+ * command segment, so `git push origin main && rm -f x` is not a false hit.
+ */
+function isForcePushToProtected(command) {
+  return command.split(/&&|\|\||[;|\n]/).some((segment) => {
+    const seg = segment.replace(/\s+/g, " ");
+    if (!/\bgit\s+push\b/.test(seg)) return false;
+    // main/master must stand alone (whitespace, refspec colon, `+` force
+    // prefix, or string edges) so branch names like fix-main-menu are not
+    // caught.
+    const protectedName = /(?:^|[\s:+])(main|master)(?=$|[\s'";&|])/.test(seg);
+    // A leading `+` on the refspec forces the push without any flag.
+    const forced =
+      /(-f\b|--force\b|--force-with-lease\b)/.test(seg) ||
+      /(?:^|[\s:])\+(main|master)(?=$|[\s'";&|])/.test(seg);
+    return forced && protectedName;
+  });
 }
 
 /**
@@ -134,12 +153,19 @@ async function main() {
   // `;`, so they can never survive inside a single sub-command.
   const candidates = [command, ...decompose(command)];
 
-  for (const sub of candidates) {
-    const normalized = sub.replace(/\s+/g, " ").trim();
+  for (const [index, sub] of candidates.entries()) {
+    // Strip quotes that wrap a whole token (`rm -rf "/"` -> `rm -rf /`). Only
+    // a token that is entirely quoted loses them, so quoted prose such as
+    // `echo "rm -rf /"` stays quoted and is not mistaken for a command.
+    const normalized = sub
+      .replace(/\s+/g, " ")
+      .trim()
+      .replace(/(^|\s)(["'])([^"'\s]*)\2(?=\s|$)/g, "$1$3");
     for (const rule of RULES) {
       if (rule.test.test(normalized)) block(rule.reason, sub, command);
     }
-    if (isForcePushToProtected(normalized)) {
+    // Decomposed pieces only (index 0 is the full command).
+    if (index > 0 && isForcePushToProtected(sub)) {
       block("force-pushing to main or master can overwrite shared history", sub, command);
     }
   }

@@ -284,7 +284,7 @@ const PLUGINS: readonly PluginDef[] = [
   },
   {
     name: "security-hooks",
-    version: "1.1.0",
+    version: "1.1.1",
     description:
       "Deterministic guardrails, active immediately after install: a compound-command deny list, sensitive-file protection, and prompt-injection screening.",
     category: "security",
@@ -375,7 +375,7 @@ const PLUGINS: readonly PluginDef[] = [
   },
   {
     name: "workflow-hooks",
-    version: "1.1.0",
+    version: "1.1.1",
     description:
       "Session workflow guardrails, active on install: a session-start situation report, a stop gate that runs the tests before Claude finishes, type errors fed back after each edit, git footgun protection, a branch-first nudge, and a subagent audit log.",
     category: "development",

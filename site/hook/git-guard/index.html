@@ -129,6 +129,7 @@
 <td>discards stashed work</td>
 </tr>
 </tbody></table>
+<p>The same rules apply when git is wrapped or abbreviated: <code>env</code>/<code>sudo</code>/<code>command</code> prefixes, <code>NAME=value</code> assignments, a full path such as <code>/usr/bin/git</code>, subshell parentheses, <code>HEAD</code> or <code>@</code> as a push target, and unambiguous <code>--force-with-lease</code> abbreviations such as <code>--force-w</code>.</p>
 <p>Protected branches default to <code>main</code>, <code>master</code>, and <code>develop</code>. Patterns may contain <code>*</code> (<code>release/*</code>). Compound commands (<code>&amp;&amp;</code>, <code>||</code>, <code>;</code>, <code>|</code>) are split and each part is checked; quoted strings are respected, so <code>echo &quot;git push --force&quot;</code> passes.</p>
 <p>The block message names the operation and the safer alternative (feature branch and PR, stash first, <code>git clean -n</code>).</p>
 <h3 id="files">Files</h3>
