@@ -284,7 +284,7 @@ const PLUGINS: readonly PluginDef[] = [
   },
   {
     name: "security-hooks",
-    version: "1.1.1",
+    version: "1.1.2",
     description:
       "Deterministic guardrails, active immediately after install: a compound-command deny list, sensitive-file protection, and prompt-injection screening.",
     category: "security",

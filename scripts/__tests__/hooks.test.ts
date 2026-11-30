@@ -276,6 +276,88 @@ describe("sensitive-file-guard", () => {
     expect(runHook(SENSITIVE_FILE_GUARD, fileEvent("Read", "auth_token.json")).status).toBe(2);
     expect(runHook(SENSITIVE_FILE_GUARD, bashEvent("cat .env # just checking")).status).toBe(2);
   });
+
+  describe("hardened coverage", () => {
+    const grepEvent = (input: Record<string, string>) => ({ tool_name: "Grep", tool_input: input });
+
+    const BASH_CASES: Array<[string, number]> = [
+      ["cat .env", 2],
+      ['cat ".env"', 2],
+      ["cat '.env'", 2],
+      ["cp .env notes.txt", 2],
+      ["grep -r . .env", 2],
+      ["grep API_KEY .env", 2],
+      ["sed -n 1p .env", 2],
+      ["awk 1 .env", 2],
+      ["base64 .env", 2],
+      ["# note\ncat .env", 2],
+      ["cat .ENV", 2],
+      ["cat .env.production.local", 2],
+      ["cat ~/.npmrc", 2],
+      ["source .env", 2],
+      ["pnpm test --env=ci > test.log", 0],
+      ["node --env-file=.env app.js", 0],
+      ["docker compose --env-file .env up", 0],
+      ["cat .env.example", 0],
+      ["ls -la", 0],
+      ["echo $HOME", 0],
+      ["cat README.md # explains the .env.example setup", 0],
+    ];
+
+    it.each(BASH_CASES)("Bash %j exits %i", (command, status) => {
+      const home = makeTempDir();
+      expect(
+        runHook(SENSITIVE_FILE_GUARD, bashEvent(command), { HOME: home, USERPROFILE: home }).status,
+        command,
+      ).toBe(status);
+    });
+
+    it("covers the Grep tool", () => {
+      const cases: Array<[Record<string, string>, number]> = [
+        [{ pattern: "KEY", path: ".env" }, 2],
+        [{ pattern: "KEY", path: ".", glob: ".env*" }, 2],
+        [{ pattern: "KEY", path: ".", glob: "**/.env.production" }, 2],
+        [{ pattern: "TODO", path: "src" }, 0],
+      ];
+      for (const [input, status] of cases) {
+        expect(runHook(SENSITIVE_FILE_GUARD, grepEvent(input)).status, JSON.stringify(input)).toBe(
+          status,
+        );
+      }
+    });
+
+    it("blocks more .env variants and credential files for file tools", () => {
+      for (const path of [".ENV", "/p/.env.production.local", "/h/u/.git-credentials"]) {
+        expect(runHook(SENSITIVE_FILE_GUARD, fileEvent("Read", path)).status, path).toBe(2);
+      }
+      for (const path of ["/p/.npmrc", "/p/.env.local.example", "/p/.env.example.md"]) {
+        expect(runHook(SENSITIVE_FILE_GUARD, fileEvent("Read", path)).status, path).toBe(0);
+      }
+    });
+
+    it("blocks home-only credential files under the home directory", () => {
+      const home = makeTempDir();
+      const env = { HOME: home, USERPROFILE: home };
+      for (const rel of [
+        ".npmrc",
+        ".pypirc",
+        ".docker/config.json",
+        ".kube/config",
+        ".config/gh/hosts.yml",
+      ]) {
+        const path = `${home}/${rel}`;
+        expect(runHook(SENSITIVE_FILE_GUARD, fileEvent("Read", path), env).status, path).toBe(2);
+      }
+      expect(
+        runHook(SENSITIVE_FILE_GUARD, fileEvent("Read", "~/.npmrc"), env).status,
+        "~/.npmrc",
+      ).toBe(2);
+      expect(
+        runHook(SENSITIVE_FILE_GUARD, fileEvent("Read", `${home}/project/.npmrc`), env).status,
+        "project .npmrc",
+      ).toBe(0);
+    });
+  });
 });
 
 describe("injection-guard", () => {
@@ -584,6 +666,9 @@ describe("HOOK.md claims match behaviour", () => {
       ".oauth_credentials.json",
       "service_account.json",
       "service-account.yaml",
+      ".env.production.local",
+      ".ENV",
+      "/home/u/.git-credentials",
     ];
 
     it("blocks every pattern its table advertises", () => {
@@ -598,7 +683,7 @@ describe("HOOK.md claims match behaviour", () => {
       }
     });
 
-    it("covers all five documented tool surfaces", () => {
+    it("covers all six documented tool surfaces", () => {
       for (const tool of ["Read", "Edit", "Write", "MultiEdit"]) {
         expect(
           runHook(SENSITIVE_FILE_GUARD, {
@@ -608,7 +693,34 @@ describe("HOOK.md claims match behaviour", () => {
           tool,
         ).toBe(2);
       }
+      expect(
+        runHook(SENSITIVE_FILE_GUARD, {
+          tool_name: "Grep",
+          tool_input: { pattern: "KEY", path: ".env" },
+        }).status,
+        "Grep",
+      ).toBe(2);
       expect(runHook(SENSITIVE_FILE_GUARD, bashEvent("cat .env")).status).toBe(2);
+    });
+
+    it("blocks the home-only files its table lists", () => {
+      const home = makeTempDir();
+      for (const rel of [
+        ".npmrc",
+        ".pypirc",
+        ".docker/config.json",
+        ".kube/config",
+        ".config/gh/hosts.yml",
+      ]) {
+        expect(
+          runHook(
+            SENSITIVE_FILE_GUARD,
+            { tool_name: "Read", tool_input: { file_path: `${home}/${rel}` } },
+            { HOME: home, USERPROFILE: home },
+          ).status,
+          rel,
+        ).toBe(2);
+      }
     });
 
     it("honours its stated exceptions", () => {

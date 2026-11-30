@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * sensitive-file-guard: a PreToolUse hook that blocks Read, Edit, Write,
- * MultiEdit, and Bash tool operations that target sensitive files (.env, credentials, SSH keys,
+ * MultiEdit, Grep, and Bash tool operations that target sensitive files (.env, credentials, SSH keys,
  * certificates, secret files, AWS config, netrc, and similar).
  *
  * Motivation: command-guard blocks destructive shell commands, but a `cat .env`
@@ -12,6 +12,7 @@
  * legitimate file operation. Zero dependencies (Node standard library, node >= 18).
  */
 
+import { homedir } from "node:os";
 import { stdin } from "node:process";
 
 /**
@@ -23,9 +24,10 @@ import { stdin } from "node:process";
  * is not a case Claude Code needs to handle autonomously.
  */
 const SENSITIVE_PATH_PATTERNS = [
-  // .env files: .env, .env.local, .env.production — but not the placeholder
-  // templates (.env.example, .env.sample, .env.template, .env.dist).
-  /(?:^|\/)\.env(\.(?!(example|sample|template|dist)$)[a-zA-Z0-9]+)?$/,
+  // .env files (any case, any number of suffix segments) are matched in
+  // isSensitivePath, which also applies the template exemption.
+  // Git's plaintext credential store
+  /(?:^|\/)\.git-credentials$/i,
   // Generic credential files
   /(?:^|\/)credentials?(?:\.(json|ya?ml|toml|ini|txt))?$/i,
   // SSH private keys (not .pub — public keys are fine)
@@ -73,38 +75,115 @@ const SENSITIVE_BASH_PATTERNS = [
   /\b(cat|less|more|head|tail|bat)\b[^|;&]*secrets?\.(?:json|ya?ml|toml|env|txt)/i,
   /\b(cat|less|more|head|tail|bat)\b[^|;&]*api[_-]?keys?\.(?:json|ya?ml|txt)/i,
   /\b(cat|less|more|head|tail|bat)\b[^|;&]*service[_-]?account\.json/i,
-  // Environment variable dumps
-  /\benv\b.*>\s*[^|;&]+/,
-  /\bprintenv\b.*>\s*[^|;&]+/,
+  // Environment variable dumps, with env/printenv in command position so that
+  // a flag such as `--env=ci` does not count.
+  /(?:^|[\n;&|(]\s*)(?:sudo\s+)?(?:env|printenv)\b[^|;&\n]*>\s*\S/,
 ];
 
-/** Tools that carry a file path in their input. */
+/** Placeholder suffixes that mark a .env file as a template, not a secret. */
+const ENV_TEMPLATE_SEGMENTS = new Set(["example", "sample", "template", "dist"]);
+
+/** Files that are secrets only when they sit directly in the home directory. */
+const HOME_ONLY_FILES = [
+  ".npmrc",
+  ".pypirc",
+  ".docker/config.json",
+  ".kube/config",
+  ".config/gh/hosts.yml",
+];
+
+/** Tools that carry a file path in their input. Grep is handled separately. */
 const FILE_TOOLS = new Set(["Read", "Edit", "Write", "MultiEdit"]);
+
+/** True for .env, .env.local, .ENV, .env.production.local, but not .env.example or .env.local.example. */
+function isEnvFile(normalized) {
+  const base = normalized.slice(normalized.lastIndexOf("/") + 1).toLowerCase();
+  if (!/^\.env(\.[a-z0-9_-]+)*$/.test(base)) return false;
+  return !base
+    .split(".")
+    .slice(2)
+    .some((segment) => ENV_TEMPLATE_SEGMENTS.has(segment));
+}
+
+function homeDir() {
+  return homedir().replace(/\\/g, "/").replace(/\/+$/, "");
+}
 
 function isSensitivePath(filePath) {
   if (!filePath || typeof filePath !== "string") return false;
-  const normalized = filePath.replace(/\\/g, "/");
+  const home = homeDir();
+  const normalized = filePath.replace(/\\/g, "/").replace(/^(?:~|\$HOME|\$\{HOME\})(?=\/)/, home);
+  if (isEnvFile(normalized)) return true;
+  if (home && HOME_ONLY_FILES.some((rel) => normalized === `${home}/${rel}`)) return true;
   return SENSITIVE_PATH_PATTERNS.some((pattern) => pattern.test(normalized));
 }
 
 /**
- * Drop an unquoted trailing comment (` # …`) so prose in a comment cannot
- * trigger a block. Minimal state machine: a # outside quotes, preceded by
- * whitespace or at position 0, starts a comment.
+ * Drop unquoted comments (` # …` to end of line) so prose in a comment cannot
+ * trigger a block. Works line by line, so a comment never hides the commands on
+ * the lines after it. Minimal state machine: a # outside quotes, preceded by
+ * whitespace or at the start of the line, starts a comment.
  */
-function stripComment(command) {
+function stripLineComment(line) {
   let quote = null;
-  for (let i = 0; i < command.length; i++) {
-    const ch = command[i];
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
     if (quote) {
       if (ch === quote) quote = null;
     } else if (ch === "'" || ch === '"') {
       quote = ch;
-    } else if (ch === "#" && (i === 0 || /\s/.test(command[i - 1]))) {
-      return command.slice(0, i);
+    } else if (ch === "#" && (i === 0 || /\s/.test(line[i - 1]))) {
+      return line.slice(0, i);
     }
   }
-  return command;
+  return line;
+}
+
+function stripComment(command) {
+  return command.split("\n").map(stripLineComment).join("\n");
+}
+
+/**
+ * Split a command into words: whitespace and the operators && || ; | & > < ( )
+ * separate tokens outside quotes, and the quotes themselves are removed.
+ */
+function shellTokens(command) {
+  const tokens = [];
+  let current = "";
+  let quote = null;
+  const flush = () => {
+    if (current) tokens.push(current);
+    current = "";
+  };
+  for (const ch of command) {
+    if (quote) {
+      if (ch === quote) quote = null;
+      else current += ch;
+    } else if (ch === "'" || ch === '"') {
+      quote = ch;
+    } else if (/\s/.test(ch) || ";|&<>()".includes(ch)) {
+      flush();
+    } else {
+      current += ch;
+    }
+  }
+  flush();
+  return tokens;
+}
+
+/** The first token that names a sensitive file, ignoring values handed to --env-file. */
+function findSensitiveToken(command) {
+  const tokens = shellTokens(command);
+  for (let i = 0; i < tokens.length; i++) {
+    const token = tokens[i];
+    if (token === "--env-file") {
+      i++;
+      continue;
+    }
+    if (token.startsWith("--env-file=")) continue;
+    if (isSensitivePath(token)) return token;
+  }
+  return null;
 }
 
 function isSensitiveBashCommand(command) {
@@ -137,6 +216,20 @@ async function main() {
   const tool = event?.tool_name;
   const input = event?.tool_input;
 
+  if (tool === "Grep") {
+    const searchPath = input?.path ?? "";
+    const glob = typeof input?.glob === "string" ? input.glob : "";
+    const globTargetsSecret =
+      glob !== "" &&
+      (isSensitivePath(glob.replace(/^\*\*\//, "")) ||
+        glob.toLowerCase().startsWith(".env") ||
+        glob.toLowerCase().includes("/.env"));
+    if (isSensitivePath(searchPath) || globTargetsSecret) {
+      const target = globTargetsSecret ? glob : searchPath;
+      block(`the Grep search targets "${target}" which matches a sensitive-file pattern`, target);
+    }
+  }
+
   if (FILE_TOOLS.has(tool)) {
     const filePath = input?.file_path ?? input?.path ?? "";
     if (isSensitivePath(filePath)) {
@@ -153,17 +246,14 @@ async function main() {
     // comment cannot trigger a block; report the original command when blocking.
     const effective = stripComment(command);
 
-    // Check if the bash command accesses a sensitive path
-    const allPaths = [
-      ...(effective.match(
-        /(?:^|\s)([\w./~${}][^\s;|&>]*(?:\.env\S*|credentials?\S*|id_rsa\S*|\.pem\S*|\.key\S*|\.netrc\S*|secrets?\S*|service_account\S*))/gi,
-      ) ?? []),
-    ].map((s) => s.trim());
-
-    for (const p of allPaths) {
-      if (isSensitivePath(p)) {
-        block(`the Bash command targets "${p}" which matches a sensitive-file pattern`, command);
-      }
+    // Check whether any word of the command names a sensitive path, however it
+    // is quoted and whichever program reads it.
+    const sensitiveToken = findSensitiveToken(effective);
+    if (sensitiveToken) {
+      block(
+        `the Bash command targets "${sensitiveToken}" which matches a sensitive-file pattern`,
+        command,
+      );
     }
 
     // Check Bash-specific shell-read patterns

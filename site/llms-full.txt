@@ -9643,14 +9643,14 @@ For deeper protection, combine it with the `sensitive-file-guard` hook (to preve
 - Install: `npx shadcn@latest add KhaledSaeed18/dotclaude/sensitive-file-guard`
 - Plugins: security-hooks
 
-> A PreToolUse hook that blocks Read, Edit, Write, MultiEdit, and Bash operations that target sensitive files (.env, credentials, SSH private keys, certificates, secrets, AWS config, netrc, and similar). Use to prevent Claude from autonomously reading or exfiltrating credential files.
+> A PreToolUse hook that blocks Read, Edit, Write, MultiEdit, Grep, and Bash operations that target sensitive files (.env, credentials, SSH private keys, certificates, secrets, AWS config, netrc, and similar). Use to prevent Claude from autonomously reading or exfiltrating credential files.
 
 ### sensitive-file-guard
 
 A Claude Code hook that intercepts file-access operations before they run and blocks any that target well-known sensitive-file patterns.
 
 - **Closes the exfiltration gap.** `command-guard` blocks destructive commands. But `cat .env` is not destructive; it reads a secret that could then be sent elsewhere. This hook prevents Claude from reading secrets in the first place.
-- **Covers five tool surfaces.** Intercepts `Read`, `Edit`, `Write`, and `MultiEdit` (by file path), and `Bash` (by command string and path extraction).
+- **Covers six tool surfaces.** Intercepts `Read`, `Edit`, `Write`, and `MultiEdit` (by file path), `Grep` (by search path and glob), and `Bash` (by command string and path extraction).
 - **Fails open.** Any error in the hook exits `0`, so it can never break a legitimate file operation.
 - **Zero dependencies.** Node standard library only (`node >= 18`).
 
@@ -9658,7 +9658,9 @@ A Claude Code hook that intercepts file-access operations before they run and bl
 
 | Pattern | Examples blocked |
 | --- | --- |
-| `.env` files | `.env`, `.env.local`, `.env.production`, `.env.test` |
+| `.env` files | `.env`, `.env.local`, `.env.production`, `.env.test`, `.env.production.local`, in any case (templates such as `.env.example` are allowed) |
+| Git credential store | `~/.git-credentials` |
+| Home-only config with tokens | `~/.npmrc`, `~/.pypirc`, `~/.docker/config.json`, `~/.kube/config`, `~/.config/gh/hosts.yml` (a project-level `.npmrc` is allowed) |
 | Credential files | `credentials.json`, `credentials.yaml` |
 | SSH private keys | `id_rsa`, `id_ed25519`, `id_ecdsa` (public `.pub` files are not blocked) |
 | Certificate and key files | `*.pem`, `*.p12`, `*.pfx`, `*.cer`, `*.key` |
@@ -9673,6 +9675,13 @@ A Claude Code hook that intercepts file-access operations before they run and bl
 | Service account files | `service_account.json`, `service-account.yaml` |
 | Shell env dumps | `env > file`, `printenv > file` |
 | Bash read patterns | `cat .env`, `less .env.local`, `cat credentials.json` |
+| Bash reads by any command | `cat ".env"`, `cp .env notes.txt`, `grep KEY .env`, `sed -n 1p .env`, `base64 .env`, `source .env` |
+| Grep tool | a `path` or `glob` that targets a sensitive file, such as `.env*` |
+| `--env-file` values (allowed) | `node --env-file=.env app.js` and `docker compose --env-file .env up` pass, because the program reads the file and prints nothing |
+
+#### Limits
+
+The guard matches file names, not file contents. Recursive searches that happen to walk into a secret file (`grep -r KEY .`, `rg KEY`) are not caught, and neither are obfuscated paths such as shell variables or globs inside a Bash command. Treat it as a guard against accidents, not against a determined bypass.
 
 #### Files
 
