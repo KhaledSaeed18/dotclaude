@@ -1,5 +1,9 @@
 title = "dotclaude"
 
+# Without this, a repo config replaces gitleaks' built-in rules instead of adding to them.
+[extend]
+useDefault = true
+
 # Registry item documentation files (AGENT.md, SKILL.md, COMMAND.md, HOOK.md)
 # deliberately discuss security patterns, grep commands that match credential
 # keywords, and example code containing token/password/key terminology.
@@ -11,4 +15,7 @@ title = "dotclaude"
     '''.*/(AGENT|SKILL|COMMAND|HOOK)\.md$''',
     # Generated plugin trees mirror item content one-to-one.
     '''\.claude-plugin/plugins/.*''',
+    # Generated site pages mirror item manifests one-to-one.
+    '''site/(skill|agent|command|hook)/[^/]+/index\.(md|html)$''',
+    '''site/llms-full\.txt$''',
   ]
