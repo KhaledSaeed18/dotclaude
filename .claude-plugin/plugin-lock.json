@@ -1,0 +1,70 @@
+{
+  "deploy": {
+    "version": "1.1.0",
+    "hash": "970b0e4296c4bba03053ce376587e91250798e5d773bbf02c85df5317c8a90b9"
+  },
+  "docs": {
+    "version": "1.1.0",
+    "hash": "1e6883c58d2982560c4dd64f8e7a8bc0dbaa8d40f179fff6977f73373a5be26d"
+  },
+  "engineering": {
+    "version": "1.1.0",
+    "hash": "c8cb367364d4a629a4f4950d22e89b32e5ac74e9f0c0ad2be5e7e2ab0d530abd"
+  },
+  "format-on-edit": {
+    "version": "1.1.0",
+    "hash": "85748422cce9b6c56afbdeea5da84d36936277872cf4e7f359cc183576127069"
+  },
+  "git": {
+    "version": "1.1.0",
+    "hash": "aa0595ff030bd803d9633f90a8e369e2b622087d369c35409dacda318e75cafc"
+  },
+  "notify": {
+    "version": "1.1.0",
+    "hash": "73f668b1eb9f97c7678a2c6555c5c4f097803df24294c4f6e3f20bed09f2546e"
+  },
+  "pr-toolkit": {
+    "version": "1.1.0",
+    "hash": "855415f853bd88431d6cd905c1376cb27e128c796721dde2bce2e5d294f5c3be"
+  },
+  "precompact-saver": {
+    "version": "1.1.0",
+    "hash": "35c14415d747b52ec2c09af8d156b14e9fa891b2478e49c7031d2d2c152426c7"
+  },
+  "productivity": {
+    "version": "1.1.0",
+    "hash": "ecbee91b0336e277c81580e8844f5432a8489924ae2e3b9db67c264835af66d4"
+  },
+  "research": {
+    "version": "1.1.0",
+    "hash": "bb29d2ef840a7c7fa06ac695958ed48a54177cef189f0cde519677f101f08a23"
+  },
+  "security": {
+    "version": "1.1.0",
+    "hash": "5e2168362594046a5b81af1e542b4f3d55e92cb6d8fd89c0c891a1e61639c321"
+  },
+  "security-hooks": {
+    "version": "1.1.0",
+    "hash": "82e7020144a02570be02147bc52156dfdbc94499b3563e9bacb6a179c1dea2d7"
+  },
+  "testing": {
+    "version": "1.1.0",
+    "hash": "e1fc4edf616959e988f002d804bd3c9218fa254eb860728f6ca0b65d05013174"
+  },
+  "thesis": {
+    "version": "1.1.0",
+    "hash": "628ba7ae768ceaf2dafe25921658083bd44967b560052179756a983b314663fb"
+  },
+  "tool-call-logger": {
+    "version": "1.1.0",
+    "hash": "ae11083e702076420618a02006e80b1ba988ad127948c9068eb6846a4aa58ba0"
+  },
+  "workflow-hooks": {
+    "version": "1.1.0",
+    "hash": "4bd7051efcca41fa8bb215e648e837cb624189d11aefeba8c28acc76f65d44c2"
+  },
+  "writing": {
+    "version": "1.1.0",
+    "hash": "ebe5de83dd14361a15b57cbd8f2c5756f899d78f1b594e21ab84e4c58e607ba8"
+  }
+}

@@ -243,6 +243,64 @@ describe("gen", () => {
     expect(existsSync(orphan)).toBe(false);
   });
 
+  describe("plugin version lock", () => {
+    const SKILL = "skills/engineering/my-skill/SKILL.md";
+    const LOCK = ".claude-plugin/plugin-lock.json";
+    const fixture = (): string =>
+      makeFixture({ [SKILL]: manifest({ name: "my-skill", description: "S." }, "Body.") });
+    const edit = (dir: string): void =>
+      writeFileSync(
+        join(dir, SKILL),
+        manifest({ name: "my-skill", description: "S." }, "Changed."),
+      );
+
+    it("writes a lock entry for each plugin", () => {
+      const dir = fixture();
+      expect(runGen(dir).status).toBe(0);
+      const lock = JSON.parse(read(dir, LOCK));
+      expect(lock.engineering.version).toMatch(/^\d+\.\d+\.\d+$/);
+      expect(lock.engineering.hash).toMatch(/^[0-9a-f]{64}$/);
+    });
+
+    it("fails when content changes without a version bump", () => {
+      const dir = fixture();
+      expect(runGen(dir).status).toBe(0);
+      edit(dir);
+      const result = runGen(dir);
+      expect(result.status).toBe(1);
+      expect(result.output).toContain("changed but its version is still");
+    });
+
+    it("passes when the version is higher than the locked one", () => {
+      const dir = fixture();
+      expect(runGen(dir).status).toBe(0);
+      const lock = JSON.parse(read(dir, LOCK));
+      lock.engineering.version = "0.9.0";
+      writeFileSync(join(dir, LOCK), JSON.stringify(lock));
+      edit(dir);
+      expect(runGen(dir).status).toBe(0);
+      expect(runGen(dir, ["--check"]).status).toBe(0);
+    });
+
+    it("fails --check when content changed without a bump", () => {
+      const dir = fixture();
+      expect(runGen(dir).status).toBe(0);
+      edit(dir);
+      const result = runGen(dir, ["--check"]);
+      expect(result.status).toBe(1);
+      expect(result.output).toContain("changed but its version is still");
+    });
+
+    it("bootstraps when the lock is missing", () => {
+      const dir = fixture();
+      expect(runGen(dir).status).toBe(0);
+      rmSync(join(dir, LOCK));
+      edit(dir);
+      expect(runGen(dir).status).toBe(0);
+      expect(existsSync(join(dir, LOCK))).toBe(true);
+    });
+  });
+
   it("omits plugins whose selectors match nothing", () => {
     const dir = makeFixture({
       "skills/util/my-skill/SKILL.md": manifest({ name: "my-skill", description: "S." }),

@@ -25,6 +25,7 @@
  * Run `pnpm gen` to write, `pnpm gen:check` to fail if anything is stale.
  */
 
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, sep } from "node:path";
 import matter from "gray-matter";
@@ -52,6 +53,7 @@ const ROOT_REGISTRY_PATH = join(ROOT, "registry.json");
 
 const PLUGIN_META_DIR = ".claude-plugin";
 const MARKETPLACE_PATH = join(ROOT, PLUGIN_META_DIR, "marketplace.json");
+const PLUGIN_LOCK_PATH = join(ROOT, PLUGIN_META_DIR, "plugin-lock.json");
 const MARKETPLACE_OWNER_EMAIL = "khaled18saeed@gmail.com";
 /** Where the generated per-plugin trees live, relative to the repo root. */
 const PLUGIN_TREES_DIR = `${PLUGIN_META_DIR}/plugins`;
@@ -224,7 +226,7 @@ function hookCommand(
 const PLUGINS: readonly PluginDef[] = [
   {
     name: "engineering",
-    version: "1.0.0",
+    version: "1.1.0",
     description:
       "Engineering workflow skills, review agents, and a /feature pipeline: orientation, planning, test-driven development, systematic debugging, refactoring, error handling, observability, containers, CI pipelines, dependency upgrades, migration planning, incident postmortems, code review, completion verification, and performance work.",
     category: "development",
@@ -240,7 +242,7 @@ const PLUGINS: readonly PluginDef[] = [
   },
   {
     name: "deploy",
-    version: "1.0.0",
+    version: "1.1.0",
     description:
       "Ship a Next.js app or an Express and Prisma API to a VPS under Coolify, end to end: runtime-only images with health probes and fast shutdown, one GitHub Actions pipeline from pull request to production through GHCR, the Coolify application and API token, a host ops toolkit with alerting health checks and verified backups, server-side deploy verification, a zero-downtime domain cutover, and a read-only deployment reviewer.",
     category: "operations",
@@ -251,7 +253,7 @@ const PLUGINS: readonly PluginDef[] = [
   },
   {
     name: "docs",
-    version: "1.0.0",
+    version: "1.1.0",
     description:
       "Documentation that stays true to the code: architecture decision records with an /adr command, READMEs verified against the repository, developer guides in the four documentation types, and OpenAPI specifications kept in sync in CI.",
     category: "documentation",
@@ -261,7 +263,7 @@ const PLUGINS: readonly PluginDef[] = [
   },
   {
     name: "pr-toolkit",
-    version: "1.0.0",
+    version: "1.1.0",
     description:
       "Pull-request review as a set of specialists: a read-only code explorer, a behaviour-preserving simplifier, hunters for silent failures and test gaps, a type-design reviewer, and a /review-pr command that runs them in parallel and merges one ranked review.",
     category: "development",
@@ -271,7 +273,7 @@ const PLUGINS: readonly PluginDef[] = [
   },
   {
     name: "security",
-    version: "1.0.0",
+    version: "1.1.0",
     description:
       "Security review toolkit: OWASP-aligned code review, dependency and secret auditing skills, a security-auditor agent, and a full-codebase /security-audit command.",
     category: "security",
@@ -282,7 +284,7 @@ const PLUGINS: readonly PluginDef[] = [
   },
   {
     name: "security-hooks",
-    version: "1.0.0",
+    version: "1.1.0",
     description:
       "Deterministic guardrails, active immediately after install: a compound-command deny list, sensitive-file protection, and prompt-injection screening.",
     category: "security",
@@ -304,7 +306,7 @@ const PLUGINS: readonly PluginDef[] = [
   },
   {
     name: "git",
-    version: "1.0.0",
+    version: "1.1.0",
     description:
       "Version-control skills for the whole branch lifecycle: committing, worktrees, merge conflicts, undo/recovery, PR descriptions, changelogs, releases, and branch cleanup.",
     category: "version-control",
@@ -314,7 +316,7 @@ const PLUGINS: readonly PluginDef[] = [
   },
   {
     name: "productivity",
-    version: "1.0.0",
+    version: "1.1.0",
     description:
       "Session and personal productivity: collaborative brainstorming, plan stress-testing, session handoffs, meeting notes, a decision log, learning plans, a /prime command that loads project context, and a /weekly-review that assembles the week from evidence.",
     category: "productivity",
@@ -324,7 +326,7 @@ const PLUGINS: readonly PluginDef[] = [
   },
   {
     name: "testing",
-    version: "1.0.0",
+    version: "1.1.0",
     description:
       "Testing toolkit: browser-based end-to-end verification with Playwright and a /write-tests command that generates a suite matching project conventions.",
     category: "testing",
@@ -334,7 +336,7 @@ const PLUGINS: readonly PluginDef[] = [
   },
   {
     name: "research",
-    version: "1.0.0",
+    version: "1.1.0",
     description:
       "Investigation toolkit: a deep-research subagent for multi-source work with citations, plus name-clearing skills for software projects (registries, app stores) and for businesses (social handles, storefronts, company registers).",
     category: "research",
@@ -344,7 +346,7 @@ const PLUGINS: readonly PluginDef[] = [
   },
   {
     name: "thesis",
-    version: "1.0.0",
+    version: "1.1.0",
     description:
       "The research lifecycle for a master's thesis or paper: research question and proposal, multi-source literature search, structured paper notes, a verified BibTeX bibliography, citation verification with a hook that catches invented keys as they are written, argument-first literature synthesis, research design and design science, statistics planning and reporting, PRISMA systematic reviews, citation-graph expansion, reproducible experiments and benchmark reporting, section-by-section academic writing, LaTeX and Word toolchains, publication figures, an examiner-style reviewer and a paper critic, proofreading, supervisor updates, a research log, and progress tracking.",
     category: "research",
@@ -364,7 +366,7 @@ const PLUGINS: readonly PluginDef[] = [
   },
   {
     name: "writing",
-    version: "1.0.0",
+    version: "1.1.0",
     description:
       "Prose for a human reader: strip machine-writing tells from any text, draft emails that get answered, and outline talks and defences slide by slide.",
     category: "writing",
@@ -373,7 +375,7 @@ const PLUGINS: readonly PluginDef[] = [
   },
   {
     name: "workflow-hooks",
-    version: "1.0.0",
+    version: "1.1.0",
     description:
       "Session workflow guardrails, active on install: a session-start situation report, a stop gate that runs the tests before Claude finishes, type errors fed back after each edit, git footgun protection, a branch-first nudge, and a subagent audit log.",
     category: "development",
@@ -401,7 +403,7 @@ const PLUGINS: readonly PluginDef[] = [
   },
   {
     name: "format-on-edit",
-    version: "1.0.1",
+    version: "1.1.0",
     description:
       "Automation hook that runs the project's own formatter (Biome, Prettier, gofmt, rustfmt, or ruff) on every file Claude edits, so changes land already formatted.",
     category: "automation",
@@ -420,7 +422,7 @@ const PLUGINS: readonly PluginDef[] = [
   },
   {
     name: "notify",
-    version: "1.0.0",
+    version: "1.1.0",
     description:
       "Desktop notifications for Claude Code: surfaces permission requests and attention prompts as native macOS/Linux notifications so long sessions can run in the background.",
     category: "automation",
@@ -434,7 +436,7 @@ const PLUGINS: readonly PluginDef[] = [
   },
   {
     name: "precompact-saver",
-    version: "1.0.0",
+    version: "1.1.0",
     description:
       "Context-preservation hook that snapshots the full session transcript before every compaction, keeping the newest ten snapshots per project.",
     category: "context",
@@ -448,7 +450,7 @@ const PLUGINS: readonly PluginDef[] = [
   },
   {
     name: "tool-call-logger",
-    version: "1.0.0",
+    version: "1.1.0",
     description:
       "Observability hook that appends one sanitized JSON line per tool call to a local log, with secret redaction and payload truncation.",
     category: "observability",
@@ -750,6 +752,13 @@ interface PluginBuild {
   files: GeneratedFile[];
   rows: PluginRow[];
   site: SitePlugin[];
+  /** Per-plugin content hash, keyed by plugin name, for the version lock. */
+  lock: Record<string, LockEntry>;
+}
+
+interface LockEntry {
+  version: string;
+  hash: string;
 }
 
 /** `"3 skills"`-style summary fragments, joined with commas. */
@@ -777,6 +786,7 @@ function buildPluginArtifacts(): PluginBuild {
   const files: GeneratedFile[] = [];
   const rows: PluginRow[] = [];
   const site: SitePlugin[] = [];
+  const lock: Record<string, LockEntry> = {};
 
   for (const def of PLUGINS) {
     const tree = join(ROOT, PLUGIN_TREES_DIR, def.name);
@@ -863,6 +873,23 @@ function buildPluginArtifacts(): PluginBuild {
 
     if (skillSources.length + agentNames.length + commandNames.length + hookCount === 0) continue;
 
+    // Hash everything that ships with the plugin (tree contents plus the
+    // marketplace fields other than `version`), so gen can tell when content
+    // changed without a version bump.
+    const hash = createHash("sha256");
+    const sortedTree = treeFiles
+      .map((f) => ({ rel: toPosix(relative(tree, f.path)), content: f.content }))
+      .sort((a, b) => (a.rel < b.rel ? -1 : a.rel > b.rel ? 1 : 0));
+    for (const f of sortedTree) hash.update(`${f.rel}\0${f.content}\0`);
+    hash.update(
+      JSON.stringify({
+        description: def.description,
+        category: def.category,
+        keywords: def.keywords,
+      }),
+    );
+    lock[def.name] = { version: def.version, hash: hash.digest("hex") };
+
     files.push(...treeFiles);
     entries.push({
       name: def.name,
@@ -919,7 +946,7 @@ function buildPluginArtifacts(): PluginBuild {
     }),
   });
 
-  return { files, rows, site };
+  return { files, rows, site, lock };
 }
 
 interface SiteModel {
@@ -1221,6 +1248,65 @@ function buildNotice(attributions: Attribution[]): string {
   return lines.join("\n");
 }
 
+/** Integer `[major, minor, patch]`; non-numeric parts count as 0. */
+function parseSemver(v: string): number[] {
+  const parts = v.split(".").map((n) => Number.parseInt(n, 10) || 0);
+  return [parts[0] ?? 0, parts[1] ?? 0, parts[2] ?? 0];
+}
+
+/** Negative when `a < b`, 0 when equal, positive when `a > b`. */
+function compareSemver(a: string, b: string): number {
+  const pa = parseSemver(a);
+  const pb = parseSemver(b);
+  for (let i = 0; i < 3; i++) {
+    const d = (pa[i] ?? 0) - (pb[i] ?? 0);
+    if (d !== 0) return d;
+  }
+  return 0;
+}
+
+function sortKeys<T>(obj: Record<string, T>): Record<string, T> {
+  return Object.fromEntries(Object.entries(obj).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
+}
+
+/**
+ * `.claude-plugin/plugin-lock.json` is generated, but it is also the input to
+ * this check: gen compares the freshly built hashes against the committed copy
+ * (read before gen clears `.claude-plugin/`). A plugin whose content changed
+ * must carry a higher version, because Claude Code keys updates on `version`.
+ * A missing or unparseable lock bootstraps silently.
+ */
+function enforceVersionBumps(current: Record<string, LockEntry>): void {
+  let previous: Record<string, Partial<LockEntry>> = {};
+  try {
+    const parsed: unknown = JSON.parse(readFileSync(PLUGIN_LOCK_PATH, "utf8"));
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+      previous = parsed as Record<string, Partial<LockEntry>>;
+    }
+  } catch {
+    previous = {};
+  }
+
+  const errors: string[] = [];
+  for (const [name, now] of Object.entries(current)) {
+    const was = previous[name];
+    if (!was || typeof was.version !== "string" || was.hash === now.hash) continue;
+    if (was.version === now.version) {
+      errors.push(
+        `plugin "${name}" changed but its version is still ${now.version}; bump it in PLUGINS (scripts/gen.ts): patch for changed items, minor for added items`,
+      );
+    } else if (compareSemver(now.version, was.version) <= 0) {
+      errors.push(
+        `plugin "${name}" changed but its version ${now.version} is not greater than the locked ${was.version}; bump it in PLUGINS (scripts/gen.ts)`,
+      );
+    }
+  }
+  if (errors.length > 0) {
+    for (const e of errors) console.error(e);
+    process.exit(1);
+  }
+}
+
 function generate(): GeneratedFile[] {
   const outputs: GeneratedFile[] = [];
   const includePaths: string[] = [];
@@ -1312,6 +1398,11 @@ function generate(): GeneratedFile[] {
 
   const plugins = buildPluginArtifacts();
   outputs.push(...plugins.files);
+  outputs.push({
+    path: PLUGIN_LOCK_PATH,
+    content: toJson(sortKeys(plugins.lock)),
+  });
+  enforceVersionBumps(plugins.lock);
   outputs.push({ path: NOTICE_PATH, content: buildNotice(attributions) });
 
   const site = buildSiteModel(siteItems, counts, plugins.site);
