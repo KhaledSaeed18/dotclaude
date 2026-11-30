@@ -1,6 +1,7 @@
 ---
 name: thesis-proposal
 description: "Draft or revise a master's thesis proposal from a research question record, reading notes, and the department's template: problem statement, gap, research questions, method, evaluation, timeline, risks, and a chapter plan, in the student's own claims with citations only to sources they actually have. Use when a proposal is due, a supervisor asks for a written plan, or the research question is settled and needs a structured document around it."
+summary: Drafts a master's thesis proposal from the research question record and reading notes, with method, timeline, risks and a chapter plan.
 argument-hint: "(optional) path to the research question record and any template or existing draft"
 ---
 

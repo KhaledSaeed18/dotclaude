@@ -1,6 +1,7 @@
 ---
 name: bibtex-manager
 description: "Maintain the thesis .bib file as a single source of truth: fetch verified BibTeX from a DOI, arXiv id, or title via CrossRef and arXiv, normalise citation keys (firstauthorYEARkeyword), deduplicate entries, fix fields BibTeX and biblatex care about, and export to Zotero-friendly form when the writing happens in Word. Use when adding references, cleaning a messy bibliography, resolving duplicate keys, or converting a reading list into a .bib."
+summary: Maintains one verified .bib file by fetching entries from DOI, arXiv or title, normalising keys and removing duplicates.
 argument-hint: "(optional) a DOI, arXiv id, title, or path to a .bib or reading-list.md"
 ---
 

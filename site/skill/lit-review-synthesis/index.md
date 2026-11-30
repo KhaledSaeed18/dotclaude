@@ -1,6 +1,7 @@
 ---
 name: lit-review-synthesis
 description: "Build a literature review as an argument from paper-reader notes: cluster the notes into themes, surface agreements, tensions, and methodological patterns, locate the gap the thesis fills, and draft the review chapter so that each paragraph advances a claim rather than summarising one paper. Every citation comes from the notes and the .bib. Use when the reading is done and the related-work or background chapter needs writing, or when a draft review reads like an annotated bibliography."
+summary: Turns paper-reader notes into a literature review chapter built as an argument toward the gap, with an evidence matrix.
 argument-hint: "(optional) the notes directory, the research question record, and a target length"
 ---
 

@@ -1,6 +1,7 @@
 ---
 name: academic-writing
 description: "Write or revise thesis and paper prose section by section (abstract, introduction, related work, method, results, discussion, conclusion) with the conventions of computer-science writing: claim-first paragraphs, tense and voice by section, hedging matched to evidence, signposting, defined terms, and figures and tables that carry their own argument. Works from the student's outline and notes and never invents a result or a citation. Use when drafting a chapter, when a supervisor says a section is unclear or unstructured, or when turning results into a discussion."
+summary: Drafts or revises thesis and paper sections with claim-first paragraphs, matched tense and hedging, and figures that carry their argument.
 argument-hint: "(optional) the section to write or revise, and the file, outline, or notes to work from"
 ---
 

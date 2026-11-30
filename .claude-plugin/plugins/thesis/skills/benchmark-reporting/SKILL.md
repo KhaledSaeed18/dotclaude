@@ -1,6 +1,7 @@
 ---
 name: benchmark-reporting
 description: "Report computational benchmarks and experimental comparisons the way examiners and reviewers expect: fair baselines run under the same conditions, multiple seeds with variance, hardware and configuration disclosed, tables generated from result files with consistent precision and the best result marked by rule, ablations that isolate each component, and honest treatment of losses and failure cases. Use when writing the results chapter of a systems or ML thesis, when a comparison table needs to be built, or when a reviewer questions whether a comparison is fair."
+summary: Builds fair benchmark comparisons with matched baselines, multi-seed variance, generated tables and ablations, and an honest account of losses.
 argument-hint: "(optional) the results directory or CSV, the baselines, and the metrics"
 ---
 

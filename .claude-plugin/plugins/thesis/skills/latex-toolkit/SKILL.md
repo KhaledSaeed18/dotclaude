@@ -1,6 +1,7 @@
 ---
 name: latex-toolkit
 description: "Set up, build, and debug a LaTeX thesis: project layout with one file per chapter, latexmk builds, biblatex or natbib bibliography wiring, university template adoption, compile-error diagnosis from the .log (undefined control sequence, missing $, overfull boxes, undefined citations), cross-references, figures and tables, and the packages worth using. Use when starting a LaTeX thesis, when a build fails, when references show as question marks, or when adopting a department template."
+summary: Sets up a LaTeX thesis with latexmk and a bibliography, then diagnoses build errors and broken references from the log.
 argument-hint: "(optional) the error text, the .log path, or what to set up"
 ---
 

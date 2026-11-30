@@ -1,6 +1,7 @@
 ---
 name: research-question
 description: "Turn a rough thesis topic into a defensible research question by interviewing the student one question at a time: narrowing scope, naming the gap, fixing the unit of analysis, and testing the question for answerability, novelty, and fit to a master's timeline. Use when starting a thesis or paper, when a supervisor says the topic is too broad, or when a proposal keeps getting rejected for an unclear question."
+summary: Interviews a student one question at a time and produces a research question record with sub-questions, scope, gap and risks.
 argument-hint: "(optional) the topic, area, or draft question to refine"
 ---
 

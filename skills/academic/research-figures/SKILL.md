@@ -1,6 +1,7 @@
 ---
 name: research-figures
 description: "Produce publication-grade figures for a thesis or paper from result data: matplotlib with a consistent, colour-blind-safe style file, vector output sized to the text width, one figure per claim, variance shown, direct labels over legends, and captions that carry the argument; plus TikZ for architecture and method diagrams. Use when a results section needs figures, when a supervisor calls a plot unreadable, or when the document's figures do not match each other."
+summary: Produces vector, colour-blind-safe matplotlib figures from result data, one claim per figure, with variance shown and self-contained captions.
 argument-hint: "(optional) the data file or script, the claim the figure supports, and the target width"
 ---
 

@@ -1,6 +1,7 @@
 ---
 name: proofread-academic
 description: "Proofread a thesis chapter or paper against a checklist of the errors examiners and reviewers actually flag: structure and signposting, undefined acronyms, notation and terminology consistency, figure and table references, numbers and statistics reporting (n, variance, p, effect sizes), citation placement, tense and voice by section, and mechanical issues, producing a findings list with locations and fixes rather than a rewritten file. Use before sending a draft to a supervisor, before submission, or after merging chapters written weeks apart."
+summary: Checks a thesis chapter in six passes and returns a located findings list on structure, consistency, numbers, citations and mechanics.
 argument-hint: "the file or directory to proofread; optionally the style guide or a list of defined acronyms"
 ---
 

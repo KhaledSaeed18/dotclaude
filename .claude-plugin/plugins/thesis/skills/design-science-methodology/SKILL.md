@@ -1,6 +1,7 @@
 ---
 name: design-science-methodology
 description: "Structure a thesis whose contribution is a built artifact (tool, system, method, model) using design science research: explicit problem and requirements, knowledge base, iterative build with design decisions recorded, and a rigorous evaluation strategy (technical benchmarks, controlled use, case study, expert review) that separates whether it works from whether it helps, following Hevner's guidelines and Peffers' process. Use when the thesis builds something, when a supervisor says a system alone is not a contribution, or when the evaluation chapter has no design."
+summary: Structures a thesis that builds an artifact around requirements, iterative design and an evaluation that separates working from helping.
 argument-hint: "(optional) the artifact, the problem it addresses, and the intended users"
 ---
 

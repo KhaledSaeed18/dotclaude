@@ -149,7 +149,7 @@
     },
     {
       "name": "productivity",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "source": "./.claude-plugin/plugins/productivity",
       "description": "Session and personal productivity: collaborative brainstorming, plan stress-testing, session handoffs, meeting notes, a decision log, learning plans, a /prime command that loads project context, and a /weekly-review that assembles the week from evidence.",
       "author": {
@@ -208,7 +208,7 @@
     },
     {
       "name": "thesis",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "source": "./.claude-plugin/plugins/thesis",
       "description": "The research lifecycle for a master's thesis or paper: research question and proposal, multi-source literature search, structured paper notes, a verified BibTeX bibliography, citation verification with a hook that catches invented keys as they are written, argument-first literature synthesis, research design and design science, statistics planning and reporting, PRISMA systematic reviews, citation-graph expansion, reproducible experiments and benchmark reporting, section-by-section academic writing, LaTeX and Word toolchains, publication figures, an examiner-style reviewer and a paper critic, proofreading, supervisor updates, a research log, and progress tracking.",
       "author": {

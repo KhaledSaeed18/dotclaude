@@ -1,6 +1,7 @@
 ---
 name: literature-search
 description: "Find the literature for a research question by querying OpenAlex, Semantic Scholar, arXiv, and CrossRef from the shell with curl (no keys, no MCP), deduplicating by DOI, ranking by relevance, citations, and recency, and producing a reading list with verified identifiers ready for paper-reader and bibtex-manager. Use when starting a literature review, checking whether a gap is real, or looking for the papers that cite or are cited by a known key paper."
+summary: Searches OpenAlex, Semantic Scholar, arXiv and CrossRef, deduplicates by DOI and returns a ranked reading list with verified identifiers.
 argument-hint: "(optional) the research question or search terms; add --since YEAR or --limit N"
 ---
 

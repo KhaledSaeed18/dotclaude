@@ -1,6 +1,7 @@
 ---
 name: paper-reader
 description: "Read one paper (PDF, arXiv id, DOI, or text) and produce a structured note: the claim, method, evidence, limitations, how it relates to the student's research question, and quotable passages with locations, so that lit-review-synthesis can build an argument from many notes. Use when working through a reading list, when a supervisor asks what a paper actually shows, or before citing a paper for a specific claim."
+summary: Reads one paper in full and writes a structured note covering its claim, method, evidence, limitations and quotable passages.
 argument-hint: "path, DOI, or arXiv id of the paper; optionally the research question to read it against"
 ---
 

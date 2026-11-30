@@ -1,6 +1,7 @@
 ---
 name: supervisor-update
 description: "Turn the research log and recent work into a concise supervisor update or meeting agenda: progress since the last meeting with evidence, decisions taken and their reasons, results with numbers, blockers with the specific help needed, and the next steps with dates, in under a page. Use before a supervisor meeting, when asked for a progress email, or at a milestone."
+summary: Turns the research log and recent commits into a one-page supervisor update with evidence, decisions, requests for help and next steps.
 argument-hint: "(optional) since when, the meeting date, and email or agenda format"
 ---
 

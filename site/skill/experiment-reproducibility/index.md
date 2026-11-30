@@ -1,6 +1,7 @@
 ---
 name: experiment-reproducibility
 description: "Make a thesis's computational experiments reproducible by the examiner and by the student three months later: pinned environments, seeded randomness, a single config per run, a run manifest that records code version, data version, parameters, hardware, and timings, results written to versioned files that figures and tables are generated from, and a one-command rerun. Use when setting up experiments, before the first real run, or when a result cannot be regenerated."
+summary: Sets up pinned environments, seeded runs, per-run manifests and a one-command rerun so every thesis result can be regenerated.
 argument-hint: "(optional) the experiment directory, the framework, and where results should go"
 ---
 
