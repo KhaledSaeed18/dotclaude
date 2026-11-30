@@ -2,6 +2,7 @@
 name: fix-ci
 title: Fix CI
 description: Diagnose and fix a failing CI run by pulling the actual failure logs (gh run view --log-failed), reproducing the failure locally, fixing the root cause rather than the symptom, and verifying green before and after pushing. Use when a GitHub Actions run is red, a PR check is failing, or CI passes locally but fails remotely.
+summary: Fixes a failing CI run by pulling the real failure logs, reproducing locally, fixing the root cause and confirming a green rerun.
 ---
 
 Fix the failure CI actually reported, not the one you assume it hit. The log line that failed the job is evidence; everything else is guessing. Pull it first, reproduce it locally second, and only then change code.

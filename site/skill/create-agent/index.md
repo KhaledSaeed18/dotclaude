@@ -1,6 +1,7 @@
 ---
 name: create-agent
 description: Author a new subagent for this repository end to end by scaffolding it with pnpm new, curating its tool allowlist, setting model, color, and memory in frontmatter, then writing a focused system prompt and regenerating the registry. Use when creating, scaffolding, or reviewing an agent or subagent in this repo.
+summary: Walks through authoring a subagent for this registry with pnpm new, a curated tool list, a focused system prompt and validation.
 argument-hint: "(optional) the agent's purpose, proposed name, or category"
 ---
 

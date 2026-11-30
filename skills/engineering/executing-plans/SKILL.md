@@ -1,6 +1,7 @@
 ---
 name: executing-plans
 description: Execute a written implementation plan task by task, reviewing it critically first, following each step exactly, running every verification, and stopping to ask rather than guessing when blocked. Use when you have a plan document (such as one from the writing-plans skill) and need to implement it in this session.
+summary: Executes a written implementation plan task by task, running each verification and stopping to ask when blocked instead of guessing.
 ---
 
 Take a finished implementation plan and turn it into working code, one task at a time, without drifting from what the plan says. The plan has already done the thinking and the decomposition; your job is faithful execution plus the judgement to stop when something is genuinely wrong.

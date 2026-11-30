@@ -1,6 +1,7 @@
 ---
 name: dependency-upgrade
 description: "Upgrade dependencies without breaking the project: audit what is outdated and why it matters (security, EOL, features), read the changelogs and migration guides for each major, upgrade in ordered small batches with the test suite and typecheck run after each, apply codemods where they exist, handle lockfile and peer-dependency conflicts, and leave a record of what changed and what was deferred. Use when a security advisory lands, when a runtime or framework reaches end of life, when a dependabot queue has piled up, or when an upgrade attempt broke the build."
+summary: Upgrades outdated dependencies in small ordered batches, running tests after each step and recording what was changed or deferred.
 argument-hint: "(optional) the package(s) or the goal: security, a major version, everything)"
 ---
 

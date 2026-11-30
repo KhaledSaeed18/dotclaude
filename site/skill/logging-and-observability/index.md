@@ -1,6 +1,7 @@
 ---
 name: logging-and-observability
 description: "Instrument a service so production problems are diagnosable: structured JSON logs with consistent fields and levels, correlation ids across requests and jobs, the RED and USE metrics, distributed tracing with OpenTelemetry, health and readiness endpoints, alerts on symptoms with runbooks, and dashboards per service; with the setup for Node, Python, and Go and the cost and privacy rules that keep it sustainable. Use when a service goes to production, when an incident could not be traced, when logs are noisy or expensive, or when alerts fire without meaning."
+summary: Instruments a service with structured logs, correlation ids, RED and USE metrics, OpenTelemetry traces, health endpoints and symptom alerts.
 argument-hint: "(optional) the service, the stack, and the observability backend"
 ---
 

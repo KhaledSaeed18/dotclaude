@@ -1,6 +1,7 @@
 ---
 name: systematic-debugging
 description: Debug a bug, test failure, crash, or unexpected behaviour by finding the root cause before changing anything, instead of guessing at fixes. Works in any language or stack. Use when something is broken, a test is failing, behaviour is wrong, or a previous fix didn't hold.
+summary: Debugs failures by finding and naming the root cause first, testing one hypothesis at a time and proving the fix with a failing test.
 ---
 
 Find the root cause before you touch a line of code. A fix that targets a symptom you don't understand either fails or moves the bug somewhere else, and each blind attempt makes the next one harder to reason about. Investigation first is not the slow path; it is the fast one.

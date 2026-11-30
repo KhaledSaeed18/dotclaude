@@ -1,6 +1,7 @@
 ---
 name: create-skill
 description: Author a new skill for this repository end to end by choosing its category, writing trigger-friendly frontmatter, structuring the SKILL.md, splitting reference material into companion files, then regenerating the registry and README catalog. Use when creating, scaffolding, restructuring, or reviewing a skill in this repo.
+summary: Walks through authoring a skill for this registry with a category, trigger-friendly frontmatter, a lean SKILL.md and companion files.
 argument-hint: "(optional) the skill's purpose, proposed name, or category"
 ---
 

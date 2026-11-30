@@ -1,6 +1,7 @@
 ---
 name: error-handling-patterns
 description: "Design and review error handling in a codebase: which errors are expected results versus bugs, typed error hierarchies or result types, where to catch (boundaries) and where never to, preserving cause chains, mapping errors to HTTP and CLI exit codes, retries with backoff for the transient, timeouts everywhere, and the logging that makes a failure diagnosable; with idioms for TypeScript, Python, Go, and Rust. Use when adding error handling to new code, when a codebase has inconsistent or swallowed errors, or when a failure in production was impossible to trace."
+summary: Designs and reviews error handling, separating expected outcomes from bugs, catching at boundaries and preserving cause chains.
 argument-hint: "(optional) the module or the failure to design for"
 ---
 

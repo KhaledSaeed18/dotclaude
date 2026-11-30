@@ -226,7 +226,7 @@ function hookCommand(
 const PLUGINS: readonly PluginDef[] = [
   {
     name: "engineering",
-    version: "1.1.2",
+    version: "1.1.3",
     description:
       "Engineering workflow skills, review agents, and a /feature pipeline: orientation, planning, test-driven development, systematic debugging, refactoring, error handling, observability, containers, CI pipelines, dependency upgrades, migration planning, incident postmortems, code review, completion verification, and performance work.",
     category: "development",

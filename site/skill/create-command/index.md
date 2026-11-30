@@ -1,6 +1,7 @@
 ---
 name: create-command
 description: Author a new slash command for this repository end to end by scaffolding it with pnpm new, writing the frontmatter and argument handling, drafting the prompt body, then regenerating the registry. Use when creating, scaffolding, or reviewing a slash command in this repo.
+summary: Walks through authoring a slash command for this registry with pnpm new, argument handling, gated side effects and validation.
 argument-hint: "(optional) the command's purpose, proposed name, or category"
 ---
 

@@ -1,6 +1,7 @@
 ---
 name: incident-postmortem
 description: "Write a blameless incident postmortem from the timeline, logs, chat transcripts, and the fix: impact with numbers, a minute-by-minute timeline, root cause as a chain of contributing factors rather than a single culprit, what went well and what did not in detection and response, and action items with owners and dates that address the causes rather than the symptom. Use after an outage, a data incident, a security event, or a near miss, or when an existing postmortem reads as blame or as a fix list."
+summary: Writes a blameless incident postmortem with a numbers-based impact, a UTC timeline, contributing factors and owned action items.
 argument-hint: "(optional) incident id or title, and where the timeline, logs, and chat exports are"
 ---
 

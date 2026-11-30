@@ -1,6 +1,7 @@
 ---
 name: explain-codebase
 description: Onboard to an unfamiliar codebase by mapping its architecture, entry points, and data flow. Use when starting work in a new or unknown repository and you need a navigable mental model fast.
+summary: Maps an unfamiliar repository into an architecture overview with entry points, traced data flows and the first files worth reading.
 argument-hint: "(optional) a subsystem, feature, or question to focus on"
 ---
 

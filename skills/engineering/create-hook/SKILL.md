@@ -1,6 +1,7 @@
 ---
 name: create-hook
 description: Author a new Claude Code hook for this repository end to end by scaffolding it with pnpm new, writing the hook script and its settings.json wiring, documenting activation in HOOK.md, then regenerating the registry. Use when creating, scaffolding, or reviewing a hook in this repo.
+summary: Walks through authoring a Claude Code hook for this registry with pnpm new, a fail-safe script and documented settings.json activation.
 argument-hint: "(optional) the hook's purpose, the event it targets, or category"
 ---
 
