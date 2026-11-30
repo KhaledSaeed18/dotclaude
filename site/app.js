@@ -143,20 +143,21 @@ function navigate(overrides, { replace = false } = {}) {
 /**
  * Links from before the rebuild kept state in the hash. Send each to its
  * page or query so bookmarks and search results still land somewhere real.
+ * Only known shapes redirect: a hash must never choose an arbitrary target,
+ * or `#//host` becomes an open redirect to another site.
  */
+const LEGACY_ITEM_PATH = /^(?:skill|agent|command|hook)\/[a-z0-9-]+$/;
+
 function redirectLegacyHash() {
   if (!location.hash.startsWith("#/")) return false;
   const raw = location.hash.slice(2);
   const [path, query = ""] = raw.split("?");
-  if (path === "plugins" || path === "install") {
+  if (path === "plugins" || path === "install" || LEGACY_ITEM_PATH.test(path)) {
     location.replace(`/${path}/`);
     return true;
   }
-  if (path.includes("/")) {
-    location.replace(`/${path}/`);
-    return true;
-  }
-  location.replace(`${location.pathname}${query ? `?${query}` : ""}`);
+  const keepQuery = path === "" && query ? `?${query}` : "";
+  location.replace(`${location.pathname}${keepQuery}`);
   return true;
 }
 

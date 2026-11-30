@@ -182,6 +182,20 @@ test.describe("legacy hash links", () => {
     await ready(page);
     await expect(page.locator("#search")).toHaveValue("guard");
   });
+
+  test("hash links never redirect off the site", async ({ page, baseURL }) => {
+    const host = new URL(baseURL ?? "http://127.0.0.1:4173").host;
+    for (const hash of [
+      "#//evil.example",
+      "#/\\evil.example",
+      "#/https://evil.example",
+      "#/..//evil.example",
+    ]) {
+      await page.goto(`/${hash}`);
+      await page.waitForLoadState("load");
+      expect(new URL(page.url()).host).toBe(host);
+    }
+  });
 });
 
 test.describe("chrome", () => {
