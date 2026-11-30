@@ -1,6 +1,7 @@
 ---
 name: paper-critic
 description: "Use this agent to read one paper adversarially: it separates what the paper claims from what its evidence supports, finds methodological holes (weak baselines, unfair comparisons, leakage, missing variance, cherry-picked settings), checks whether the conclusions follow, and returns a critique the student can use to position their own work or to decide how much to trust the paper. Read-only. Use when a paper is central to the thesis, when its results look too good, or when preparing to argue against it in related work."
+summary: Critiques one paper adversarially, grading each claim against its evidence and flagging flaws, with advice on how to cite it.
 tools: Read, Grep, Glob, Bash
 model: inherit
 color: red

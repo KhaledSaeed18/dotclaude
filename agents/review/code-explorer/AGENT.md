@@ -1,6 +1,7 @@
 ---
 name: code-explorer
 description: "Use this agent before changing code you do not fully know: given a feature, bug, or question, it maps the relevant files, entry points, data flow, and the tests and configs that touch them, and returns a compact orientation report with file:line anchors instead of a dump. Read-only. Use when starting a feature or fix in an unfamiliar area, when a bug's location is unknown, or when you need to know what a change will touch before planning it."
+summary: Maps the files, entry points, data flow and tests behind a feature or bug into a compact report with file:line anchors.
 tools: Read, Grep, Glob, Bash
 model: inherit
 color: cyan

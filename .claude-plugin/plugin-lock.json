@@ -1,15 +1,15 @@
 {
   "deploy": {
-    "version": "1.1.1",
-    "hash": "4ab6c9690ddf9e231863aa08cb9655a98c57563f77e9b6f6e660bc1b59a3f8ae"
+    "version": "1.1.2",
+    "hash": "09fa2f68f473f8cd58f223f6a0ec3b9c7d0b8d70d193062c4a467add19e6a2a9"
   },
   "docs": {
-    "version": "1.1.1",
-    "hash": "93bce85df36a4b406884d33101f1b6b75d428060fc2a15b913169c01c68d6f3c"
+    "version": "1.1.2",
+    "hash": "e4e17c14d4633e0965e24f480859bd5fb003e07862c1430a2cdf2a19c26c224f"
   },
   "engineering": {
-    "version": "1.1.1",
-    "hash": "54480dfac8b0c4efbf8ea703753b279acb5c3ed1975a1525b711c85408d93887"
+    "version": "1.1.2",
+    "hash": "e5d3514cb065c38ea12158a36dc5ec9758de8130cbb313498a9eee1ebc05368a"
   },
   "format-on-edit": {
     "version": "1.1.0",
@@ -24,8 +24,8 @@
     "hash": "73f668b1eb9f97c7678a2c6555c5c4f097803df24294c4f6e3f20bed09f2546e"
   },
   "pr-toolkit": {
-    "version": "1.1.1",
-    "hash": "1d6ae6bea23048e84cfc607272bae98858fca9d67e7d5c107ee64af8c9a6fc01"
+    "version": "1.1.2",
+    "hash": "44c2bf1511c3709980d606c06dc5cdf1fa2e2c1bcf146f672ae34cc3a570fa16"
   },
   "precompact-saver": {
     "version": "1.1.0",
@@ -36,24 +36,24 @@
     "hash": "5ff3679364dbc3d6d0e64e2b18f99245deb327a3c4a780a59bf16d6dd26ce9dc"
   },
   "research": {
-    "version": "1.1.0",
-    "hash": "bb29d2ef840a7c7fa06ac695958ed48a54177cef189f0cde519677f101f08a23"
+    "version": "1.1.1",
+    "hash": "eb737f57e34a6e9356c559b281e6677c74e767ff4ab8bf448ad2a10fc2fe0b86"
   },
   "security": {
-    "version": "1.1.2",
-    "hash": "5f603e1668c1652b71ed329d1c880c9a9701c98b25ba490bddbdbb57ea22e1d1"
+    "version": "1.1.3",
+    "hash": "e78c9416116b5ac7b1e66141b49819eaef02ce12d07b80ca0a876b7908552948"
   },
   "security-hooks": {
     "version": "1.1.3",
     "hash": "8fad99559bc5d107f87c4f866d8b450c4ccd574388f18c8ff440dd3ea762e411"
   },
   "testing": {
-    "version": "1.1.1",
-    "hash": "428e780dfacbe71e0ec475da382d97fa55f992ded68ab0b325e924d1bb6e8633"
+    "version": "1.1.2",
+    "hash": "f5f3a15c5a8e9b41fd064782f7d4ba3789597cb742de35f8244d5ef8951bc117"
   },
   "thesis": {
-    "version": "1.1.1",
-    "hash": "53693afce700a5f38f39c49fa9f211a02717ce923baece536d53c9f1e40da593"
+    "version": "1.1.2",
+    "hash": "5e650176323b42073af4205b97f7fa3a4cad70ced0ef214930e988741030c13f"
   },
   "tool-call-logger": {
     "version": "1.1.0",
@@ -64,7 +64,7 @@
     "hash": "3a3392f4ae24aed47910a63c5f312a14f8aec01d527861b766b8ede05e3a39ba"
   },
   "writing": {
-    "version": "1.1.0",
-    "hash": "ebe5de83dd14361a15b57cbd8f2c5756f899d78f1b594e21ab84e4c58e607ba8"
+    "version": "1.1.1",
+    "hash": "52f23eb885110312e774d89b725dab9d2ed65f1aa3b692dd8881465729ec8481"
   }
 }

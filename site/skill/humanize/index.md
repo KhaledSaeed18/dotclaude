@@ -1,6 +1,7 @@
 ---
 name: humanize
 description: "Rewrite prose that reads as machine-generated so it reads as the writer, without changing what it says or adding any fact: removes not-X-but-Y contrasts, one-line closers, staged openers, forced triads, dash overuse, stacked hedges, inflated significance, stock AI vocabulary, decorative bold and headings, and chatbot residue. Works on READMEs, PR descriptions, docs, thesis chapters, and emails. Use when editing or reviewing any text before it reaches a human reader, or when a draft was produced with AI assistance."
+summary: Rewrites text that reads as machine-generated into plain prose without changing its meaning or adding facts.
 argument-hint: "the text to rewrite, or a file path; optionally a writing sample to match"
 ---
 

@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>deep-research: Agent for Claude Code | dotclaude</title>
-    <meta name="description" content="In-depth research agent for topics that need multi-source investigation with citations. Use when the user asks to research a topic thoroughly, synthesize..." />
+    <meta name="description" content="Investigates a topic across many sources and writes a cited markdown report with takeaways and open questions." />
     <link rel="canonical" href="https://dotclaude.khaledsaeed.tech/agent/deep-research/" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="author" content="Khaled Saeed" />
@@ -15,20 +15,20 @@
     <meta property="og:site_name" content="dotclaude" />
     <meta property="og:url" content="https://dotclaude.khaledsaeed.tech/agent/deep-research/" />
     <meta property="og:title" content="deep-research: Agent for Claude Code | dotclaude" />
-    <meta property="og:description" content="In-depth research agent for topics that need multi-source investigation with citations. Use when the user asks to research a topic thoroughly, synthesize..." />
+    <meta property="og:description" content="Investigates a topic across many sources and writes a cited markdown report with takeaways and open questions." />
     <meta property="og:image" content="https://dotclaude.khaledsaeed.tech/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="deep-research: Agent for Claude Code | dotclaude" />
-    <meta name="twitter:description" content="In-depth research agent for topics that need multi-source investigation with citations. Use when the user asks to research a topic thoroughly, synthesize..." />
+    <meta name="twitter:description" content="Investigates a topic across many sources and writes a cited markdown report with takeaways and open questions." />
     <meta name="twitter:image" content="https://dotclaude.khaledsaeed.tech/og-image.png" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/agent/deep-research/#code","url":"https://dotclaude.khaledsaeed.tech/agent/deep-research/","name":"deep-research","alternateName":"Deep Research","headline":"deep-research: a Claude Code agent","description":"In-depth research agent for topics that need multi-source investigation with citations. Use when the user asks to research a topic thoroughly, synthesize information from across the web, compare options, fact-check a claim against primary sources, or produce a sourced writeup or literature scan, for example \"compare Postgres vs SQLite for an offline-first app, with sources\".","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/agents/research/deep-research","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Agent","research","research"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Agents","item":"https://dotclaude.khaledsaeed.tech/agents/"},{"@type":"ListItem","position":3,"name":"Research","item":"https://dotclaude.khaledsaeed.tech/category/research/"},{"@type":"ListItem","position":4,"name":"deep-research","item":"https://dotclaude.khaledsaeed.tech/agent/deep-research/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/agent/deep-research/#code","url":"https://dotclaude.khaledsaeed.tech/agent/deep-research/","name":"deep-research","alternateName":"Deep Research","headline":"deep-research: a Claude Code agent","description":"Investigates a topic across many sources and writes a cited markdown report with takeaways and open questions.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/agents/research/deep-research","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Agent","research","research"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Agents","item":"https://dotclaude.khaledsaeed.tech/agents/"},{"@type":"ListItem","position":3,"name":"Research","item":"https://dotclaude.khaledsaeed.tech/category/research/"},{"@type":"ListItem","position":4,"name":"deep-research","item":"https://dotclaude.khaledsaeed.tech/agent/deep-research/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -58,7 +58,8 @@
             <p class="doc-kind"><span class="pill" data-type="agent"><span class="dot" aria-hidden="true"></span>Agent</span> <span>in <a href="/category/research/">research</a></span></p>
             <h1><code>deep-research</code></h1>
             
-            <p class="lede">In-depth research agent for topics that need multi-source investigation with citations. Use when the user asks to research a topic thoroughly, synthesize information from across the web, compare options, fact-check a claim against primary sources, or produce a sourced writeup or literature scan, for example &quot;compare Postgres vs SQLite for an offline-first app, with sources&quot;.</p>
+            <p class="lede">Investigates a topic across many sources and writes a cited markdown report with takeaways and open questions.</p>
+            <p class="doc-desc">In-depth research agent for topics that need multi-source investigation with citations. Use when the user asks to research a topic thoroughly, synthesize information from across the web, compare options, fact-check a claim against primary sources, or produce a sourced writeup or literature scan, for example &quot;compare Postgres vs SQLite for an offline-first app, with sources&quot;.</p>
             <dl class="doc-facts"><dt>Tools</dt><dd>WebSearch, WebFetch, Read, Write, Edit, Grep, Glob, TodoWrite</dd><dt>Model</dt><dd>opus</dd></dl>
           </header>
           <div class="doc-layout">
@@ -135,7 +136,7 @@ Numbered list, each with the title, URL, and a one-line note on what it provided
 
               </div>
               <p class="note">This is the agent as installed, rendered from <a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/agents/research/deep-research" rel="noopener">its source on GitHub</a>. <a href="index.md">Read it as Markdown</a>.</p>
-              <h2 id="related">More in research</h2><ul class="doc-list"><li data-type="skill"><span class="dot" aria-hidden="true"></span><a href="https://dotclaude.khaledsaeed.tech/skill/business-name-check/">business-name-check</a><span class="desc">Vet a candidate business or brand name across domains, social handles, commerce and listing platforms, company registers, and existing businesses, then...</span></li><li data-type="skill"><span class="dot" aria-hidden="true"></span><a href="https://dotclaude.khaledsaeed.tech/skill/project-name-check/">project-name-check</a><span class="desc">Vet a candidate name for a software project across package registries, domains, app stores, code hosts, and existing projects, then report which candidate...</span></li></ul>
+              <h2 id="related">More in research</h2><ul class="doc-list"><li data-type="skill"><span class="dot" aria-hidden="true"></span><a href="https://dotclaude.khaledsaeed.tech/skill/business-name-check/">business-name-check</a><span class="desc">Checks candidate business or brand names across domains, social handles, company registers and existing businesses.</span></li><li data-type="skill"><span class="dot" aria-hidden="true"></span><a href="https://dotclaude.khaledsaeed.tech/skill/project-name-check/">project-name-check</a><span class="desc">Checks candidate project names against package registries, domains, app stores and code hosts and reports which is free.</span></li></ul>
               <nav class="pager" aria-label="More agents">
                 <a rel="prev" href="https://dotclaude.khaledsaeed.tech/agent/performance-engineer/"><small>Previous agent</small><code>performance-engineer</code></a>
                 <a rel="next" href="https://dotclaude.khaledsaeed.tech/agent/code-explorer/"><small>Next agent</small><code>code-explorer</code></a>

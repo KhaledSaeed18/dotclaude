@@ -1,6 +1,7 @@
 ---
 name: performance-engineer
 description: Use this agent when you need a performance problem investigated, measured, and resolved end-to-end. Profiles the running system, finds the real bottleneck with numbers, runs load tests, recommends targeted changes, and verifies the gain. Use for slow API responses, high CPU or memory, query latency, build-time regressions, or preparing for more load. The performance-optimization skill gives the method; this agent runs the full cycle.
+summary: Profiles a slow system, finds the real bottleneck with measurements, and checks each fix against before and after numbers.
 tools: Read, Grep, Glob, Bash
 model: inherit
 color: orange

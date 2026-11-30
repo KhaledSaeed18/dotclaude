@@ -1,6 +1,7 @@
 ---
 name: security-auditor
 description: Use this agent when you need a comprehensive security audit of a codebase, module, API surface, or pull request. Covers OWASP Top 10:2025, auth logic, secret handling, input validation, dependency vulnerabilities, and supply-chain risk, reporting findings and remediation steps without modifying code. Use before a production release, after adding auth or payment flows, when onboarding a dependency, or when a review is required before merge.
+summary: Audits a codebase or pull request for OWASP Top 10 issues, auth flaws and leaked secrets, reporting fixes without editing code.
 tools: Read, Grep, Glob, Bash
 model: inherit
 color: red

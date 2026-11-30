@@ -226,7 +226,7 @@ function hookCommand(
 const PLUGINS: readonly PluginDef[] = [
   {
     name: "engineering",
-    version: "1.1.1",
+    version: "1.1.2",
     description:
       "Engineering workflow skills, review agents, and a /feature pipeline: orientation, planning, test-driven development, systematic debugging, refactoring, error handling, observability, containers, CI pipelines, dependency upgrades, migration planning, incident postmortems, code review, completion verification, and performance work.",
     category: "development",
@@ -242,7 +242,7 @@ const PLUGINS: readonly PluginDef[] = [
   },
   {
     name: "deploy",
-    version: "1.1.1",
+    version: "1.1.2",
     description:
       "Ship a Next.js app or an Express and Prisma API to a VPS under Coolify, end to end: runtime-only images with health probes and fast shutdown, one GitHub Actions pipeline from pull request to production through GHCR, the Coolify application and API token, a host ops toolkit with alerting health checks and verified backups, server-side deploy verification, a zero-downtime domain cutover, and a read-only deployment reviewer.",
     category: "operations",
@@ -253,7 +253,7 @@ const PLUGINS: readonly PluginDef[] = [
   },
   {
     name: "docs",
-    version: "1.1.1",
+    version: "1.1.2",
     description:
       "Documentation that stays true to the code: architecture decision records with an /adr command, READMEs verified against the repository, developer guides in the four documentation types, and OpenAPI specifications kept in sync in CI.",
     category: "documentation",
@@ -263,7 +263,7 @@ const PLUGINS: readonly PluginDef[] = [
   },
   {
     name: "pr-toolkit",
-    version: "1.1.1",
+    version: "1.1.2",
     description:
       "Pull-request review as a set of specialists: a read-only code explorer, a behaviour-preserving simplifier, hunters for silent failures and test gaps, a type-design reviewer, and a /review-pr command that runs them in parallel and merges one ranked review.",
     category: "development",
@@ -273,7 +273,7 @@ const PLUGINS: readonly PluginDef[] = [
   },
   {
     name: "security",
-    version: "1.1.2",
+    version: "1.1.3",
     description:
       "Security review toolkit: OWASP-aligned code review, dependency and secret auditing skills, a security-auditor agent, and a full-codebase /security-audit command.",
     category: "security",
@@ -326,7 +326,7 @@ const PLUGINS: readonly PluginDef[] = [
   },
   {
     name: "testing",
-    version: "1.1.1",
+    version: "1.1.2",
     description:
       "Testing toolkit: browser-based end-to-end verification with Playwright and a /write-tests command that generates a suite matching project conventions.",
     category: "testing",
@@ -336,7 +336,7 @@ const PLUGINS: readonly PluginDef[] = [
   },
   {
     name: "research",
-    version: "1.1.0",
+    version: "1.1.1",
     description:
       "Investigation toolkit: a deep-research subagent for multi-source work with citations, plus name-clearing skills for software projects (registries, app stores) and for businesses (social handles, storefronts, company registers).",
     category: "research",
@@ -346,7 +346,7 @@ const PLUGINS: readonly PluginDef[] = [
   },
   {
     name: "thesis",
-    version: "1.1.1",
+    version: "1.1.2",
     description:
       "The research lifecycle for a master's thesis or paper: research question and proposal, multi-source literature search, structured paper notes, a verified BibTeX bibliography, citation verification with a hook that catches invented keys as they are written, argument-first literature synthesis, research design and design science, statistics planning and reporting, PRISMA systematic reviews, citation-graph expansion, reproducible experiments and benchmark reporting, section-by-section academic writing, LaTeX and Word toolchains, publication figures, an examiner-style reviewer and a paper critic, proofreading, supervisor updates, a research log, and progress tracking.",
     category: "research",
@@ -366,7 +366,7 @@ const PLUGINS: readonly PluginDef[] = [
   },
   {
     name: "writing",
-    version: "1.1.0",
+    version: "1.1.1",
     description:
       "Prose for a human reader: strip machine-writing tells from any text, draft emails that get answered, and outline talks and defences slide by slide.",
     category: "writing",

@@ -1,6 +1,7 @@
 ---
 name: project-name-check
 description: Vet a candidate name for a software project across package registries, domains, app stores, code hosts, and existing projects, then report which candidate is actually free. Use when picking or clearing a name for a package, library, app, CLI, extension, or repository. For a company or brand name, use business-name-check instead.
+summary: Checks candidate project names against package registries, domains, app stores and code hosts and reports which is free.
 argument-hint: "(optional) the candidate name(s), and what the project is"
 ---
 

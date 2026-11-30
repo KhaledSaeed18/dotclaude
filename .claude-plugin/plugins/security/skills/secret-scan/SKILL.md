@@ -1,6 +1,7 @@
 ---
 name: secret-scan
 description: Scan code or a diff for hardcoded secrets (API keys, tokens, passwords, private keys, and other exposed credentials) before they get committed or shipped. Use before committing, during review, or when auditing a repository.
+summary: Scans code or a diff for hardcoded API keys, tokens, passwords and private keys, and says how to remediate them.
 argument-hint: "(optional) a path, or 'diff' / 'staged' / 'history' to scope the scan"
 ---
 

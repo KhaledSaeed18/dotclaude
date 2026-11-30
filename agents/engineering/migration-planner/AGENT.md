@@ -1,6 +1,7 @@
 ---
 name: migration-planner
 description: "Use this agent to plan a large, risky change as a sequence of small reversible steps: a framework or runtime major upgrade, a database or storage migration, a monolith split, an API version change, or replacing a core library. It maps the blast radius from the codebase, orders the steps by dependency and risk, defines the reversibility and verification of each, identifies the point of no return, and returns a plan the writing-plans skill can expand. Read-only. Use before starting any change that cannot be done in one pull request or cannot be undone with a revert."
+summary: Plans a risky change such as a major upgrade or storage migration as ordered, reversible steps with verification for each.
 tools: Read, Grep, Glob, Bash
 model: inherit
 color: orange

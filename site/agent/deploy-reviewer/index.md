@@ -1,6 +1,7 @@
 ---
 name: deploy-reviewer
 description: Use this agent to review a repository's deployment setup read-only. Use when a Dockerfile, pipeline, health probe or Coolify configuration needs a second pair of eyes before it ships.
+summary: Reviews a repository's Dockerfile, pipeline, health probe and Coolify setup read-only and reports blockers before release.
 tools: Read, Grep, Glob, Bash
 model: inherit
 color: orange

@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>accessibility-audit: Skill for Claude Code | dotclaude</title>
-    <meta name="description" content="Audit UI code or a running page against WCAG 2.2 AA, covering semantics, keyboard access, focus, labels, contrast, ARIA misuse, and motion, using axe-core..." />
+    <meta name="description" content="Audits UI code or a running page against WCAG 2.2 AA and ranks findings by user impact." />
     <link rel="canonical" href="https://dotclaude.khaledsaeed.tech/skill/accessibility-audit/" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="author" content="Khaled Saeed" />
@@ -15,20 +15,20 @@
     <meta property="og:site_name" content="dotclaude" />
     <meta property="og:url" content="https://dotclaude.khaledsaeed.tech/skill/accessibility-audit/" />
     <meta property="og:title" content="accessibility-audit: Skill for Claude Code | dotclaude" />
-    <meta property="og:description" content="Audit UI code or a running page against WCAG 2.2 AA, covering semantics, keyboard access, focus, labels, contrast, ARIA misuse, and motion, using axe-core..." />
+    <meta property="og:description" content="Audits UI code or a running page against WCAG 2.2 AA and ranks findings by user impact." />
     <meta property="og:image" content="https://dotclaude.khaledsaeed.tech/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="accessibility-audit: Skill for Claude Code | dotclaude" />
-    <meta name="twitter:description" content="Audit UI code or a running page against WCAG 2.2 AA, covering semantics, keyboard access, focus, labels, contrast, ARIA misuse, and motion, using axe-core..." />
+    <meta name="twitter:description" content="Audits UI code or a running page against WCAG 2.2 AA and ranks findings by user impact." />
     <meta name="twitter:image" content="https://dotclaude.khaledsaeed.tech/og-image.png" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/accessibility-audit/#code","url":"https://dotclaude.khaledsaeed.tech/skill/accessibility-audit/","name":"accessibility-audit","alternateName":"Accessibility Audit","headline":"accessibility-audit: a Claude Code skill","description":"Audit UI code or a running page against WCAG 2.2 AA, covering semantics, keyboard access, focus, labels, contrast, ARIA misuse, and motion, using axe-core in a real browser when available and code review when not, with findings ranked by user impact. Use when building or reviewing UI components, before shipping user-facing pages, or when accessibility compliance is required.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/testing/accessibility-audit","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","testing","testing"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/skills/"},{"@type":"ListItem","position":3,"name":"Testing","item":"https://dotclaude.khaledsaeed.tech/category/testing/"},{"@type":"ListItem","position":4,"name":"accessibility-audit","item":"https://dotclaude.khaledsaeed.tech/skill/accessibility-audit/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/accessibility-audit/#code","url":"https://dotclaude.khaledsaeed.tech/skill/accessibility-audit/","name":"accessibility-audit","alternateName":"Accessibility Audit","headline":"accessibility-audit: a Claude Code skill","description":"Audits UI code or a running page against WCAG 2.2 AA and ranks findings by user impact.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/testing/accessibility-audit","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","testing","testing"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/skills/"},{"@type":"ListItem","position":3,"name":"Testing","item":"https://dotclaude.khaledsaeed.tech/category/testing/"},{"@type":"ListItem","position":4,"name":"accessibility-audit","item":"https://dotclaude.khaledsaeed.tech/skill/accessibility-audit/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -58,7 +58,8 @@
             <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/category/testing/">testing</a></span></p>
             <h1><code>accessibility-audit</code></h1>
             
-            <p class="lede">Audit UI code or a running page against WCAG 2.2 AA, covering semantics, keyboard access, focus, labels, contrast, ARIA misuse, and motion, using axe-core in a real browser when available and code review when not, with findings ranked by user impact. Use when building or reviewing UI components, before shipping user-facing pages, or when accessibility compliance is required.</p>
+            <p class="lede">Audits UI code or a running page against WCAG 2.2 AA and ranks findings by user impact.</p>
+            <p class="doc-desc">Audit UI code or a running page against WCAG 2.2 AA, covering semantics, keyboard access, focus, labels, contrast, ARIA misuse, and motion, using axe-core in a real browser when available and code review when not, with findings ranked by user impact. Use when building or reviewing UI components, before shipping user-facing pages, or when accessibility compliance is required.</p>
             
           </header>
           <div class="doc-layout">
@@ -131,7 +132,7 @@ const results = await page.evaluate(() =&gt; axe.run());
 
               </div>
               <p class="note">This is the skill as installed, rendered from <a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/testing/accessibility-audit" rel="noopener">its source on GitHub</a>. <a href="index.md">Read it as Markdown</a>.</p>
-              <h2 id="related">More in testing</h2><ul class="doc-list"><li data-type="skill"><span class="dot" aria-hidden="true"></span><a href="https://dotclaude.khaledsaeed.tech/skill/webapp-testing/">webapp-testing</a><span class="desc">Verify a web application works in a real browser with Playwright, covering navigation, form submission, interactions, console errors, screenshots, and...</span></li><li data-type="command"><span class="dot" aria-hidden="true"></span><a href="https://dotclaude.khaledsaeed.tech/command/write-tests/">write-tests</a><span class="desc">Generates a focused test suite for a source file that follows the project's existing runner and conventions.</span></li></ul>
+              <h2 id="related">More in testing</h2><ul class="doc-list"><li data-type="skill"><span class="dot" aria-hidden="true"></span><a href="https://dotclaude.khaledsaeed.tech/skill/webapp-testing/">webapp-testing</a><span class="desc">Verifies a web app in a real browser with Playwright, covering navigation, forms, console errors and screenshots.</span></li><li data-type="command"><span class="dot" aria-hidden="true"></span><a href="https://dotclaude.khaledsaeed.tech/command/write-tests/">write-tests</a><span class="desc">Generates a focused test suite for a source file that follows the project's existing runner and conventions.</span></li></ul>
               <nav class="pager" aria-label="More skills">
                 <a rel="prev" href="https://dotclaude.khaledsaeed.tech/skill/secret-scan/"><small>Previous skill</small><code>secret-scan</code></a>
                 <a rel="next" href="https://dotclaude.khaledsaeed.tech/skill/webapp-testing/"><small>Next skill</small><code>webapp-testing</code></a>

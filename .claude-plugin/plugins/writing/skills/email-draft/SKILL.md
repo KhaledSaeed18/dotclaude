@@ -1,6 +1,7 @@
 ---
 name: email-draft
 description: "Draft an email or message that gets the reply it needs: purpose in the first line, the ask made explicit with a date, context kept to what the reader needs, one request per message, a subject line that says the content, and a register matched to the relationship (supervisor, colleague, maintainer, support, recruiter). Never sends. Use when writing to a supervisor, a maintainer, a reviewer, a vendor, or a team, when a message is not getting answered, or when a difficult message needs the right tone."
+summary: Drafts an email with the purpose up front, a clear ask and a fitting register, without sending it.
 argument-hint: "who it is to, what you need from them, and the relevant facts; optionally a previous message to reply to"
 ---
 

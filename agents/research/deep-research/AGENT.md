@@ -1,6 +1,7 @@
 ---
 name: deep-research
 description: In-depth research agent for topics that need multi-source investigation with citations. Use when the user asks to research a topic thoroughly, synthesize information from across the web, compare options, fact-check a claim against primary sources, or produce a sourced writeup or literature scan, for example "compare Postgres vs SQLite for an offline-first app, with sources".
+summary: Investigates a topic across many sources and writes a cited markdown report with takeaways and open questions.
 tools: WebSearch, WebFetch, Read, Write, Edit, Grep, Glob, TodoWrite
 model: opus
 color: cyan

@@ -1,6 +1,7 @@
 ---
 name: docs-writer
 description: Use this agent when you need documentation written or updated from the code itself, such as READMEs, API references, guides, architecture overviews, or upgrade notes. Reads the implementation before writing so the docs match what the code does, and flags doc-vs-code contradictions instead of papering over them. Use after a feature lands without docs, when a README has drifted, or when a public API changes.
+summary: Writes or updates READMEs, API references and guides from the code itself and flags where existing docs contradict it.
 tools: Read, Grep, Glob, Bash, Write, Edit
 model: inherit
 color: blue

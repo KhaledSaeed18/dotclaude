@@ -1,6 +1,7 @@
 ---
 name: code-simplifier
 description: "Use this agent after a feature or fix works and before it is reviewed: it reduces the change to its simplest correct form by removing duplication, dead branches, needless abstraction, over-general parameters, and comments that restate code, while keeping behaviour and tests identical. Edits the working tree and reports each simplification with its reason. Use when a diff has grown during implementation, when a reviewer says it is more complex than it needs to be, or as the last step of executing a plan."
+summary: Simplifies a working change by removing duplication, dead branches and needless abstraction while keeping behaviour identical.
 tools: Read, Edit, Write, Grep, Glob, Bash
 model: inherit
 color: green

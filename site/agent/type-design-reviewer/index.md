@@ -1,6 +1,7 @@
 ---
 name: type-design-reviewer
 description: "Use this agent to review the types, interfaces, schemas, and data shapes a change introduces or modifies: whether invalid states are representable, whether nullability and optionality reflect reality, whether unions and enums are exhaustive and closed, whether boundary types (API bodies, DB rows, events) are validated rather than asserted, and whether names say what the values mean. Read-only, TypeScript-first with Python, Go, and Rust guidance. Use when a change adds or alters types, when a bug came from a value that should have been impossible, or when a module's types have grown by accretion."
+summary: Reviews the types and schemas a change introduces for representable illegal states, loose nullability and unvalidated boundaries.
 tools: Read, Grep, Glob, Bash
 model: inherit
 color: purple

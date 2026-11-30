@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>project-name-check: Skill for Claude Code | dotclaude</title>
-    <meta name="description" content="Vet a candidate name for a software project across package registries, domains, app stores, code hosts, and existing projects, then report which candidate..." />
+    <meta name="description" content="Checks candidate project names against package registries, domains, app stores and code hosts and reports which is free." />
     <link rel="canonical" href="https://dotclaude.khaledsaeed.tech/skill/project-name-check/" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="author" content="Khaled Saeed" />
@@ -15,20 +15,20 @@
     <meta property="og:site_name" content="dotclaude" />
     <meta property="og:url" content="https://dotclaude.khaledsaeed.tech/skill/project-name-check/" />
     <meta property="og:title" content="project-name-check: Skill for Claude Code | dotclaude" />
-    <meta property="og:description" content="Vet a candidate name for a software project across package registries, domains, app stores, code hosts, and existing projects, then report which candidate..." />
+    <meta property="og:description" content="Checks candidate project names against package registries, domains, app stores and code hosts and reports which is free." />
     <meta property="og:image" content="https://dotclaude.khaledsaeed.tech/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="project-name-check: Skill for Claude Code | dotclaude" />
-    <meta name="twitter:description" content="Vet a candidate name for a software project across package registries, domains, app stores, code hosts, and existing projects, then report which candidate..." />
+    <meta name="twitter:description" content="Checks candidate project names against package registries, domains, app stores and code hosts and reports which is free." />
     <meta name="twitter:image" content="https://dotclaude.khaledsaeed.tech/og-image.png" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/project-name-check/#code","url":"https://dotclaude.khaledsaeed.tech/skill/project-name-check/","name":"project-name-check","alternateName":"Project Name Check","headline":"project-name-check: a Claude Code skill","description":"Vet a candidate name for a software project across package registries, domains, app stores, code hosts, and existing projects, then report which candidate is actually free. Use when picking or clearing a name for a package, library, app, CLI, extension, or repository. For a company or brand name, use business-name-check instead.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/research/project-name-check","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","research","research"],"hasPart":[{"@type":"CreativeWork","name":"docs/surfaces.md"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/skills/"},{"@type":"ListItem","position":3,"name":"Research","item":"https://dotclaude.khaledsaeed.tech/category/research/"},{"@type":"ListItem","position":4,"name":"project-name-check","item":"https://dotclaude.khaledsaeed.tech/skill/project-name-check/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/project-name-check/#code","url":"https://dotclaude.khaledsaeed.tech/skill/project-name-check/","name":"project-name-check","alternateName":"Project Name Check","headline":"project-name-check: a Claude Code skill","description":"Checks candidate project names against package registries, domains, app stores and code hosts and reports which is free.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/research/project-name-check","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","research","research"],"hasPart":[{"@type":"CreativeWork","name":"docs/surfaces.md"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/skills/"},{"@type":"ListItem","position":3,"name":"Research","item":"https://dotclaude.khaledsaeed.tech/category/research/"},{"@type":"ListItem","position":4,"name":"project-name-check","item":"https://dotclaude.khaledsaeed.tech/skill/project-name-check/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -58,7 +58,8 @@
             <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/category/research/">research</a></span></p>
             <h1><code>project-name-check</code></h1>
             
-            <p class="lede">Vet a candidate name for a software project across package registries, domains, app stores, code hosts, and existing projects, then report which candidate is actually free. Use when picking or clearing a name for a package, library, app, CLI, extension, or repository. For a company or brand name, use business-name-check instead.</p>
+            <p class="lede">Checks candidate project names against package registries, domains, app stores and code hosts and reports which is free.</p>
+            <p class="doc-desc">Vet a candidate name for a software project across package registries, domains, app stores, code hosts, and existing projects, then report which candidate is actually free. Use when picking or clearing a name for a package, library, app, CLI, extension, or repository. For a company or brand name, use business-name-check instead.</p>
             <dl class="doc-facts"><dt>Arguments</dt><dd>(optional) the candidate name(s), and what the project is</dd></dl>
           </header>
           <div class="doc-layout">
@@ -159,7 +160,7 @@ domain and the org handle), and what can wait.
 
               </div>
               <p class="note">This is the skill as installed, rendered from <a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/research/project-name-check" rel="noopener">its source on GitHub</a>. <a href="index.md">Read it as Markdown</a>.</p>
-              <h2 id="related">More in research</h2><ul class="doc-list"><li data-type="skill"><span class="dot" aria-hidden="true"></span><a href="https://dotclaude.khaledsaeed.tech/skill/business-name-check/">business-name-check</a><span class="desc">Vet a candidate business or brand name across domains, social handles, commerce and listing platforms, company registers, and existing businesses, then...</span></li><li data-type="agent"><span class="dot" aria-hidden="true"></span><a href="https://dotclaude.khaledsaeed.tech/agent/deep-research/">deep-research</a><span class="desc">In-depth research agent for topics that need multi-source investigation with citations. Use when the user asks to research a topic thoroughly, synthesize...</span></li></ul>
+              <h2 id="related">More in research</h2><ul class="doc-list"><li data-type="skill"><span class="dot" aria-hidden="true"></span><a href="https://dotclaude.khaledsaeed.tech/skill/business-name-check/">business-name-check</a><span class="desc">Checks candidate business or brand names across domains, social handles, company registers and existing businesses.</span></li><li data-type="agent"><span class="dot" aria-hidden="true"></span><a href="https://dotclaude.khaledsaeed.tech/agent/deep-research/">deep-research</a><span class="desc">Investigates a topic across many sources and writes a cited markdown report with takeaways and open questions.</span></li></ul>
               <nav class="pager" aria-label="More skills">
                 <a rel="prev" href="https://dotclaude.khaledsaeed.tech/skill/business-name-check/"><small>Previous skill</small><code>business-name-check</code></a>
                 <a rel="next" href="https://dotclaude.khaledsaeed.tech/skill/dependency-audit/"><small>Next skill</small><code>dependency-audit</code></a>

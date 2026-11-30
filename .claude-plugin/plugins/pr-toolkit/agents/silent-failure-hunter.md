@@ -1,6 +1,7 @@
 ---
 name: silent-failure-hunter
 description: "Use this agent to find the places where a change can fail without anyone noticing: swallowed exceptions, empty catch blocks, ignored return values and promise results, error paths that log and continue, fallbacks that hide the real failure, and success responses sent on error. Read-only; reports each with file:line, the scenario that triggers it, and the fix. Use during code review, before shipping error-handling code, or when a bug report says something failed with no error."
+summary: Finds swallowed errors, ignored results and misleading fallbacks in a change, each with file:line and a fix.
 tools: Read, Grep, Glob, Bash
 model: inherit
 color: red

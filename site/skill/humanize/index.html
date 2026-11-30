@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>humanize: Skill for Claude Code | dotclaude</title>
-    <meta name="description" content="Rewrite prose that reads as machine-generated so it reads as the writer, without changing what it says or adding any fact: removes not-X-but-Y contrasts..." />
+    <meta name="description" content="Rewrites text that reads as machine-generated into plain prose without changing its meaning or adding facts." />
     <link rel="canonical" href="https://dotclaude.khaledsaeed.tech/skill/humanize/" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="author" content="Khaled Saeed" />
@@ -15,20 +15,20 @@
     <meta property="og:site_name" content="dotclaude" />
     <meta property="og:url" content="https://dotclaude.khaledsaeed.tech/skill/humanize/" />
     <meta property="og:title" content="humanize: Skill for Claude Code | dotclaude" />
-    <meta property="og:description" content="Rewrite prose that reads as machine-generated so it reads as the writer, without changing what it says or adding any fact: removes not-X-but-Y contrasts..." />
+    <meta property="og:description" content="Rewrites text that reads as machine-generated into plain prose without changing its meaning or adding facts." />
     <meta property="og:image" content="https://dotclaude.khaledsaeed.tech/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="humanize: Skill for Claude Code | dotclaude" />
-    <meta name="twitter:description" content="Rewrite prose that reads as machine-generated so it reads as the writer, without changing what it says or adding any fact: removes not-X-but-Y contrasts..." />
+    <meta name="twitter:description" content="Rewrites text that reads as machine-generated into plain prose without changing its meaning or adding facts." />
     <meta name="twitter:image" content="https://dotclaude.khaledsaeed.tech/og-image.png" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <link rel="alternate" type="text/markdown" href="index.md" title="Markdown" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/humanize/#code","url":"https://dotclaude.khaledsaeed.tech/skill/humanize/","name":"humanize","alternateName":"Humanize","headline":"humanize: a Claude Code skill","description":"Rewrite prose that reads as machine-generated so it reads as the writer, without changing what it says or adding any fact: removes not-X-but-Y contrasts, one-line closers, staged openers, forced triads, dash overuse, stacked hedges, inflated significance, stock AI vocabulary, decorative bold and headings, and chatbot residue. Works on READMEs, PR descriptions, docs, thesis chapters, and emails. Use when editing or reviewing any text before it reaches a human reader, or when a draft was produced with AI assistance.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/writing/humanize","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","writing","thesis","writing"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/skills/"},{"@type":"ListItem","position":3,"name":"Writing","item":"https://dotclaude.khaledsaeed.tech/category/writing/"},{"@type":"ListItem","position":4,"name":"humanize","item":"https://dotclaude.khaledsaeed.tech/skill/humanize/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://dotclaude.khaledsaeed.tech/skill/humanize/#code","url":"https://dotclaude.khaledsaeed.tech/skill/humanize/","name":"humanize","alternateName":"Humanize","headline":"humanize: a Claude Code skill","description":"Rewrites text that reads as machine-generated into plain prose without changing its meaning or adding facts.","codeRepository":"https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/writing/humanize","programmingLanguage":"Markdown","runtimePlatform":"Claude Code","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"keywords":["Claude Code","Skill","writing","thesis","writing"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://dotclaude.khaledsaeed.tech/skills/"},{"@type":"ListItem","position":3,"name":"Writing","item":"https://dotclaude.khaledsaeed.tech/category/writing/"},{"@type":"ListItem","position":4,"name":"humanize","item":"https://dotclaude.khaledsaeed.tech/skill/humanize/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
   </head>
@@ -58,7 +58,8 @@
             <p class="doc-kind"><span class="pill" data-type="skill"><span class="dot" aria-hidden="true"></span>Skill</span> <span>in <a href="/category/writing/">writing</a></span></p>
             <h1><code>humanize</code></h1>
             
-            <p class="lede">Rewrite prose that reads as machine-generated so it reads as the writer, without changing what it says or adding any fact: removes not-X-but-Y contrasts, one-line closers, staged openers, forced triads, dash overuse, stacked hedges, inflated significance, stock AI vocabulary, decorative bold and headings, and chatbot residue. Works on READMEs, PR descriptions, docs, thesis chapters, and emails. Use when editing or reviewing any text before it reaches a human reader, or when a draft was produced with AI assistance.</p>
+            <p class="lede">Rewrites text that reads as machine-generated into plain prose without changing its meaning or adding facts.</p>
+            <p class="doc-desc">Rewrite prose that reads as machine-generated so it reads as the writer, without changing what it says or adding any fact: removes not-X-but-Y contrasts, one-line closers, staged openers, forced triads, dash overuse, stacked hedges, inflated significance, stock AI vocabulary, decorative bold and headings, and chatbot residue. Works on READMEs, PR descriptions, docs, thesis chapters, and emails. Use when editing or reviewing any text before it reaches a human reader, or when a draft was produced with AI assistance.</p>
             <dl class="doc-facts"><dt>Arguments</dt><dd>the text to rewrite, or a file path; optionally a writing sample to match</dd></dl>
           </header>
           <div class="doc-layout">
@@ -131,7 +132,7 @@
 
               </div>
               <p class="note">This is the skill as installed, rendered from <a href="https://github.com/KhaledSaeed18/dotclaude/tree/main/skills/writing/humanize" rel="noopener">its source on GitHub</a>. <a href="index.md">Read it as Markdown</a>.</p>
-              <h2 id="related">More in writing</h2><ul class="doc-list"><li data-type="skill"><span class="dot" aria-hidden="true"></span><a href="https://dotclaude.khaledsaeed.tech/skill/email-draft/">email-draft</a><span class="desc">Draft an email or message that gets the reply it needs: purpose in the first line, the ask made explicit with a date, context kept to what the reader...</span></li><li data-type="skill"><span class="dot" aria-hidden="true"></span><a href="https://dotclaude.khaledsaeed.tech/skill/presentation-outline/">presentation-outline</a><span class="desc">Structure a talk, thesis defence, or project presentation as a slide-by-slide outline with one message per slide, an opening that states the point...</span></li></ul>
+              <h2 id="related">More in writing</h2><ul class="doc-list"><li data-type="skill"><span class="dot" aria-hidden="true"></span><a href="https://dotclaude.khaledsaeed.tech/skill/email-draft/">email-draft</a><span class="desc">Drafts an email with the purpose up front, a clear ask and a fitting register, without sending it.</span></li><li data-type="skill"><span class="dot" aria-hidden="true"></span><a href="https://dotclaude.khaledsaeed.tech/skill/presentation-outline/">presentation-outline</a><span class="desc">Outlines a talk or defence slide by slide with one message per slide, timing, anticipated questions and speaker notes.</span></li></ul>
               <nav class="pager" aria-label="More skills">
                 <a rel="prev" href="https://dotclaude.khaledsaeed.tech/skill/email-draft/"><small>Previous skill</small><code>email-draft</code></a>
                 <a rel="next" href="https://dotclaude.khaledsaeed.tech/skill/presentation-outline/"><small>Next skill</small><code>presentation-outline</code></a>

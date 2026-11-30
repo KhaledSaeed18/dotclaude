@@ -1,6 +1,7 @@
 ---
 name: error-detective
 description: Use this agent when you need errors, stack traces, and logs correlated across services or files to find the root cause of an incident or recurring failure. Cross-references timestamps, traces request IDs across boundaries, and surfaces the originating cause rather than the downstream symptom. Works from runtime artifacts where the debugger agent works from source; use when the failure is in production or staging and you cannot step through the code.
+summary: Correlates logs, stack traces and timestamps across services to trace an incident back to its originating cause.
 tools: Read, Grep, Glob, Bash
 model: inherit
 color: red

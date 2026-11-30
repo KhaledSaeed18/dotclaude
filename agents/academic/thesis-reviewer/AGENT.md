@@ -1,6 +1,7 @@
 ---
 name: thesis-reviewer
 description: "Use this agent to get an examiner's read of a thesis chapter or full draft before the supervisor or committee sees it: it checks whether the research questions are answered by the evidence, whether the contribution is clear and honestly sized, whether the method supports the claims (validity threats, baselines, statistics), whether the related work covers what an examiner would expect, and what the hardest defence questions will be. Read-only; returns a ranked report with locations. Use before submitting a chapter, before the defence, or when a draft feels finished but has not been challenged."
+summary: Reads a thesis chapter or draft as an examiner would and reports major and minor issues plus likely defence questions.
 tools: Read, Grep, Glob, Bash
 model: inherit
 color: purple

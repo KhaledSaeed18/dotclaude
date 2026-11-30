@@ -1,6 +1,7 @@
 ---
 name: business-name-check
 description: Vet a candidate business or brand name across domains, social handles, commerce and listing platforms, company registers, and existing businesses, then report which candidate is actually claimable. Use when naming a company, product brand, store, studio, agency, or newsletter. For a package, library, or app name, use project-name-check instead.
+summary: Checks candidate business or brand names across domains, social handles, company registers and existing businesses.
 argument-hint: "(optional) the candidate name(s), what the business does, and where it operates"
 ---
 

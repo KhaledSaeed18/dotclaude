@@ -1,6 +1,7 @@
 ---
 name: test-gap-analyzer
 description: "Use this agent to find what a change does that no test checks: it lists each behaviour the diff adds or alters (branches, error paths, boundaries, contracts), maps existing tests onto them by reading the test files rather than trusting coverage numbers, and returns the gaps as concrete test names with the arrange, act, and assert for each. Read-only. Use during review, before merging a change with thin tests, or when coverage is high but bugs still ship."
+summary: Finds behaviours a change adds that no test checks and proposes concrete test cases for each gap.
 tools: Read, Grep, Glob, Bash
 model: inherit
 color: yellow

@@ -1,6 +1,7 @@
 ---
 name: code-reviewer
 description: Expert reviewer for a code change (a diff, a staged set, a branch, or named files). Reviews for correctness, security, and maintainability across JavaScript/TypeScript stacks including React, Next.js, Node, Express, and NestJS. Use proactively after writing or modifying code, before opening a pull request, or when the user asks for a code review, a second pair of eyes, or feedback on a change.
+summary: Reviews a diff for correctness, security and maintainability issues in JavaScript and TypeScript stacks, reported by severity.
 tools: Read, Grep, Glob, Bash
 model: inherit
 color: yellow

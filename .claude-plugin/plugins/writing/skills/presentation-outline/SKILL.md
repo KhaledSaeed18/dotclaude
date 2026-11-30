@@ -1,6 +1,7 @@
 ---
 name: presentation-outline
 description: "Structure a talk, thesis defence, or project presentation as a slide-by-slide outline with one message per slide, an opening that states the point, evidence slides that carry a claim in the title, a timed run of show, anticipated questions with answers, and speaker notes, sized to the slot. Produces the outline and notes, not the slide design. Use when preparing a defence, a conference or team talk, a demo, or a status presentation, or when a deck has content but no argument."
+summary: Outlines a talk or defence slide by slide with one message per slide, timing, anticipated questions and speaker notes.
 argument-hint: "the occasion, the audience, the slot length, and the material (thesis, report, or notes)"
 ---
 

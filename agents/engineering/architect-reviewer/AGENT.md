@@ -1,6 +1,7 @@
 ---
 name: architect-reviewer
 description: Use this agent when you need a design-level architecture review of a module, a proposed change, or a whole codebase. Evaluates boundaries, coupling and cohesion, layering violations, scalability risk, and decisions that get expensive to undo, at the level of component shapes rather than individual functions (code-reviewer covers those). Use when designing a new service, refactoring a large module, or before a structural decision hardens.
+summary: Reviews a module or codebase for boundary, coupling, scalability and reversibility risks, ranked by severity.
 tools: Read, Grep, Glob, Bash
 model: inherit
 color: purple

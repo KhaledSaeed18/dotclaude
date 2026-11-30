@@ -1,6 +1,7 @@
 ---
 name: technical-writing
 description: "Write and edit developer documentation, guides, design notes, and engineering blog posts with a working writer's discipline: audience and purpose first, one idea per paragraph, examples before abstractions, precise verbs, consistent terms, and structure the reader can scan. Includes formats for how-to guides, reference pages, explanations, and tutorials, and an editing checklist. Use when writing docs, a design note, a release announcement, or a post, or when a draft is accurate but nobody can follow it."
+summary: Writes and edits developer docs, guides and blog posts with a clear audience and structure, plus an editing checklist.
 argument-hint: "(optional) the document type, audience, and the draft or notes to work from"
 ---
 
