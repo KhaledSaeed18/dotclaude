@@ -18,7 +18,6 @@
   --radius-sm: 4px;
   --radius-lg: 10px;
 
-  --measure: 68ch;
   --page: 76rem;
   --gutter: clamp(1rem, 4vw, 2rem);
   --header-h: 3.5rem;
@@ -157,6 +156,7 @@ pre {
 }
 
 :not(pre) > code {
+  overflow-wrap: anywhere;
   padding: 0.1em 0.35em;
   border-radius: var(--radius-sm);
   background: var(--code-bg);
@@ -259,10 +259,6 @@ mark {
 .wrap {
   width: min(100% - 2 * var(--gutter), var(--page));
   margin-inline: auto;
-}
-
-.wrap--narrow {
-  width: min(100% - 2 * var(--gutter), 52rem);
 }
 
 .page {
@@ -418,12 +414,10 @@ mark {
 
 .hero h1 {
   font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.75rem);
-  max-width: 24ch;
 }
 
 .hero .lede {
   margin-top: 0.75rem;
-  max-width: var(--measure);
   font-size: 1.05rem;
   color: var(--fg-muted);
 }
@@ -439,10 +433,10 @@ mark {
 .hero-actions .command {
   margin: 0;
   flex: 1 1 24rem;
-  max-width: 34rem;
 }
 
 .hero-actions .hint {
+  flex: 0 1 auto;
   color: var(--fg-muted);
   font-size: 0.875rem;
 }
@@ -914,19 +908,26 @@ mark {
   font-size: 1.35rem;
 }
 
+.section-head .lede {
+  flex-basis: 100%;
+}
+
 .section-head .lede,
 .section > .lede {
-  max-width: var(--measure);
   color: var(--fg-muted);
 }
 
 .grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: grid;
   gap: 1rem;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
 }
 
 .card {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -943,10 +944,8 @@ mark {
 }
 
 .card-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.75rem;
+  display: grid;
+  gap: 0.2rem;
 }
 
 .card-head h3 {
@@ -966,7 +965,6 @@ mark {
 .card-counts {
   font-size: 0.75rem;
   color: var(--fg-faint);
-  white-space: nowrap;
 }
 
 .card-desc {
@@ -1067,7 +1065,7 @@ mark {
 
 .steps li {
   display: grid;
-  grid-template-columns: 1.6rem 1fr;
+  grid-template-columns: 1.6rem minmax(0, 1fr);
   gap: 0.75rem;
   align-items: start;
 }
@@ -1117,6 +1115,26 @@ mark {
 .compare tbody th {
   font-weight: 550;
   width: 11rem;
+}
+
+@media (max-width: 40rem) {
+  .compare {
+    table-layout: fixed;
+    overflow-wrap: anywhere;
+  }
+
+  .compare thead th:first-child {
+    width: 28%;
+  }
+
+  .compare th,
+  .compare td {
+    padding: 0.5rem 0.6rem;
+  }
+
+  .compare tbody th {
+    width: auto;
+  }
 }
 
 .compare td {
@@ -1268,7 +1286,6 @@ mark {
 
 .doc-head .lede {
   margin-top: 0.9rem;
-  max-width: var(--measure);
   font-size: 1rem;
   color: var(--fg-muted);
 }
@@ -1476,6 +1493,7 @@ mark {
 }
 
 .install-way h3 {
+  margin-top: 0;
   font-size: 0.95rem;
 }
 
@@ -1513,7 +1531,6 @@ mark {
 /* Rendered manifest ------------------------------------------------------------- */
 
 .prose {
-  max-width: var(--measure);
   font-size: 0.95rem;
   line-height: 1.65;
 }
@@ -1740,7 +1757,6 @@ mark {
 
 .notfound .lede {
   margin: 0.75rem auto 0;
-  max-width: 40ch;
   color: var(--fg-muted);
 }
 
