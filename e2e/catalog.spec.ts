@@ -4,7 +4,14 @@ import { expect, type Page, test } from "@playwright/test";
 type Data = {
   types: Array<{ type: string; label: string; count: number }>;
   plugins: Array<{ name: string; items: string[] }>;
-  items: Array<{ key: string; name: string; type: string; category: string; plugins: string[] }>;
+  items: Array<{
+    key: string;
+    name: string;
+    type: string;
+    category: string;
+    plugins: string[];
+    summary?: string;
+  }>;
 };
 
 const data: Data = JSON.parse(readFileSync("site/data.json", "utf8"));
@@ -325,7 +332,7 @@ test.describe("item page", () => {
     }
   });
 
-  test("a summarized item keeps its full description; others show it once", async ({ page }) => {
+  test("a summarized item keeps its full description", async ({ page }) => {
     const guard = data.items.find((i) => i.name === "command-guard");
     await page.goto(`/${guard?.key}/`);
     await expect(page.locator(".doc-head .lede")).toHaveText(
@@ -334,7 +341,12 @@ test.describe("item page", () => {
     await expect(page.locator(".doc-head .doc-desc")).toContainText(
       "A PreToolUse hook that blocks catastrophic Bash commands before they run",
     );
-    await page.goto("/hook/git-guard/");
+  });
+
+  test("an item without a summary shows its description once", async ({ page }) => {
+    const plain = data.items.find((i) => !i.summary);
+    test.skip(!plain, "every item has a summary");
+    await page.goto(`/${plain?.key}/`);
     await expect(page.locator(".doc-head .doc-desc")).toHaveCount(0);
     await expect(page.locator(".doc-head .lede")).toContainText("Use when");
   });
