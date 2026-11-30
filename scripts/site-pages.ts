@@ -86,7 +86,19 @@ export interface SitePageFile {
 }
 
 /** Directories under `site/` that this module owns wholesale. */
-export const OWNED_SITE_DIRS = ["skill", "agent", "command", "hook", "plugins", "install"] as const;
+export const OWNED_SITE_DIRS = [
+  "skill",
+  "agent",
+  "command",
+  "hook",
+  "skills",
+  "agents",
+  "commands",
+  "hooks",
+  "category",
+  "plugins",
+  "install",
+] as const;
 
 const DESCRIPTION_MAX = 155;
 
@@ -293,6 +305,11 @@ function footer(registry: PageRegistry): string {
         <nav aria-label="More">
           <a href="${escapeAttr(registry.homepage)}" rel="noopener">Source</a>
           <a href="${escapeAttr(registry.homepage)}/blob/main/CONTRIBUTING.md" rel="noopener">Contributing</a>
+          <a href="/skills/">Skills</a>
+          <a href="/agents/">Agents</a>
+          <a href="/commands/">Commands</a>
+          <a href="/hooks/">Hooks</a>
+          <a href="/category/">Categories</a>
           <a href="/llms.txt">llms.txt</a>
           <a href="/sitemap.xml">Sitemap</a>
         </nav>
@@ -990,6 +1007,249 @@ ${model.types
   });
 }
 
+/* Hub pages: one per type, one per category ---------------------------------- */
+
+function typeHubUrl(site: string, type: PageType): string {
+  return `${site}/${type.type}s/`;
+}
+
+function categoryUrl(site: string, category: string): string {
+  return `${site}/category/${category}/`;
+}
+
+function titleCase(slug: string): string {
+  return slug
+    .split("-")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
+}
+
+/** `a`, `a and b`, `a, b and c`. */
+function joinWords(words: string[]): string {
+  if (words.length <= 1) return words.join("");
+  return `${words.slice(0, -1).join(", ")} and ${words[words.length - 1]}`;
+}
+
+/** Category slugs, most populated first and alphabetical among equals. */
+function categoriesOf(items: PageItem[]): string[] {
+  const counts = new Map<string, number>();
+  for (const item of items) counts.set(item.category, (counts.get(item.category) ?? 0) + 1);
+  return [...counts.keys()].sort(
+    (a, b) => (counts.get(b) ?? 0) - (counts.get(a) ?? 0) || (a < b ? -1 : 1),
+  );
+}
+
+function itemListNode(site: string, items: PageItem[]): unknown {
+  return {
+    "@type": "ItemList",
+    numberOfItems: items.length,
+    itemListElement: items.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      url: itemUrl(site, item),
+    })),
+  };
+}
+
+function hubGraph(
+  registry: PageRegistry,
+  page: { url: string; name: string; description: string; items: PageItem[] },
+  crumbs: Array<[string, string]>,
+): unknown[] {
+  return [
+    {
+      "@type": "CollectionPage",
+      "@id": page.url,
+      url: page.url,
+      name: page.name,
+      description: page.description,
+      isPartOf: { "@id": `${registry.site}/#website` },
+      mainEntity: itemListNode(registry.site, page.items),
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: crumbs.map(([name, item], i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name,
+        item,
+      })),
+    },
+    websiteNode(registry),
+  ];
+}
+
+function buildTypeHub(model: PageModel, type: PageType): string {
+  const { registry } = model;
+  const url = typeHubUrl(registry.site, type);
+  const items = model.items.filter((item) => item.type === type.type);
+  const categories = categoriesOf(items);
+  const top = categories.slice(0, 3).map((c) => titleCase(c).toLowerCase());
+  const noun = type.label.toLowerCase();
+  const title = `Claude Code ${type.label}: ${items.length} ready to install | ${registry.name}`;
+  const description = `${items.length} Claude Code ${noun} you can install today, including ${joinWords(top)}. Each installs on its own or inside a plugin.`;
+  const target = `${type.targetBase}/${type.layout === "folder" ? "&lt;name&gt;/" : "&lt;name&gt;.md"}`;
+
+  const sections = categories
+    .map((category) => {
+      const members = items.filter((item) => item.category === category);
+      const id = `c-${category}`;
+      return `        <section class="section" aria-labelledby="${escapeAttr(id)}">
+          <div class="section-head"><h2 id="${escapeAttr(id)}">${escapeHtml(titleCase(category))}</h2><a href="/category/${escapeAttr(category)}/">All ${escapeHtml(titleCase(category).toLowerCase())} items</a></div>
+          ${itemList(registry.site, members)}
+        </section>`;
+    })
+    .join("\n");
+
+  const main = `        <section class="hero" style="padding-left:0;padding-right:0">
+          <h1>Claude Code ${escapeHtml(type.label)}</h1>
+          <p class="lede">${escapeHtml(TYPE_EXPLAINERS[type.type] ?? "")} Installs to <code>${target}</code>.</p>
+        </section>
+${sections}`;
+
+  const name = `Claude Code ${type.label}`;
+  return layout(registry, {
+    title,
+    description,
+    canonical: url,
+    ogType: "website",
+    graph: hubGraph(registry, { url, name, description, items }, [
+      [registry.name, `${registry.site}/`],
+      [type.label, url],
+    ]),
+    breadcrumb: [
+      [registry.name, "/"],
+      [type.label, url],
+    ],
+    section: "none",
+    main,
+  });
+}
+
+function buildCategoryHub(model: PageModel, category: string): string {
+  const { registry } = model;
+  const url = categoryUrl(registry.site, category);
+  const items = model.items.filter((item) => item.category === category);
+  const present = model.types.filter((t) => items.some((item) => item.type === t.type));
+  const label = titleCase(category);
+  const noun = joinWords(present.map((t) => t.label.toLowerCase()));
+  const title = `Claude Code ${label} ${noun} | ${registry.name}`;
+  const description = `${items.length} Claude Code ${label.toLowerCase()} items: ${countsOf(model, items)}. Each installs on its own or inside a plugin.`;
+
+  const sections = present
+    .map((type) => {
+      const members = items.filter((item) => item.type === type.type);
+      const id = `t-${type.type}`;
+      return `        <section class="section" aria-labelledby="${id}">
+          <div class="section-head"><h2 id="${id}">${escapeHtml(type.label)}</h2><a href="/${type.type}s/">All ${escapeHtml(type.label.toLowerCase())}</a></div>
+          ${itemList(registry.site, members)}
+        </section>`;
+    })
+    .join("\n");
+
+  const main = `        <section class="hero" style="padding-left:0;padding-right:0">
+          <h1>Claude Code ${escapeHtml(label)}</h1>
+          <p class="lede">${escapeHtml(countsOf(model, items))} for ${escapeHtml(label.toLowerCase())} work, each installable on its own or inside a plugin. <a href="/category/">Browse every category</a>.</p>
+        </section>
+${sections}`;
+
+  const name = `Claude Code ${label}`;
+  return layout(registry, {
+    title,
+    description,
+    canonical: url,
+    ogType: "website",
+    graph: hubGraph(registry, { url, name, description, items }, [
+      [registry.name, `${registry.site}/`],
+      ["Categories", `${registry.site}/category/`],
+      [label, url],
+    ]),
+    breadcrumb: [
+      [registry.name, "/"],
+      ["Categories", "/category/"],
+      [label, url],
+    ],
+    section: "none",
+    main,
+  });
+}
+
+function buildCategoryIndex(model: PageModel): string {
+  const { registry } = model;
+  const url = `${registry.site}/category/`;
+  const categories = [...new Set(model.items.map((item) => item.category))].sort();
+  const description = `${categories.length} categories of Claude Code skills, agents, commands and hooks, from academic writing to security, with the count of each.`;
+
+  const rows = categories
+    .map((category) => {
+      const members = model.items.filter((item) => item.category === category);
+      return `<li><span class="dot" aria-hidden="true"></span><a href="${escapeAttr(categoryUrl(registry.site, category))}">${escapeHtml(category)}</a><span class="desc">${escapeHtml(countsOf(model, members))}</span></li>`;
+    })
+    .join("");
+
+  const main = `        <section class="hero" style="padding-left:0;padding-right:0">
+          <h1>Categories</h1>
+          <p class="lede">Every skill, agent, command and hook is filed under one category. Pick a topic to see all four kinds together, or <a href="/">search the whole catalog</a>.</p>
+        </section>
+        <section class="section" aria-labelledby="all-categories">
+          <div class="section-head"><h2 id="all-categories">${categories.length} categories</h2></div>
+          <ul class="doc-list">${rows}</ul>
+        </section>`;
+
+  return layout(registry, {
+    title: `Claude Code categories: ${categories.length} topics | ${registry.name}`,
+    description,
+    canonical: url,
+    ogType: "website",
+    graph: [
+      {
+        "@type": "CollectionPage",
+        "@id": url,
+        url,
+        name: "Categories",
+        description,
+        isPartOf: { "@id": `${registry.site}/#website` },
+        mainEntity: {
+          "@type": "ItemList",
+          numberOfItems: categories.length,
+          itemListElement: categories.map((c, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: c,
+            url: categoryUrl(registry.site, c),
+          })),
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: registry.name, item: `${registry.site}/` },
+          { "@type": "ListItem", position: 2, name: "Categories", item: url },
+        ],
+      },
+      websiteNode(registry),
+    ],
+    breadcrumb: [
+      [registry.name, "/"],
+      ["Categories", url],
+    ],
+    section: "none",
+    main,
+  });
+}
+
+/** Every hub page URL, in sitemap order: type hubs, category index, category hubs. */
+function hubUrls(model: PageModel): string[] {
+  const types = model.types.filter((t) => model.items.some((i) => i.type === t.type));
+  const categories = [...new Set(model.items.map((item) => item.category))].sort();
+  return [
+    ...types.map((t) => typeHubUrl(model.registry.site, t)),
+    `${model.registry.site}/category/`,
+    ...categories.map((c) => categoryUrl(model.registry.site, c)),
+  ];
+}
+
 /* Sitemap and llms-full ------------------------------------------------------ */
 
 function buildSitemap(model: PageModel): string {
@@ -998,6 +1258,7 @@ function buildSitemap(model: PageModel): string {
     `${registry.site}/`,
     `${registry.site}/plugins/`,
     `${registry.site}/install/`,
+    ...hubUrls(model),
     ...model.plugins.map((plugin) => pluginUrl(registry.site, plugin.name)),
     ...model.items.map((item) => itemUrl(registry.site, item)),
   ];
@@ -1076,6 +1337,20 @@ export function buildSitePages(
   }
   out.push({ path: join(siteDir, "plugins", "index.html"), content: buildPluginsIndex(model) });
   out.push({ path: join(siteDir, "install", "index.html"), content: buildInstallPage(model) });
+  for (const type of model.types) {
+    if (!model.items.some((item) => item.type === type.type)) continue;
+    out.push({
+      path: join(siteDir, `${type.type}s`, "index.html"),
+      content: buildTypeHub(model, type),
+    });
+  }
+  out.push({ path: join(siteDir, "category", "index.html"), content: buildCategoryIndex(model) });
+  for (const category of new Set(model.items.map((item) => item.category))) {
+    out.push({
+      path: join(siteDir, "category", category, "index.html"),
+      content: buildCategoryHub(model, category),
+    });
+  }
   out.push({ path: join(siteDir, "sitemap.xml"), content: buildSitemap(model) });
   out.push({ path: join(siteDir, "llms-full.txt"), content: buildLlmsFull(model, sources) });
   return out;

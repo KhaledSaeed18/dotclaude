@@ -282,7 +282,16 @@ test.describe("chrome", () => {
       if (m.type() === "error") errors.push(m.text());
     });
     page.on("pageerror", (e) => errors.push(e.message));
-    for (const url of ["/", "/plugins/", "/install/", `/${data.items[0]?.key}/`, "/404.html"]) {
+    for (const url of [
+      "/",
+      "/plugins/",
+      "/install/",
+      `/${data.items[0]?.key}/`,
+      "/hooks/",
+      "/category/",
+      "/category/security/",
+      "/404.html",
+    ]) {
       await page.goto(url);
     }
     expect(errors).toEqual([]);
@@ -343,6 +352,43 @@ test.describe("plugin pages", () => {
     await expect(page.locator(".compare tbody tr")).toHaveCount(6);
     await expect(page.locator(".types .card")).toHaveCount(data.types.length);
     await expect(page.locator(".faq details")).toHaveCount(5);
+  });
+});
+
+test.describe("hub pages", () => {
+  test("a type hub lists every item of that type", async ({ page }) => {
+    await page.goto("/hooks/");
+    await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page.locator("h1")).toHaveText("Claude Code Hooks");
+    const hooks = data.items.filter((i) => i.type === "hook");
+    await expect(page.locator("main .doc-list li")).toHaveCount(hooks.length);
+    await expect(page.locator("main .doc-list li a").first()).toHaveAttribute("href", /\/hook\//);
+  });
+
+  test("a category hub lists every item in that category", async ({ page }) => {
+    await page.goto("/category/security/");
+    await expect(page.locator("h1")).toHaveCount(1);
+    const members = data.items.filter((i) => i.category === "security");
+    await expect(page.locator("main .doc-list li")).toHaveCount(members.length);
+    for (const member of members) {
+      await expect(page.locator(`main .doc-list a[href$="/${member.key}/"]`)).toHaveCount(1);
+    }
+  });
+
+  test("the category index links every category once", async ({ page }) => {
+    await page.goto("/category/");
+    await expect(page.locator("h1")).toHaveCount(1);
+    const categories = new Set(data.items.map((i) => i.category));
+    await expect(page.locator("main .doc-list li")).toHaveCount(categories.size);
+  });
+
+  test("the footer links to every hub", async ({ page }) => {
+    for (const url of ["/", "/hooks/"]) {
+      await page.goto(url);
+      for (const href of ["/skills/", "/agents/", "/commands/", "/hooks/", "/category/"]) {
+        await expect(page.locator(`footer a[href="${href}"]`)).toHaveCount(1);
+      }
+    }
   });
 });
 
