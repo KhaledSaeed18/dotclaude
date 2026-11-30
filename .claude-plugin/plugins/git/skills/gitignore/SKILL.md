@@ -1,6 +1,7 @@
 ---
 name: gitignore
 description: Generate or repair a .gitignore tailored to the project's actual stacks, frameworks, OS, and editors, and untrack files that are already committed but should be ignored. Flags secrets/build/dependency files that slipped into the repo. Use when creating, fixing, or auditing .gitignore.
+summary: Writes or repairs a .gitignore from the stacks actually present and untracks committed files that should be ignored, flagging leaked secrets.
 argument-hint: "(optional) stack/framework to target, or 'audit'"
 ---
 

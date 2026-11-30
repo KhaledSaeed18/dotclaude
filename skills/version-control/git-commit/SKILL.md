@@ -1,6 +1,7 @@
 ---
 name: git-commit
 description: Commit work the right way by gathering full repo state, respecting the project's commitlint/pre-commit/branch rules, staging only understood files, and writing a conventional-commit message whose body explains why. Use when committing, branching, or pushing changes.
+summary: Stages only inspected files and writes a conventional commit whose body explains why, following the repo's commitlint and hook rules.
 argument-hint: "(optional) ticket/issue ref, scope, or what to commit"
 ---
 

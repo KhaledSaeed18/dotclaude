@@ -1,6 +1,7 @@
 ---
 name: coolify-vps-baseline
 description: Prepare a Linux VPS to run production containers under Coolify. Use when setting up a new server, auditing an existing one, or connecting a registry, firewall, proxy and monitoring before the first deploy.
+summary: Reads a VPS read-only and records capacity, firewall, proxy and registry state before any Coolify app is deployed to it.
 argument-hint: "(optional) the SSH alias or host, and what already runs there"
 ---
 

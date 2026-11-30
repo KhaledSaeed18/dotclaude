@@ -1,6 +1,7 @@
 ---
 name: vps-ops-toolkit
 description: Install host operations on a VPS, with a cron health check that alerts on change, restore-verified encrypted database backups, and an installer. Use when a server has no monitoring or backups, or when adding a resource to them.
+summary: Installs a cron health check that alerts on change and encrypted Postgres backups that are restored and verified before they are kept.
 argument-hint: "(optional) the SSH alias, the database resource name, and the domains to watch"
 ---
 

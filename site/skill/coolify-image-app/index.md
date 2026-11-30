@@ -1,6 +1,7 @@
 ---
 name: coolify-image-app
 description: Create and configure a Coolify application that runs a prebuilt image from a registry. Use when adding an app to Coolify, fixing its health check, domains, limits or environment, or wiring its API token for a pipeline.
+summary: Creates a Coolify Docker Image app with a container health probe, one domain and a memory limit, and verifies each saved setting by reloading.
 argument-hint: "(optional) the app name, image, port and domain"
 ---
 

@@ -1,6 +1,7 @@
 ---
 name: live-domain-cutover
 description: Move a live domain from one host to another without downtime or lost sessions, with a rehearsal, a timed DNS switch, a soak and the old host removed. Use when migrating a production app between hosting platforms.
+summary: Moves a live domain to a new host with a rehearsal name, a recorded rollback value, a timed DNS switch and a soak before the old host goes.
 argument-hint: "(optional) the domain, the old host, the new host, and the DNS provider"
 ---
 

@@ -1,6 +1,7 @@
 ---
 name: release-tag
 description: Cut a release by determining the SemVer bump from history, updating version files across any stack, refreshing the changelog, creating an annotated (optionally signed) Git tag, and pushing the release safely after pre-flight checks. Use when tagging a version, bumping the version, or preparing a release.
+summary: Picks the SemVer bump from history, updates version files and changelog, then creates an annotated tag and pushes after pre-flight checks.
 argument-hint: "(optional) explicit version (e.g. 1.4.0) or bump level (major|minor|patch)"
 ---
 

@@ -1,6 +1,7 @@
 ---
 name: deploy-verification
 description: Prove a deployment from the server side. Use when a deploy finished and needs sign-off, when a rolling update may have dropped requests, or when a proxy, certificate, header or client address needs checking.
+summary: Proves a deploy from the server by checking the certificate, container settings, rolling-update probes and real client addresses.
 argument-hint: "(optional) the domain, the Coolify app name, and which checks to run"
 ---
 

@@ -1,6 +1,7 @@
 ---
 name: proxy-client-address
 description: Forward the real client address from a server-side proxy to a backend without trusting forgeable headers. Use when an API behind a BFF or reverse proxy rate-limits or audits every user as one address.
+summary: Passes the real client address through a front-end proxy to the API behind a shared secret, so rate limits and audit logs see each user.
 argument-hint: "(optional) the front-end proxy file and the backend's middleware"
 ---
 

@@ -2,6 +2,7 @@
 name: pr-description
 title: PR Description
 description: Generate a clear, reviewer-friendly pull-request description from a diff, covering what changed, why, risk, and how it was tested. Use when opening a pull request or writing/improving a PR body.
+summary: Writes a pull request description from the real diff covering summary, changes, why, risk and testing, matching any repo template.
 argument-hint: "(optional) base branch, ticket, or PR focus"
 ---
 

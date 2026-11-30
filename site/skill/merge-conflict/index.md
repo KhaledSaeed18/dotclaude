@@ -1,6 +1,7 @@
 ---
 name: merge-conflict
 description: Resolve Git merge, rebase, cherry-pick, revert, and stash conflicts safely by understanding both sides and the operation in progress before integrating, then verifying the result builds and passes tests. Use when a merge/rebase/cherry-pick stops with conflicts or "needs merge".
+summary: Resolves merge, rebase and cherry-pick conflicts hunk by hunk from both sides' intent, then builds and tests the result before continuing.
 argument-hint: "(optional) files to focus on, or 'abort'"
 ---
 

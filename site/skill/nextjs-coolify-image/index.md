@@ -1,6 +1,7 @@
 ---
 name: nextjs-coolify-image
 description: Package a Next.js app as a runtime-only container image with a health probe and a fast shutdown. Use when containerising a Next.js app, when its image is large or slow, or when a rolling update drops requests.
+summary: Packages a Next.js app as a small standalone image with a health probe and a shutdown that exits within a second.
 argument-hint: "(optional) the app directory, its public API origin, and where it will run"
 ---
 

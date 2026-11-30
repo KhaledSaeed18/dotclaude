@@ -1,7 +1,7 @@
 {
   "deploy": {
-    "version": "1.1.2",
-    "hash": "09fa2f68f473f8cd58f223f6a0ec3b9c7d0b8d70d193062c4a467add19e6a2a9"
+    "version": "1.1.3",
+    "hash": "cb555e0bc477e9ce70b68da7da397eb7bca4ab2c3139de1d39c59e946b7cfd9c"
   },
   "docs": {
     "version": "1.1.2",
@@ -16,8 +16,8 @@
     "hash": "85748422cce9b6c56afbdeea5da84d36936277872cf4e7f359cc183576127069"
   },
   "git": {
-    "version": "1.1.1",
-    "hash": "e415c8dcf1d54335c5b1af513f4b9aaa75b6bc89f7a424de73ccf0b5a9aa0b7c"
+    "version": "1.1.2",
+    "hash": "acf78a759180e7ab17af0dc0696985138100dd341433624406f9ab7489493a47"
   },
   "notify": {
     "version": "1.1.0",

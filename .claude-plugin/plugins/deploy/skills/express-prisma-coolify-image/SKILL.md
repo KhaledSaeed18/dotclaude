@@ -1,6 +1,7 @@
 ---
 name: express-prisma-coolify-image
 description: Package an Express and Prisma API as a runtime-only image that migrates its Postgres database at start. Use when containerising a Node API with a database, or when migrations, readiness or shutdown misbehave in production.
+summary: Packages an Express and Prisma API as a runtime-only image that runs migrations at start and reports ready only when Postgres answers.
 argument-hint: "(optional) the API directory, its port and route prefix"
 ---
 

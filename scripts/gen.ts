@@ -242,7 +242,7 @@ const PLUGINS: readonly PluginDef[] = [
   },
   {
     name: "deploy",
-    version: "1.1.2",
+    version: "1.1.3",
     description:
       "Ship a Next.js app or an Express and Prisma API to a VPS under Coolify, end to end: runtime-only images with health probes and fast shutdown, one GitHub Actions pipeline from pull request to production through GHCR, the Coolify application and API token, a host ops toolkit with alerting health checks and verified backups, server-side deploy verification, a zero-downtime domain cutover, and a read-only deployment reviewer.",
     category: "operations",
@@ -306,7 +306,7 @@ const PLUGINS: readonly PluginDef[] = [
   },
   {
     name: "git",
-    version: "1.1.1",
+    version: "1.1.2",
     description:
       "Version-control skills for the whole branch lifecycle: committing, worktrees, merge conflicts, undo/recovery, PR descriptions, changelogs, releases, and branch cleanup.",
     category: "version-control",

@@ -1,6 +1,7 @@
 ---
 name: ghcr-coolify-pipeline
 description: Write the single GitHub Actions workflow that takes a repository from pull request to production through GHCR and Coolify. Use when adding deployment to a repo, replacing a CI-only workflow, or debugging a deploy job.
+summary: Writes one GitHub Actions workflow that runs the gates, smoke-tests and publishes an image to GHCR, then deploys it through the Coolify API.
 argument-hint: "(optional) the stack (next or express), the production URL, and the existing workflow file"
 ---
 

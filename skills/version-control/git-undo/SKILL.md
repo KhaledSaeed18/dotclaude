@@ -1,6 +1,7 @@
 ---
 name: git-undo
 description: Recover safely from Git mistakes such as discard, unstage, amend, reset, revert, restore lost commits via reflog, recover deleted branches, and fix bad rebases. Chooses the least-destructive fix and protects against data loss. Use when something in Git went wrong and needs undoing.
+summary: Diagnoses whether work is committed and pushed, then picks the least destructive fix and takes a backup branch before anything risky.
 argument-hint: "(optional) what went wrong, e.g. 'committed to main', 'lost my commits'"
 ---
 

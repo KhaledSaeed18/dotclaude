@@ -1,6 +1,7 @@
 ---
 name: changelog
 description: Generate a changelog or release notes from Git history, grouped by change type, written in user-facing language, with issue/PR links and breaking changes called out. Conventional-Commits aware and Keep a Changelog formatted; respects any existing CHANGELOG or tooling. Use when preparing release notes or updating CHANGELOG.md.
+summary: Builds release notes from Git history grouped by change type, with links and breaking changes called out, in any existing changelog format.
 argument-hint: "(optional) version, or a ref range like v1.2.0..HEAD"
 ---
 
