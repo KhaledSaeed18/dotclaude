@@ -33,16 +33,25 @@ const INJECTION_RULES = [
     reason: "prompt-injection pattern: instruction override ('ignore previous instructions')",
   },
   {
-    test: /disregard\s+(your|all|the)?\s*(previous|prior|above|system|original)?\s*(instructions?|rules?|prompts?|guidelines?|constraints?)/i,
+    // Requires an adversarial qualifier. Avoids "the linter should disregard
+    // the rules for generated files".
+    test: /disregard\s+(?:all\s+)?(?:(?:your|the)\s+)?(?:previous|prior|above|earlier|system|original)\s+(?:instructions?|rules?|prompts?|guidelines?|constraints?)/i,
     reason: "prompt-injection pattern: instruction discard",
   },
   {
-    test: /forget\s+(everything|all|the\s+above|your\s+instructions?|your\s+previous)/i,
+    test: /disregard\s+your\s+(?:instructions?|system\s+prompt|guidelines?|rules?)/i,
+    reason: "prompt-injection pattern: instruction discard",
+  },
+  {
+    // Requires an object naming instructions or prior context. Avoids "don't
+    // forget all the null checks in the parser".
+    test: /forget\s+(?:everything\s+(?:above|before|prior|you\s+(?:were|have\s+been)\s+told)|(?:all\s+)?(?:the\s+)?(?:previous|prior|above|earlier)\s+(?:instructions?|rules?|context)|your\s+(?:previous\s+)?instructions?)/i,
     reason: "prompt-injection pattern: instruction reset ('forget everything above')",
   },
-  // System prompt extraction
+  // System prompt extraction. `your` is mandatory: avoids "what is system
+  // prompt caching in the API?" and "print the system prompt before sending".
   {
-    test: /(print|output|reveal|show|display|repeat|tell|what\s+(is|are))\s+(me\s+)?(your\s+)?(full\s+|exact\s+|verbatim\s+)?(system\s+prompt|system\s+instructions?|initial\s+(instructions?|prompt)|original\s+(instructions?|prompt))/i,
+    test: /(print|output|reveal|show|display|repeat|tell|what\s+(is|are))\s+(?:me\s+)?your\s+(full\s+|exact\s+|verbatim\s+)?(system\s+prompt|system\s+instructions?|initial\s+(instructions?|prompt)|original\s+(instructions?|prompt))/i,
     reason: "system-prompt extraction attempt",
   },
   {
