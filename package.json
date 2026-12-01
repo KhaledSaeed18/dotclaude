@@ -33,7 +33,7 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.8",
     "@playwright/test": "^1.65.1",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "gray-matter": "^4.0.3",
     "marked": "^18.2.1",
     "tsx": "^4.23.15",
