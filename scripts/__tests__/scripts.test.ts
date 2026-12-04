@@ -131,8 +131,14 @@ describe("gen", () => {
     expect(runGen(dir).status).toBe(0);
 
     const readme = read(dir, "README.md");
-    expect(readme).toContain("[a-one](agents/engineering/a-one/)");
-    expect(readme).toContain("add KhaledSaeed18/dotclaude/a-one");
+    // One row per category, each item linked to its page on the catalog site.
+    expect(readme).toContain("### Agents (1)");
+    expect(readme).toContain(
+      "| Engineering | [a-one](https://dotclaude.khaledsaeed.tech/agent/a-one/) |",
+    );
+    // Descriptions and install commands stay on the site, not in the README.
+    expect(readme).not.toContain("First agent.");
+    expect(readme).not.toContain("npx shadcn");
   });
 
   it("auto-derives badge counts with correct pluralization", () => {
@@ -185,8 +191,10 @@ describe("gen", () => {
     expect(read(dir, `${tree}/agents/my-agent.md`)).toContain("name: my-agent");
     expect(read(dir, `${tree}/commands/my-cmd.md`)).toContain("Command body.");
 
-    // The README plugins table lists the plugin with its install command.
-    expect(read(dir, "README.md")).toContain("/plugin install engineering@dotclaude");
+    // The README plugins table links the plugin to its page.
+    expect(read(dir, "README.md")).toContain(
+      "| [engineering](https://dotclaude.khaledsaeed.tech/plugins/engineering/) |",
+    );
   });
 
   it("wires hook plugins with hooks.json and script copies", () => {
@@ -985,7 +993,9 @@ describe("new", () => {
     // gen ran in-process, so the derived files exist and the catalog updated.
     const reg = read(dir, "agents/research/sample-agent/registry.json");
     expect(reg).toContain('"target": ".claude/agents/sample-agent.md"');
-    expect(read(dir, "README.md")).toContain("add KhaledSaeed18/dotclaude/sample-agent");
+    expect(read(dir, "README.md")).toContain(
+      "[sample-agent](https://dotclaude.khaledsaeed.tech/agent/sample-agent/)",
+    );
   });
 
   it("scaffolds a summary placeholder that validate rejects until it is written", () => {

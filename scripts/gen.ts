@@ -648,15 +648,11 @@ function buildItem(ct: ContentType, item: Item, fm: Frontmatter): RegistryItem {
   };
 }
 
-function inlineDescription(description: string): string {
-  return description.replace(/\s+/g, " ").trim().replace(/\|/g, "\\|");
-}
-
-function catalogRow(row: CatalogRow): string {
-  return `| [${row.name}](${row.folder}) | ${inlineDescription(row.description)} | \`npx shadcn@latest add ${GITHUB_OWNER_REPO}/${row.name}\` |`;
-}
-
-/** One content type's tables, grouped by category (`#### <Category>`). */
+/**
+ * One content type as a two-column table: a category per row, with every item
+ * in it linked to its page on the catalog site. Descriptions and install
+ * commands live on those pages, so the README stays a map rather than a copy.
+ */
 function categorySection(noun: string, rows: CatalogRow[]): string[] {
   const byCategory = new Map<string, CatalogRow[]>();
   for (const row of rows) {
@@ -665,24 +661,19 @@ function categorySection(noun: string, rows: CatalogRow[]): string[] {
     byCategory.set(row.category, group);
   }
 
-  const out: string[] = [];
+  const type = noun.toLowerCase();
+  const out = [`| Category | ${noun}s |`, "| --- | --- |"];
   for (const category of [...byCategory.keys()].sort()) {
-    const sorted = [...(byCategory.get(category) ?? [])].sort((a, b) =>
-      a.name.localeCompare(b.name),
-    );
-    out.push(
-      `#### ${toTitle(category)}`,
-      "",
-      `| ${noun} | Description | Install |`,
-      "| --- | --- | --- |",
-      ...sorted.map(catalogRow),
-      "",
-    );
+    const links = [...(byCategory.get(category) ?? [])]
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .map((row) => `[${row.name}](${SITE_URL}/${type}/${row.name}/)`);
+    out.push(`| ${toTitle(category)} | ${links.join(" · ")} |`);
   }
+  out.push("");
   return out;
 }
 
-/** The full catalog, grouped by content type (`### <Label>`) then category. */
+/** The full catalog: one `### <Label> (<count>)` table per content type. */
 function buildCatalog(groups: CatalogGroup[]): string {
   const nonEmpty = groups.filter((group) => group.rows.length > 0);
   if (nonEmpty.length === 0) {
@@ -691,7 +682,11 @@ function buildCatalog(groups: CatalogGroup[]): string {
 
   const sections: string[] = [];
   for (const group of nonEmpty) {
-    sections.push(`### ${group.label}`, "", ...categorySection(group.noun, group.rows));
+    sections.push(
+      `### ${group.label} (${group.rows.length})`,
+      "",
+      ...categorySection(group.noun, group.rows),
+    );
   }
 
   return [CATALOG_START, "", ...sections, CATALOG_END].join("\n");
@@ -705,7 +700,7 @@ function pluralize(noun: string, count: number): string {
 
 /** One shieldcn count badge linking to its catalog section. */
 function badgeLine(ct: ContentType, count: number): string {
-  const anchor = ct.label.toLowerCase();
+  const anchor = `${ct.label.toLowerCase()}-${count}`;
   const alt = `${count} ${pluralize(ct.noun, count)}`;
   const url = `${SHIELD_BASE}/${ct.label}-${count}-${ct.badgeColor}.svg?split=true&logo=${ct.badgeLogo}`;
   return `  <a href="#${anchor}"><img src="${url}" alt="${alt}" /></a>`;
@@ -713,13 +708,13 @@ function badgeLine(ct: ContentType, count: number): string {
 
 /**
  * The count-badge block: one badge per content type, in declaration order,
- * plus a plugins-count badge linking to the marketplace install section.
+ * plus a plugins-count badge linking to the plugins table.
  */
 function buildBadges(counts: Map<string, number>, pluginCount: number): string {
   const lines = CONTENT_TYPES.map((ct) => badgeLine(ct, counts.get(ct.label) ?? 0));
   const pluginsUrl = `${SHIELD_BASE}/Plugins-${pluginCount}-059669.svg?split=true&logo=ri:RiPuzzle2Fill`;
   lines.push(
-    `  <a href="#as-claude-code-plugins-recommended"><img src="${pluginsUrl}" alt="${pluginCount} ${pluralize("Plugin", pluginCount)}" /></a>`,
+    `  <a href="#plugins"><img src="${pluginsUrl}" alt="${pluginCount} ${pluralize("Plugin", pluginCount)}" /></a>`,
   );
   return [BADGES_START, ...lines, BADGES_END].join("\n");
 }
@@ -1250,18 +1245,15 @@ function readGuides(itemNames: Set<string>, pluginNames: Set<string>): PageGuide
     });
 }
 
-/** The README plugins table (between the plugins markers). */
+/** The README plugins table (between the plugins markers): each plugin linked to its page. */
 function buildPluginsTable(rows: PluginRow[]): string {
   if (rows.length === 0) {
     return [PLUGINS_START, "", "_No plugins yet._", "", PLUGINS_END].join("\n");
   }
   const lines = [
-    "| Plugin | What you get | Install |",
-    "| --- | --- | --- |",
-    ...rows.map(
-      (row) =>
-        `| **${row.name}** | ${inlineDescription(row.description)} (${row.contents}) | \`/plugin install ${row.name}@${REGISTRY_NAME}\` |`,
-    ),
+    "| Plugin | Contains |",
+    "| --- | --- |",
+    ...rows.map((row) => `| [${row.name}](${SITE_URL}/plugins/${row.name}/) | ${row.contents} |`),
   ];
   return [PLUGINS_START, "", ...lines, "", PLUGINS_END].join("\n");
 }
