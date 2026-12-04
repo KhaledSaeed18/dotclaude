@@ -2,6 +2,19 @@
 
 Thanks for your interest in adding to this registry. It distributes four kinds of Claude Code extension: **skills**, **agents**, **commands**, and **hooks**. This guide covers how the repo is structured, how to add an item, and the conventions every item follows.
 
+By taking part in this project you agree to follow its [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Ways to contribute
+
+You do not need to write code to help. Each of these has its own form under [new issue](https://github.com/KhaledSaeed18/dotclaude/issues/new/choose):
+
+- **Report a bug** in an item, a plugin install, the catalog site, or the tooling.
+- **Propose a new item** (skill, agent, command, or hook). Opening a proposal before a large pull request saves you work if the idea does not fit.
+- **Suggest an improvement** to something that already exists.
+- **Ask a question** about how an item works or how to install it.
+
+Security problems are the exception: report them privately as described in [SECURITY.md](SECURITY.md), never in a public issue. If the catalog site or the docs are hard to use with your browser or assistive technology, see [ACCESSIBILITY.md](ACCESSIBILITY.md).
+
 ## Prerequisites
 
 - Node.js `>= 20`
@@ -109,6 +122,8 @@ runs the bundled hook scripts from their installed paths, including that the
 deny rules still block what they claim to. It needs no auth and leaves nothing
 behind.
 
+If you changed anything under `site/` or `scripts/site-pages.ts`, also run `pnpm test:e2e` and check the change with the keyboard alone ([ACCESSIBILITY.md](ACCESSIBILITY.md) lists what the site commits to).
+
 Then confirm:
 
 - The item earns its place (a reusable, multi-step procedure with judgment, not a one-liner).
@@ -121,7 +136,7 @@ Commit messages follow [Conventional Commits](https://www.conventionalcommits.or
 
 ## Continuous integration
 
-Three workflows run on every pull request:
+Three workflows cover every change:
 
 - **pages** ([.github/workflows/pages.yml](.github/workflows/pages.yml)): deploys `site/` to GitHub Pages at [dotclaude.khaledsaeed.tech](https://dotclaude.khaledsaeed.tech) after `validate` succeeds on a push to `main` (it waits for both the unit gate and the e2e job, and redeploys on every green push). The site is static with no build step; it renders the generated `site/data.json`, so an item change reaches the site on the next merge with no site edits. Preview locally with `python3 -m http.server 4173 --directory site`.
 - **validate** ([.github/workflows/validate.yml](.github/workflows/validate.yml)): typecheck, lint, test, `pnpm coverage` (90% floor), `gen:check`, registry validation, plugin-manifest validation, and the `pnpm smoke` install test.

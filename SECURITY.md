@@ -1,5 +1,9 @@
 # Security policy
 
+## Supported versions
+
+There are no release branches. Only the latest commit on `main`, which is what the shadcn registry, the plugin marketplace, and the catalog site all serve, receives security fixes. If you installed an item earlier, reinstall it to pick up a fix.
+
 ## Reporting a vulnerability
 
 If you find a security issue in this registry or in any item it ships, please report it privately rather than opening a public issue.
@@ -22,4 +26,5 @@ The items here are prompts and small scripts that run inside your own Claude Cod
 ## Good to know
 
 - The `command-guard` hook is a deterministic safety net, not a sandbox. Do not rely on it as your only protection against destructive commands.
+- Please give the maintainer a reasonable chance to ship a fix before disclosing an issue publicly. Reporters are credited in the advisory unless they ask not to be.
 - CI runs secret scanning and a dependency audit on every change. See [.github/workflows/security.yml](.github/workflows/security.yml).

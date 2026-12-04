@@ -1,5 +1,11 @@
 blank_issues_enabled: false
 contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/KhaledSaeed18/dotclaude/security/advisories/new
+    about: Please report security issues privately through a GitHub security advisory, not a public issue.
+  - name: Browse the catalog
+    url: https://dotclaude.khaledsaeed.tech
+    about: Search every skill, agent, command, hook, and plugin, with install commands, before proposing a new one.
   - name: Claude Code documentation
     url: https://docs.claude.com/en/docs/claude-code
     about: Questions about Claude Code itself (not this registry) are best answered in the official docs.

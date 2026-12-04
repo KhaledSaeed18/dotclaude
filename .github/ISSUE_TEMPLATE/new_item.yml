@@ -1,10 +1,14 @@
 name: New item proposal
 description: Propose a new skill, agent, command, or hook.
+title: "proposal: "
 labels: ["proposal"]
 body:
   - type: markdown
     attributes:
-      value: Propose a new extension. An item earns its place when it encodes a reusable, multi-step procedure with judgment, not a one-off instruction.
+      value: |
+        Propose a new extension. An item earns its place when it encodes a reusable, multi-step procedure with judgment, not a one-off instruction.
+
+        Browse the [catalog](https://dotclaude.khaledsaeed.tech) first to check it does not already exist, and see [CONTRIBUTING.md](https://github.com/KhaledSaeed18/dotclaude/blob/main/CONTRIBUTING.md) for the conventions every item follows.
 
   - type: dropdown
     id: type
@@ -22,7 +26,7 @@ body:
     id: name
     attributes:
       label: Proposed name
-      description: kebab-case, and unique across all items.
+      description: kebab-case, and unique across all four item types.
       placeholder: dependency-audit
     validations:
       required: true
@@ -48,7 +52,7 @@ body:
     id: trigger
     attributes:
       label: When it should fire
-      description: The situations and phrasings that should load it (for a skill) or delegate to it (for an agent). This becomes the description.
+      description: The situations and phrasings that should load it (skill), delegate to it (agent), or the event it runs on (hook). This becomes the "Use when ..." clause of the description.
     validations:
       required: true
 
@@ -60,10 +64,30 @@ body:
     validations:
       required: true
 
+  - type: textarea
+    id: source
+    attributes:
+      label: Prior art or source
+      description: If this adapts or is inspired by existing work, link it and name its licence. Only MIT, Apache-2.0, CC0, CC-BY, BSD, or ISC sources can be adapted.
+    validations:
+      required: false
+
+  - type: dropdown
+    id: contribute
+    attributes:
+      label: Will you open the pull request?
+      options:
+        - "Yes, I will contribute it"
+        - "No, I am only suggesting it"
+    validations:
+      required: true
+
   - type: checkboxes
     id: checks
     attributes:
       label: Before submitting
       options:
-        - label: I searched the catalog and this does not duplicate an existing item.
+        - label: I searched the catalog and existing issues, and this does not duplicate an existing item or proposal.
+          required: true
+        - label: I agree to follow this project's [Code of Conduct](https://github.com/KhaledSaeed18/dotclaude/blob/main/CODE_OF_CONDUCT.md).
           required: true

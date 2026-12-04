@@ -1,17 +1,51 @@
 name: Bug report
-description: Something in this registry is broken or behaves unexpectedly.
+description: An item, the catalog site, or the tooling is broken or behaves unexpectedly.
+title: "bug: "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
-      value: Thanks for the report. Please fill in enough detail to reproduce it.
+      value: |
+        Thanks for the report. Please fill in enough detail to reproduce it.
+
+        Found a security problem? Do not open a public issue. Report it privately through the [security policy](https://github.com/KhaledSaeed18/dotclaude/security/policy) instead.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Which part of the project is affected?
+      options:
+        - Skill
+        - Agent
+        - Command
+        - Hook
+        - Plugin or marketplace install
+        - Catalog site
+        - Documentation
+        - Tooling or CI
+    validations:
+      required: true
 
   - type: input
     id: item
     attributes:
-      label: Affected item
-      description: Which skill, agent, command, or hook? Use the name, or "tooling/CI" if it is not item-specific.
+      label: Affected item, plugin, or page
+      description: The item or plugin name, the page URL, or the script. Leave blank if it is not specific to one.
       placeholder: git-commit
+    validations:
+      required: false
+
+  - type: dropdown
+    id: install
+    attributes:
+      label: How it was installed
+      options:
+        - shadcn CLI (npx shadcn@latest add)
+        - Claude Code plugin marketplace
+        - Copied by hand
+        - Working in a clone of this repository
+        - Not applicable
     validations:
       required: true
 
@@ -19,7 +53,14 @@ body:
     id: what-happened
     attributes:
       label: What happened
-      description: What went wrong, and what did you expect instead?
+      description: What went wrong? Include the exact error or output if there is one.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
     validations:
       required: true
 
@@ -35,13 +76,35 @@ body:
       required: true
 
   - type: textarea
+    id: logs
+    attributes:
+      label: Logs or output
+      description: Paste any relevant terminal output. It is formatted as code automatically. Remove secrets and tokens first.
+      render: shell
+    validations:
+      required: false
+
+  - type: textarea
     id: environment
     attributes:
       label: Environment
-      description: Claude Code version, OS, Node and pnpm versions if relevant.
-      placeholder: |
-        Claude Code:
-        OS:
-        Node / pnpm:
+      description: Fill in what applies. For the catalog site, give the browser and any assistive technology instead.
+      value: |
+        - Claude Code version:
+        - OS:
+        - Node / pnpm:
+        - Browser (site issues):
     validations:
       required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and this is not a duplicate.
+          required: true
+        - label: This is not a security vulnerability (those go through the security policy).
+          required: true
+        - label: I agree to follow this project's [Code of Conduct](https://github.com/KhaledSaeed18/dotclaude/blob/main/CODE_OF_CONDUCT.md).
+          required: true
