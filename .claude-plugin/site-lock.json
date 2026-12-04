@@ -1,0 +1,706 @@
+{
+  "https://dotclaude.khaledsaeed.tech/": {
+    "hash": "6b4e88a325f82b5ec44c77efea106180cc578062cb6f5d735aace6545a676ef9",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/agent/architect-reviewer/": {
+    "hash": "7164fa9d93b062e3a396d685bd5aa5d9e9f3cc71d6218e62ff635a51318bc5fe",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/agent/code-explorer/": {
+    "hash": "555f06dd293ee24e83466a4068444c1a2ebd1f2284354d6af81295aa9204f50e",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/agent/code-reviewer/": {
+    "hash": "0b6bcb0f01eacfbcb0c1a4dbb1b10b5e419dc5eb6b768f3b02b6a89f6a85a810",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/agent/code-simplifier/": {
+    "hash": "eac3af9f5207e6404d60dcba62a2c1dccf5ad00d9a2c48c452b40da90a941fb7",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/agent/debugger/": {
+    "hash": "60a7cb31edf9a996b054239c3dea92543b259ec8143cb5342b7db7a4297180c2",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/agent/deep-research/": {
+    "hash": "f80b1644148c8a17ca2a316c94671f1129188b047973656203abd2fb44bf0a61",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/agent/deploy-reviewer/": {
+    "hash": "9c7a3094190bd87f8edc45a09e9deae1164cfe1975fc4c55f413ce196ad2787b",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/agent/docs-writer/": {
+    "hash": "3405908d9090d7a652d5acf1c76d7d3ef35b7f510bd70ac817adf2c8b14f38fe",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/agent/error-detective/": {
+    "hash": "3154f8fc268953c7ee4fad489bbea01ca5357bc90ff86e96ff5920691045d0b3",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/agent/migration-planner/": {
+    "hash": "514c7ec296e7a4dfbf23cc672e350c8fb10abbca961745db61cb748086f4d35c",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/agent/paper-critic/": {
+    "hash": "cc0912bb33c401f12e199cb4406ab61b1c923f531d9ceaa5b7cd20467fe1ca55",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/agent/performance-engineer/": {
+    "hash": "365a19c58262116f947e2c0d5980a06b1996f4b40271a1bb5477bccd635ce181",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/agent/security-auditor/": {
+    "hash": "526884d148278eb66a3ca74cab19fcf36d222f65a624688c2a19b6a0857ed234",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/agent/silent-failure-hunter/": {
+    "hash": "baaf0d43825f41c6cf865c424a30dfe00c615109d49abd5cc56920151a6bfb78",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/agent/test-gap-analyzer/": {
+    "hash": "febd1a56bd7bbf92955fd9c6afb03b92d348369ce2e8a42ae61b3da9f6bf908e",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/agent/thesis-reviewer/": {
+    "hash": "8acd30062f18b88ce208c89fcfad9a95a1b27fa472f5aa0f38e8d59e316db598",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/agent/type-design-reviewer/": {
+    "hash": "86552e388c7403138718e5b55f277c35a97d5978b2e83a73e35d345bc1ce6f31",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/agents/": {
+    "hash": "07d7e8389876ade0d0fa5f8d201980d486e53ccd84f5074eda1a43ef83ead4d2",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/category/": {
+    "hash": "6b4e88a325f82b5ec44c77efea106180cc578062cb6f5d735aace6545a676ef9",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/category/academic/": {
+    "hash": "4e3fdaf01cff5b75b44726b7008e8238e5ece3e6882d78cf5c929711a4ddfc53",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/category/automation/": {
+    "hash": "940a1506642cedae61ada38349990dc97f7b07ed5c4dc0b661469a599ca69f8c",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/category/context/": {
+    "hash": "73055d8a2463ea1b95ff436b011d56def99a8f5aae4f3a5760b7ea590b360a12",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/category/deployment/": {
+    "hash": "0c8f6130a5b5e8674c972468f279602e86c9d1a92985a951e82ef842e6a9b265",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/category/documentation/": {
+    "hash": "fab6b4ca58127989c0a40a21e8f92b5031924cc21469580141cf839b91392fac",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/category/engineering/": {
+    "hash": "7756d8d0b682615d375255a7c3ca5dd5389ccc82be40ef13bf69e8b7d664194e",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/category/observability/": {
+    "hash": "314503409e26656165ce6c082c2672cb974baec2f68b747fc0dea7126f95cbb6",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/category/productivity/": {
+    "hash": "5a5f7534272539cbb3819fb1c7c15eae860bef554a00ddbb13f362b0ae6eb914",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/category/research/": {
+    "hash": "4f46938b33fa05a3b71493873607b62e628a162ded3f851a61004dbcb77bcb53",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/category/review/": {
+    "hash": "6b8ddd99b7ea8b4eb0a59137c855ff9ef5b29fe3c57d9d82919cae0b38d4b523",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/category/security/": {
+    "hash": "04bbc500c8079ef6ec3644b7090a65a689170e162ea3a2815bcbf6e73cc90923",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/category/testing/": {
+    "hash": "1392eb922f041071dea5a81fdf038e8cc7859995a0f47b99315dd49ca8808537",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/category/version-control/": {
+    "hash": "80d3552d442966c0f1bb6df1d0c87af0bbcf05dcace69a765e8408b55182d6e7",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/category/workflow/": {
+    "hash": "060a596798dd9d2b9142b327f7b2ab2f28e02f5dcd9798f7d15022850c82b317",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/category/writing/": {
+    "hash": "d7714b4dac1807347a461029c0e6dcd0309ebef780551c42875eab64b88ce07d",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/command/adr/": {
+    "hash": "495235987d817691bf4d08c44f69714e0e56834c7af3c385ae719bffd399804e",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/command/clean-branches/": {
+    "hash": "66e46c2f3b8b3abfed4518493a2d95cee0b91abdb05b16e6a6f00d9a6ddc4050",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/command/commit/": {
+    "hash": "c54de5a67086f9500bdbf8ff750681b4cced9615c62014c0dc04d1bc8515db87",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/command/cutover/": {
+    "hash": "d3afc5415262cad027ec8063933552e12e6aacc4887efe6954645f3efd4cb262",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/command/deploy-setup/": {
+    "hash": "b9a52419a82aff5b0497804cca26467c1f309a923a029a0287e26a6e4168e820",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/command/deploy-verify/": {
+    "hash": "5fe64a6ed6606039fa53c01103644a8b1f327c20b4a2329506160ff77c12fdfd",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/command/explain-code/": {
+    "hash": "e5d771cb3e05c9b206c6a13bf6f88698691bf0cf7f64976b00e89a98c607612d",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/command/feature/": {
+    "hash": "1aeeb7835a4136eacd853966bae5c9a53bd2c7f5838ad030639f055cef72d8e7",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/command/pr/": {
+    "hash": "7add9133da5b7fee27be5bc9e11e7f2091373e4ad233c9a531bf45646170f431",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/command/prime/": {
+    "hash": "d649dfa43009cc3b05d9ee72ffd90706172b61e5081cbdaf4167921980e54ea5",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/command/research-log/": {
+    "hash": "a0921de940b185520267fc911e17ea9443fa1fbda07b1a0a2aa716c335667805",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/command/review-pr/": {
+    "hash": "0b46f87c44b861f311c1b55348e5a92814571371550e39117086ab7d4daa4e87",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/command/security-audit/": {
+    "hash": "b8131495d39a027f9ac9c16243158f00e3d92f584a202aee0562da9c0dca183e",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/command/thesis-chapter/": {
+    "hash": "545c5b97fba014f5934e0eb19c1e982d5a636f8c29bf2b8fff657463d4fbca2e",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/command/thesis-progress/": {
+    "hash": "07ae095cf5759a96d4edd04ee97810adb60150028f80d0972e4eac1ea2bdf0ec",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/command/todo-triage/": {
+    "hash": "62a68c9130934747cc0ac04ee8ba3456870f1bfea98dc4b9131a28f10d37e7f4",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/command/weekly-review/": {
+    "hash": "a6e219f80a9e2c0600e7f85fd817e71539503c6b346bc2c3bff9cde2dc252c4e",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/command/write-tests/": {
+    "hash": "c59524bdf0f17ee12dfddb901a085a3e93593966a01ec28d122e6d42882f9798",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/commands/": {
+    "hash": "226b8a371fab55f1b7561434290a269e50145176bb4c365674a2e35e5628cb1e",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/hook/branch-protect/": {
+    "hash": "7982994d16910313e0e3b36ed136eafae3b9fc850d5c3808418a252afc424494",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/hook/citation-guard/": {
+    "hash": "b56e22e6490acdbaed8867f5bea0b6d9c0c85bcda20d31fabf83285dd63b1fba",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/hook/command-guard/": {
+    "hash": "06ffdcf7860799667f37f13cc276e2bcc96c8c501e0e3bcaf1619d7d6169c1a9",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/hook/format-on-edit/": {
+    "hash": "1346d2f6eef02b49a0f59e755d33dde9f0aff793e25a667b701e736af4283031",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/hook/git-guard/": {
+    "hash": "07956d1d5b185f147d744beab6ffe9f588c4fae7a0d43a3ae466c0a7a229f210",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/hook/injection-guard/": {
+    "hash": "808bd222436e6eae0891970943820b09e6195736c9c9ff17d48b93896b81e888",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/hook/notify/": {
+    "hash": "a31cc16b128e723a3e0422b449be395c1e6c48bd90d74b2ddbf390cafa076f86",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/hook/precompact-saver/": {
+    "hash": "1eafdb53b3470d6d95f2e3b67d0fe899dd3226e437cc0ddb4639971d49e702f6",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/hook/sensitive-file-guard/": {
+    "hash": "4e73cd11a0d117ee3c8f656684275cdf3de3c75b7ff263018891dc3a909c5898",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/hook/session-context/": {
+    "hash": "9a96551d51c99749ce7a5869da1978c466951f4c11f3bca2df956bb05cf5ac7f",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/hook/smart-approve/": {
+    "hash": "d8fdb720f2589992f5353a990860b547996f8e54c5849367ed3cb4f7fd89a0c6",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/hook/stop-gate/": {
+    "hash": "c674e8ab4adaf8772acf2adf8aaa22cf133582d0860f6ea394a89c451d4de68b",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/hook/subagent-summary/": {
+    "hash": "9b4786b29e309c4e4b579318c294f29c82d4b167d94964fa85863cf7af0b1474",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/hook/tool-call-logger/": {
+    "hash": "eb47885dede089b31e7f3a5755fd85aab55890531a0243b1ec8664cc246c79cc",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/hook/typecheck-on-edit/": {
+    "hash": "bad4511cc60eb0ca1d4cb5f643f0b8add1bc1ca7d9b5a82ab8f971a6d44d03bf",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/hooks/": {
+    "hash": "a53053f7dd3df8790160c3dd7a962535a352290baf2095795433dec7cf9cb801",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/install/": {
+    "hash": "6b4e88a325f82b5ec44c77efea106180cc578062cb6f5d735aace6545a676ef9",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/plugins/": {
+    "hash": "6b4e88a325f82b5ec44c77efea106180cc578062cb6f5d735aace6545a676ef9",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/plugins/deploy/": {
+    "hash": "68d833b601985ff910f59dafcf8cc81b51e8fd5a1afb7ddc34ccdc195757fcfe",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/plugins/docs/": {
+    "hash": "a3d3a7da57db67af75eb495d7b481d9148eadd5f938e9ac82c1b03e88dc0e725",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/plugins/engineering/": {
+    "hash": "77062ad6ec60146d5028a96d0fe171bbaaef26241911809c4cfd25f844910b84",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/plugins/format-on-edit/": {
+    "hash": "c071d5c7f818185b4f0bb27807b6276bdef61090dc5bc0f6c5383422c5a8b79e",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/plugins/git/": {
+    "hash": "2fad4e7fd40697dcbd21937ba41dd300ceb9146b62725def434429b0afe49a4e",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/plugins/notify/": {
+    "hash": "c037026477a8f7da29a38caca9df3c646291ebedccd5ddc8dccabb21d6df8b40",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/plugins/pr-toolkit/": {
+    "hash": "1c2d027651ffd8bdcde0dc3b161b1bc5f7e47be01c331ddfdecc84848fb95f5c",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/plugins/precompact-saver/": {
+    "hash": "f08d193f006bc85eb8a737e164569b897dcde7e3a217d58ae88729673c5291ee",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/plugins/productivity/": {
+    "hash": "29db4e7231648ca32080156fadd24ac9e2b1fcb188596a1e1088834eade21a67",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/plugins/research/": {
+    "hash": "32419a17de0be8ea7d530e9a809f86ce1bde0d870d02994526afa55ea26b45e0",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/plugins/security-hooks/": {
+    "hash": "65a3c92f6eff3a1628ec5803da40392f46bc87d993357e874fd5b1c6b8a07680",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/plugins/security/": {
+    "hash": "9b7ee7dfa2ff3de2000ff1b4d8c18f4c3f7bd5f46303f1ad492f1fea79b67c92",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/plugins/testing/": {
+    "hash": "c1a74876487a3456157d9bdceb585165567f816c2428034f3407a593ac430ef2",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/plugins/thesis/": {
+    "hash": "d8a564d1cdf068c0eb20c948f9c574b17f8ac2a5f1c9425e9bfbb3bc9bce312a",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/plugins/tool-call-logger/": {
+    "hash": "f920f9ef6ff6aa3c7d9f01831541327cf08660f46d936dbf875a9e8e95484c1d",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/plugins/workflow-hooks/": {
+    "hash": "dc0141575a4729b9ce194032d5fa158f0e1b777046f672597277bd43cf4f8f99",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/plugins/writing/": {
+    "hash": "2d97591c6b8b49e4e1e0c632ae970def39e74f8e2f206b4813d5f6f2bdd28b87",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/academic-writing/": {
+    "hash": "bee20d2a04c1b4fbf1405118b34b9ba2ad7717793c9e724b485771212580d11c",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/accessibility-audit/": {
+    "hash": "357f59aee87ff7cf9938e3220ae7573f25c13379ee034d7585e2dcae205b41b1",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/adr-writing/": {
+    "hash": "dbb26e1591aec3afef1d7ffa2351743f3efc2291fe951b124f50b507c018cc40",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/adversarial-reviewer/": {
+    "hash": "6858cfc96e64f43b700e0a3273761298daeb603316fad1a4c4f92f3dc6c9b350",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/api-design-review/": {
+    "hash": "4ea667836abf76e2d5a6bd8c215f22aa1a8d0f3310d0bc0e06808935e06099ad",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/benchmark-reporting/": {
+    "hash": "0f3f23cbd1b880ef91a32c2069ca9a7083a73773a03df7797f048474d4cf9b61",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/bibtex-manager/": {
+    "hash": "5923906eb013f9139ed52ad7001766cd5b6fcc935494009cd29292ad35345b6f",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/brainstorming/": {
+    "hash": "ca37b3eb852b5fa32a6aebf51fd1d4b20569af61a7dd8c59b47296486e4f1781",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/business-name-check/": {
+    "hash": "ecb59edd71a3f7156a38415e12036c62f8d7fe76c31dd6436785d0e69bebb949",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/changelog/": {
+    "hash": "148656204875107f371e0e039e1b99c7c4eae8d02d6e8bdb5171cf5ce81f1f0d",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/citation-graph/": {
+    "hash": "1cd93aac93ad2685fce1fa8fd8b1cf9665a46b3f23fa7cc323c2bc74d331e6b5",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/citation-verifier/": {
+    "hash": "863dba9f80b64a795fb731de71e17b3985e127c61e7e61ce60718781117ba3d5",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/code-review-response/": {
+    "hash": "d92076eae1a9fbbe6dddae1aedff355e65cda7b87ff077a4deeef024933bc67d",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/coolify-image-app/": {
+    "hash": "4cc8570ab8ba163364152685fed0ee2f681b9c8c54a6f6b3e3fd92d43f7f9f71",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/coolify-vps-baseline/": {
+    "hash": "b55e39c11cf2158616af3496f640d3e91ad520041802bc140c1a33e2eb92f32d",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/create-agent/": {
+    "hash": "d180a12e647d0844c6eee77d381971c2561ce2b0c06014741dcba1440fefc5d0",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/create-command/": {
+    "hash": "6d6fb6e901cbe4cadd98af25b2fb8fc0e6732cd9c9db9a1e26104b16931b97c7",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/create-hook/": {
+    "hash": "e7108d135142949ea98f4fdd003c69db57c0d7419c3ea63a3f140202a00dc5f7",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/create-skill/": {
+    "hash": "dd8fdcfb4d3528d90650d8ba5b1a33d168d2dabcb515c8f30ace4d0e67235b56",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/db-migration-safety/": {
+    "hash": "b2fc9ce306d58c25a892d27548f1503f8aa7d04e4e3e50aece7ea11c0a4ede68",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/decision-log/": {
+    "hash": "edbf2697b2d0cafba74f4c23af592ad8901a3f497808e2f8bf4f6d828e3db14a",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/dependency-audit/": {
+    "hash": "7d8e4ad12220fe6d6a48e28dd87a67f4542c92c35226516b080244ac53f567ed",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/dependency-upgrade/": {
+    "hash": "f02d11a5716cf11a1605dbfe42093d21525e06c9e1f4649bd56d464d8595bfba",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/deploy-verification/": {
+    "hash": "3f800b85e9c4f966fc50b798741a38f4eb73e7444a17ae1eec81a57614b8283f",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/design-science-methodology/": {
+    "hash": "690cf6056991672526b24f4cc43c4384a2729961bc1149803d9942c7ac9ef93e",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/dockerfile-best-practices/": {
+    "hash": "ae06546e23f59db4f007fae2ffae4bbdc24b0ed1af8f9bb5800671f414e8478a",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/docx-thesis/": {
+    "hash": "b0e3a5132ae73a6e833ec2821e3cbf0b5fb1aabfc67ea67b73a8f1d3e133c398",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/email-draft/": {
+    "hash": "c905f3dbfcb69129e736731d49233c31b043ae841092363ed797ce2fd3846170",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/error-handling-patterns/": {
+    "hash": "9dbc2d25d64de51900ea408afd2720e32fed09afef35af355874379eed335dac",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/executing-plans/": {
+    "hash": "73bb9af50c1425d796e09355a7c4232ad60a403dd29b3e000ddb030f8cb54e83",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/experiment-reproducibility/": {
+    "hash": "2c5b823dec7d730b1b77a95dee2c7a3d1fce68a5697404702ae6d04e808addc5",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/explain-codebase/": {
+    "hash": "904609df8334a7405e454ac58c969f7fa2366901d825fbb691167af02b78cd73",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/express-prisma-coolify-image/": {
+    "hash": "cdcf80d3a4aafd47785bf60f496b2e25e7cf0d26b01bbc8830be38069bde5bd8",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/finish-branch/": {
+    "hash": "53f570d40df948fc3545bbbae65acbcfe2207943b372539413eacbaf36326380",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/fix-ci/": {
+    "hash": "f5a8f7e2ae1ee2505387ed17109c800be944d1341a4d3fa18b8687f461f65192",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/ghcr-coolify-pipeline/": {
+    "hash": "d21b06d56857e4127069e522378a6d8438b0d0ddfae1423c624c4d69ce752f63",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/git-commit/": {
+    "hash": "3021ee78023957f1ecaa501317df8244b8d2a1c234ae93263793b1401225c8b8",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/git-undo/": {
+    "hash": "e01c755b99a12ba1b5895672ac0a0b0cf4f062e6df9e02bec0e0651e7e6a8f88",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/git-worktrees/": {
+    "hash": "4549bb0aba9395c5383e8ff38b943d168da299eb2feb5aca524d2ab8974c2f9b",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/github-actions-pipeline/": {
+    "hash": "448d172b3cdf2ef89a85fcc496910bf2825969cfc361810f7d8f441aac1d8984",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/gitignore/": {
+    "hash": "fbd291ed8fd47a4fe4a81c24c9dce98aafaa219076e593ae6bbcacfce3148f9b",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/grill-me/": {
+    "hash": "741f2261bf4e1e1b755b7082b1ade57dfeddd1b620db812b4c1523567f703f4b",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/grill-with-docs/": {
+    "hash": "be4e453a703013c2cb70f99bee318d4ad3c421664d35e8e364342cca0d3b11a0",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/handoff/": {
+    "hash": "b6caf6ae9c0c13c4cd824bf2fb541aa193c46424ce661f3cc7cfc688e8c3c64e",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/humanize/": {
+    "hash": "1b088938dc566d20dc920feaa7426751d0eeaa3879096cbda28827dbf9066de0",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/incident-postmortem/": {
+    "hash": "7d65c6b0290639a243293d0182dacc68b96a6dfa29ba74df5eeaf697dfb3cc1f",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/issue-writer/": {
+    "hash": "48c87b08cfa8b4793223f70e428a92a1fc264307cc51901db067ca75e014320b",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/latex-toolkit/": {
+    "hash": "5bb00deb4191430fee6df68c5b2535462c6cccc31555293269705b0a92420e6a",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/learning-plan/": {
+    "hash": "c95ab42f1b9182827c7216d956ba41052b44c7cf1d96a48daf512bcbc39e6d71",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/lit-review-synthesis/": {
+    "hash": "58e7d6ecdb5c74859857058c6dfcc4420634c728e132ca0630085653570cecbb",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/literature-search/": {
+    "hash": "5172d4de0538c106251d42447f5a1e047944898e1dcbbd8d14794617085e0ff7",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/live-domain-cutover/": {
+    "hash": "645e7eee65211a63532cb0571ef98134c2596f9f6ffc6143a4f3f10e3cf962f4",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/logging-and-observability/": {
+    "hash": "10a28c374db978437d2b1baf36707434e57d941df89f448e31fe5e753cbe4892",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/meeting-notes/": {
+    "hash": "6b82cdd8f0aed0f53f09ca8a7b506d497b74edfddc0f5880915f190afd7bd882",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/merge-conflict/": {
+    "hash": "4982d9da8346b0606d8e28fc10e3b084ee7567c0d40c8e58a23f5b46336eedb0",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/nextjs-coolify-image/": {
+    "hash": "170c908217ee9ad6033d5dfc916f8f0aa4a38f4df56390b02e7599327485faf1",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/openapi-spec/": {
+    "hash": "030e0126a059a62ed2681ff2458aaf5c56f73d25771b828ff404aca5e58932fb",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/owasp-security/": {
+    "hash": "0781364213ccfe6343f51fc1b75861a20605ebbe471afdeb54223ee4d7cd2a62",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/paper-reader/": {
+    "hash": "f2d008fdf4276d3bc5c37c262b5c0fcfc68b781cd5ec26e91b03aa98699e8373",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/parallel-agents/": {
+    "hash": "5678dbd0a6b751b9e01b36945035b13224c64886e23babd1a2167db11fcceda5",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/performance-optimization/": {
+    "hash": "213da69dbd8da8bcb568833eea56fda078df8782440edba4ebd29d7dd1b221dd",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/pr-description/": {
+    "hash": "954fd3f908af802c900dadc579acb47695c0d6b22939fcd4c124bb0c47950a6a",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/presentation-outline/": {
+    "hash": "90f8989387f546d8c1ad4c660e5bfcce18f6dcbab50871e894a0cbafc575f871",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/project-name-check/": {
+    "hash": "50344f80d05ff9a5667b8c3ce4cc94508174da33933c743d2f32d4788768842e",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/proofread-academic/": {
+    "hash": "1dfdd104d80e6bf18c5ddf0e33fff3e54fd55a20136535261d0c4a9c73a6c457",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/proxy-client-address/": {
+    "hash": "92d1c4b8eb4c86bbeb6b8ebcf79c8ec41c8ac5b4b1cfd940c2dea0d01fc3f2b0",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/readme-writing/": {
+    "hash": "fda3f13a7780ddd0b418b31662c08c0963ce631ff40f116f6b759b4f3b93a02b",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/refactoring-recipes/": {
+    "hash": "0052f537bf98d4f48df4f5fe579d02890279cc7e8025629788e1a7439e4df33f",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/release-tag/": {
+    "hash": "cc1e01a1c2f8b811e8614967a7871cb9728bce2c363787d18e888011e17d3c7d",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/research-figures/": {
+    "hash": "6a48161f24af306dc242595fa09b27193d9689be8c70e142609b89e96ffe0cfe",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/research-methodology/": {
+    "hash": "89f6d5ed651f75b5786a485b272fbf7226e810580bcaf8a6b074d6559ac01c6a",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/research-question/": {
+    "hash": "d8b4ad9ebb0fdee43175ef753385600d52b532f425035d9eb2c7e6c296b847e3",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/secret-scan/": {
+    "hash": "2c469256febe4dee67f6633c962bf2a66bf07e7a5ce648a5c5285c54405a3ac6",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/solid-principles/": {
+    "hash": "7250b5df673c708e1177b7c0ba0d0d8efaa5e0abe51d10e30466d94e3c21b5a2",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/standup-summary/": {
+    "hash": "d87278044475c7b24293b6a0f2b8e2b391f1b1575a15579b99a8520bde92a395",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/statistics-advisor/": {
+    "hash": "0a3ea432b4d6ebb9393bc21fb78333ccd3df246858384b69dc183a178a155015",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/supervisor-update/": {
+    "hash": "464f9dddf5c5b9514c646a7879ff9d897a08bee25ec1e7d26d3d4efcbac950dd",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/systematic-debugging/": {
+    "hash": "a7d805556344a5794e274ae3974d9236d8a32473545d21d2c913c9ffac95ced0",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/systematic-review/": {
+    "hash": "5880b25d0a581e21aa0ab2d91396a678b4046cce374aa2d415968b6466c25935",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/technical-writing/": {
+    "hash": "99455053fe4c6e3c311cbcbbab9053e2aceca8cbf5b95944eea260110725ea0e",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/test-driven-development/": {
+    "hash": "e989bb8a9b3c5b7f9cefb35ebc6424ee1fb8f3a3a3093ee75954e9d62686ba71",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/thesis-proposal/": {
+    "hash": "7834f8a0be95d66642fc1f190a92eb91ed4146295b5d42c3c75a95610be949e6",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/verify-completion/": {
+    "hash": "07aac9bebe3996271175067390fe689372d4ea21ab2ab26dbbe153b588bad14c",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/vps-ops-toolkit/": {
+    "hash": "6da101e6084bb7dbe4feb79924aabda5c3d0811b2b62214852fdf5f17f244678",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/webapp-testing/": {
+    "hash": "8facb333758dac27278ee782713c37320e0e10b399cc2c5f236545ddf490d6d4",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skill/writing-plans/": {
+    "hash": "17c58bac028fd53c4b9f7bf8ca6cfae4d6a0a94a3d157ccae8793f71608bd859",
+    "modified": "2026-11-30"
+  },
+  "https://dotclaude.khaledsaeed.tech/skills/": {
+    "hash": "96a578a09d44169bb3c97a506d06faed03813412fe3863a25d1ed5f101e00c04",
+    "modified": "2026-11-30"
+  }
+}

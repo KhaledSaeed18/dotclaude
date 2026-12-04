@@ -471,13 +471,21 @@ function relatedItems(model: PageModel, item: PageItem): PageItem[] {
   return [...sameType, ...rest].slice(0, 6);
 }
 
-function itemList(site: string, items: PageItem[]): string {
+/**
+ * A linked list of items with their one-line summary. With `detail`, each
+ * entry also carries the item's full description (what it does and when it
+ * fires), so a page that only lists items still says something of its own.
+ */
+function itemList(site: string, items: PageItem[], detail = false): string {
   if (items.length === 0) return "";
   return `<ul class="doc-list">${items
-    .map(
-      (item) =>
-        `<li data-type="${item.type}"><span class="dot" aria-hidden="true"></span><a href="${escapeAttr(itemUrl(site, item))}">${escapeHtml(item.name)}</a><span class="desc">${escapeHtml(item.summary ?? metaDescription(item.description))}</span></li>`,
-    )
+    .map((item) => {
+      const more =
+        detail && item.summary && item.description !== item.summary
+          ? `<span class="desc">${escapeHtml(item.description)}</span>`
+          : "";
+      return `<li data-type="${item.type}"><span class="dot" aria-hidden="true"></span><a href="${escapeAttr(itemUrl(site, item))}">${escapeHtml(item.name)}</a><span class="desc">${escapeHtml(item.summary ?? metaDescription(item.description))}</span>${more}</li>`;
+    })
     .join("")}</ul>`;
 }
 
@@ -503,7 +511,12 @@ function websiteNode(registry: PageRegistry): unknown {
 
 /* Item page ------------------------------------------------------------------ */
 
-function buildItemPage(model: PageModel, item: PageItem, source: PageSource): string {
+function buildItemPage(
+  model: PageModel,
+  item: PageItem,
+  source: PageSource,
+  modified?: string,
+): string {
   const { registry } = model;
   const type = typeOf(model, item.type);
   const url = itemUrl(registry.site, item);
@@ -652,6 +665,7 @@ ${body}
       author: { "@type": "Person", name: registry.author },
       isPartOf: { "@id": `${registry.site}/#website` },
       keywords: ["Claude Code", type.noun, item.category, ...item.plugins],
+      ...(modified ? { dateModified: modified } : {}),
       ...(source.files.length > 1
         ? {
             hasPart: source.files.slice(1).map((file) => ({ "@type": "CreativeWork", name: file })),
@@ -700,7 +714,7 @@ ${body}
 
 /* Plugin page ---------------------------------------------------------------- */
 
-function buildPluginPage(model: PageModel, plugin: PagePlugin): string {
+function buildPluginPage(model: PageModel, plugin: PagePlugin, modified?: string): string {
   const { registry } = model;
   const url = pluginUrl(registry.site, plugin.name);
   const members = membersOf(model, plugin);
@@ -730,7 +744,8 @@ function buildPluginPage(model: PageModel, plugin: PagePlugin): string {
 ${byType
   .map(
     (group) =>
-      `              <h3 id="${group.type.type}s">${escapeHtml(group.type.label)} <span class="n">(${group.items.length})</span></h3>${itemList(registry.site, group.items)}`,
+      `              <h3 id="${group.type.type}s">${escapeHtml(group.type.label)} <span class="n">(${group.items.length})</span></h3>
+              <p>${escapeHtml(TYPE_EXPLAINERS[group.type.type] ?? "")}</p>${itemList(registry.site, group.items, true)}`,
   )
   .join("\n")}
             </div>
@@ -781,6 +796,7 @@ ${byType
       author: { "@type": "Person", name: registry.author },
       isPartOf: { "@id": `${registry.site}/#website` },
       keywords: ["Claude Code", "plugin", plugin.category, ...plugin.keywords],
+      ...(modified ? { dateModified: modified } : {}),
       hasPart: members.map((item) => ({
         "@type": "SoftwareSourceCode",
         "@id": `${itemUrl(registry.site, item)}#code`,
@@ -1295,9 +1311,10 @@ function hubUrls(model: PageModel): string[] {
 
 /* Sitemap and llms-full ------------------------------------------------------ */
 
-function buildSitemap(model: PageModel): string {
+/** Every page URL, in sitemap order. */
+function pageUrls(model: PageModel): string[] {
   const { registry } = model;
-  const urls = [
+  return [
     `${registry.site}/`,
     `${registry.site}/plugins/`,
     `${registry.site}/install/`,
@@ -1305,13 +1322,86 @@ function buildSitemap(model: PageModel): string {
     ...model.plugins.map((plugin) => pluginUrl(registry.site, plugin.name)),
     ...model.items.map((item) => itemUrl(registry.site, item)),
   ];
+}
+
+function buildSitemap(model: PageModel, lastmod: ReadonlyMap<string, string>): string {
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...urls.map((url) => `  <url><loc>${escapeHtml(url)}</loc></url>`),
+    ...pageUrls(model).map((url) => {
+      const date = lastmod.get(url);
+      return `  <url><loc>${escapeHtml(url)}</loc>${date ? `<lastmod>${date}</lastmod>` : ""}</url>`;
+    }),
     "</urlset>",
     "",
   ].join("\n");
+}
+
+/** What decides a page's last-modified date. */
+export interface PageFingerprint {
+  /** The text whose change counts as the page changing. */
+  text: string;
+  /** Repo-relative source paths, used once to seed a date from git history. */
+  paths: string[];
+}
+
+/**
+ * One fingerprint per page URL. A page's date should move when its own
+ * content changes, not when a sibling list or the shared chrome does, so each
+ * fingerprint covers only what the page is about: an item's manifest, a
+ * plugin's or hub's members and their summaries, and for the catalog-wide
+ * pages every item and plugin.
+ */
+export function pageFingerprints(
+  model: PageModel,
+  sources: Map<string, PageSource>,
+): Map<string, PageFingerprint> {
+  const { registry } = model;
+  const line = (item: PageItem) => `${item.key}\t${item.summary ?? item.description}`;
+  const group = (items: PageItem[], lead = ""): PageFingerprint => ({
+    text: [lead, ...items.map(line)].join("\n"),
+    paths: items.map((item) => item.path),
+  });
+  const everything: PageFingerprint = {
+    text: [
+      ...model.items.map(line),
+      ...model.plugins.map((p) => `${p.name}\t${p.description}\t${p.items.join(",")}`),
+    ].join("\n"),
+    paths: [...new Set(model.items.map((item) => item.path.split("/")[0] ?? item.path))],
+  };
+
+  const out = new Map<string, PageFingerprint>();
+  for (const url of [
+    `${registry.site}/`,
+    `${registry.site}/plugins/`,
+    `${registry.site}/install/`,
+    `${registry.site}/category/`,
+  ]) {
+    out.set(url, everything);
+  }
+  for (const type of model.types) {
+    const items = model.items.filter((item) => item.type === type.type);
+    if (items.length > 0) out.set(typeHubUrl(registry.site, type), group(items));
+  }
+  for (const category of new Set(model.items.map((item) => item.category))) {
+    out.set(
+      categoryUrl(registry.site, category),
+      group(model.items.filter((item) => item.category === category)),
+    );
+  }
+  for (const plugin of model.plugins) {
+    out.set(
+      pluginUrl(registry.site, plugin.name),
+      group(membersOf(model, plugin), plugin.description),
+    );
+  }
+  for (const item of model.items) {
+    out.set(itemUrl(registry.site, item), {
+      text: sources.get(item.key)?.raw ?? line(item),
+      paths: [item.path],
+    });
+  }
+  return out;
 }
 
 /** Every manifest in full, one document, for assistants that read llms-full.txt. */
@@ -1354,19 +1444,24 @@ function buildLlmsFull(model: PageModel, sources: Map<string, PageSource>): stri
 
 /**
  * All derived site files, as absolute paths under `siteDir`.
- * `sources` is keyed by item key (`skill/name`).
+ * `sources` is keyed by item key (`skill/name`). `lastmod` maps a page URL to
+ * its last-modified date (YYYY-MM-DD); pages without one carry no date.
  */
 export function buildSitePages(
   model: PageModel,
   sources: Map<string, PageSource>,
   siteDir: string,
+  lastmod: ReadonlyMap<string, string> = new Map(),
 ): SitePageFile[] {
   const out: SitePageFile[] = [];
   for (const item of model.items) {
     const source = sources.get(item.key);
     if (!source) throw new Error(`No manifest source for ${item.key}.`);
     const dir = join(siteDir, item.type, item.name);
-    out.push({ path: join(dir, "index.html"), content: buildItemPage(model, item, source) });
+    out.push({
+      path: join(dir, "index.html"),
+      content: buildItemPage(model, item, source, lastmod.get(itemUrl(model.registry.site, item))),
+    });
     out.push({
       path: join(dir, "index.md"),
       content: absolutizeLinks(source.raw, `${model.registry.homepage}/blob/main/${item.path}`),
@@ -1375,7 +1470,11 @@ export function buildSitePages(
   for (const plugin of model.plugins) {
     out.push({
       path: join(siteDir, "plugins", plugin.name, "index.html"),
-      content: buildPluginPage(model, plugin),
+      content: buildPluginPage(
+        model,
+        plugin,
+        lastmod.get(pluginUrl(model.registry.site, plugin.name)),
+      ),
     });
   }
   out.push({ path: join(siteDir, "plugins", "index.html"), content: buildPluginsIndex(model) });
@@ -1394,7 +1493,7 @@ export function buildSitePages(
       content: buildCategoryHub(model, category),
     });
   }
-  out.push({ path: join(siteDir, "sitemap.xml"), content: buildSitemap(model) });
+  out.push({ path: join(siteDir, "sitemap.xml"), content: buildSitemap(model, lastmod) });
   out.push({ path: join(siteDir, "llms-full.txt"), content: buildLlmsFull(model, sources) });
   return out;
 }

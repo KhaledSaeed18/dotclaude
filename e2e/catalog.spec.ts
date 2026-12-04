@@ -381,6 +381,23 @@ test.describe("plugin pages", () => {
     await expect(page.locator("h1")).toHaveText(plugin?.name ?? "");
   });
 
+  test("a plugin page says what each item does and when it fires", async ({ page }) => {
+    const plugin = data.plugins[0];
+    const first = data.items.find((item) => item.key === plugin?.items[0]);
+    await page.goto(`/plugins/${plugin?.name}/`);
+    const entry = page.locator(".doc-main .doc-list li").first();
+    await expect(entry.locator(".desc").first()).toHaveText(first?.summary ?? "");
+    await expect(entry.locator(".desc")).toHaveCount(2);
+    await expect(entry.locator(".desc").nth(1)).toContainText("Use ");
+  });
+
+  test("the sitemap dates every page", async ({ request }) => {
+    const xml = await (await request.get("/sitemap.xml")).text();
+    const urls = xml.match(/<url>/g)?.length ?? 0;
+    expect(urls).toBeGreaterThan(data.items.length);
+    expect(xml.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g)?.length).toBe(urls);
+  });
+
   test("the install guide has both routes, the comparison and a type explainer", async ({
     page,
   }) => {

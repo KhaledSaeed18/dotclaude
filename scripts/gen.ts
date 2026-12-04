@@ -25,12 +25,19 @@
  * Run `pnpm gen` to write, `pnpm gen:check` to fail if anything is stale.
  */
 
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, sep } from "node:path";
 import matter from "gray-matter";
 import { z } from "zod";
-import { buildSitePages, OWNED_SITE_DIRS, type PageSource } from "./site-pages.js";
+import {
+  buildSitePages,
+  OWNED_SITE_DIRS,
+  type PageFingerprint,
+  type PageSource,
+  pageFingerprints,
+} from "./site-pages.js";
 
 const ROOT = process.cwd();
 
@@ -54,6 +61,7 @@ const ROOT_REGISTRY_PATH = join(ROOT, "registry.json");
 const PLUGIN_META_DIR = ".claude-plugin";
 const MARKETPLACE_PATH = join(ROOT, PLUGIN_META_DIR, "marketplace.json");
 const PLUGIN_LOCK_PATH = join(ROOT, PLUGIN_META_DIR, "plugin-lock.json");
+const SITE_LOCK_PATH = join(ROOT, PLUGIN_META_DIR, "site-lock.json");
 const MARKETPLACE_OWNER_EMAIL = "khaled18saeed@gmail.com";
 /** Where the generated per-plugin trees live, relative to the repo root. */
 const PLUGIN_TREES_DIR = `${PLUGIN_META_DIR}/plugins`;
@@ -1310,6 +1318,70 @@ function enforceVersionBumps(current: Record<string, LockEntry>): void {
   }
 }
 
+interface SiteLockEntry {
+  hash: string;
+  modified: string;
+}
+
+/** The date of the last commit touching any of `paths`, or today outside git. */
+function sourceDate(paths: string[], today: string): string {
+  try {
+    const out = execFileSync("git", ["log", "-1", "--format=%cs", "--", ...paths], {
+      cwd: ROOT,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+    return /^\d{4}-\d{2}-\d{2}$/.test(out) ? out : today;
+  } catch {
+    return today;
+  }
+}
+
+/**
+ * Last-modified dates for the sitemap, kept honest by
+ * `.claude-plugin/site-lock.json`: a page keeps its recorded date until the
+ * content it is about changes, and then takes today's. Search engines only
+ * trust `lastmod` when it moves with real changes, so a date stamped on every
+ * run would be worse than none. Like the plugin lock, the file is generated
+ * and is also this function's input (read before gen clears `.claude-plugin/`).
+ * A page the lock has never seen is seeded from the last commit that touched
+ * its sources, so the first run does not claim everything changed today.
+ */
+function resolveLastmod(fingerprints: Map<string, PageFingerprint>): {
+  lastmod: Map<string, string>;
+  lock: Record<string, SiteLockEntry>;
+} {
+  let previous: Record<string, Partial<SiteLockEntry>> = {};
+  try {
+    const parsed: unknown = JSON.parse(readFileSync(SITE_LOCK_PATH, "utf8"));
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+      previous = parsed as Record<string, Partial<SiteLockEntry>>;
+    }
+  } catch {
+    previous = {};
+  }
+
+  const today = new Date().toISOString().slice(0, 10);
+  const lastmod = new Map<string, string>();
+  const lock: Record<string, SiteLockEntry> = {};
+  for (const [url, fingerprint] of fingerprints) {
+    const hash = createHash("sha256").update(fingerprint.text).digest("hex");
+    const was = previous[url];
+    const recorded =
+      typeof was?.modified === "string" && /^\d{4}-\d{2}-\d{2}$/.test(was.modified)
+        ? was.modified
+        : undefined;
+    const modified = !was
+      ? sourceDate(fingerprint.paths, today)
+      : was.hash === hash && recorded
+        ? recorded
+        : today;
+    lastmod.set(url, modified);
+    lock[url] = { hash, modified };
+  }
+  return { lastmod, lock };
+}
+
 function generate(): GeneratedFile[] {
   const outputs: GeneratedFile[] = [];
   const includePaths: string[] = [];
@@ -1440,7 +1512,9 @@ function generate(): GeneratedFile[] {
       );
     }
     outputs.push({ path: SITE_INDEX_PATH, content: html });
-    outputs.push(...buildSitePages(site, pageSources, SITE_DIR));
+    const stamps = resolveLastmod(pageFingerprints(site, pageSources));
+    outputs.push({ path: SITE_LOCK_PATH, content: toJson(sortKeys(stamps.lock)) });
+    outputs.push(...buildSitePages(site, pageSources, SITE_DIR, stamps.lastmod));
   }
 
   let readme = readFileSync(README_PATH, "utf8");

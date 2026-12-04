@@ -12,6 +12,7 @@ Every item lives at `<type>/<category>/<name>/<MANIFEST>` (`SKILL.md`, `AGENT.md
 - `site/data.json`, the one file the catalog site reads
 - one crawlable page per item and per plugin under `site/<type>/<name>/` and `site/plugins/<name>/` (plus each item's `index.md`), one hub page per type (`site/skills/`, `site/agents/`, `site/commands/`, `site/hooks/`) and per category (`site/category/` and `site/category/<name>/`), `site/sitemap.xml` and `site/llms-full.txt`, all from `scripts/site-pages.ts`
 - `NOTICE.md`, the attributions collected from every manifest's `## Attribution` section
+- `.claude-plugin/site-lock.json`, a content hash and last-modified date per site page. It is generated and is also gen's input: a page keeps its date until the content it is about changes, which is what makes the sitemap's `<lastmod>` and each page's `dateModified` trustworthy. Never edit a date by hand
 
 **Never hand-edit generated files.** Edit the source manifest, run `pnpm gen`, and commit the regenerated output. `pnpm gen:check` fails CI when anything is stale.
 

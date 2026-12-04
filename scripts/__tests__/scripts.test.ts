@@ -436,8 +436,8 @@ describe("gen", () => {
       "WebSite",
     ]);
     expect(read(dir, "site/skill/s-one/index.md")).toContain("name: s-one");
-    expect(read(dir, "site/sitemap.xml")).toContain(
-      "<url><loc>https://dotclaude.khaledsaeed.tech/skill/s-one/</loc></url>",
+    expect(read(dir, "site/sitemap.xml")).toMatch(
+      /<url><loc>https:\/\/dotclaude\.khaledsaeed\.tech\/skill\/s-one\/<\/loc><lastmod>\d{4}-\d{2}-\d{2}<\/lastmod><\/url>/,
     );
     expect(read(dir, "site/llms-full.txt")).toContain("## s-one");
 
@@ -480,6 +480,52 @@ describe("gen", () => {
     const check = runGen(dir, ["--check"]);
     expect(check.status).toBe(1);
     expect(check.output).toContain("site/skill/gone/index.html (orphaned)");
+  });
+
+  it("keeps a page's lastmod until its own content changes", () => {
+    const dir = makeFixture({
+      "skills/util/s-one/SKILL.md": manifest({ name: "s-one", description: "One." }),
+      "skills/util/s-two/SKILL.md": manifest({ name: "s-two", description: "Two." }),
+      "site/index.html":
+        "<!-- jsonld:start --><!-- jsonld:end --><!-- rows:start --><!-- rows:end -->",
+    });
+    const lockPath = ".claude-plugin/site-lock.json";
+    const one = "https://dotclaude.khaledsaeed.tech/skill/s-one/";
+    const two = "https://dotclaude.khaledsaeed.tech/skill/s-two/";
+    const dateOf = (url: string): string =>
+      read(dir, "site/sitemap.xml").match(
+        new RegExp(`<loc>${url}</loc><lastmod>([^<]+)</lastmod>`),
+      )?.[1] ?? "";
+
+    expect(runGen(dir).status).toBe(0);
+    const today = dateOf(one);
+    expect(today).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+
+    // Age every recorded date, as if the pages were generated long ago.
+    const lock = JSON.parse(read(dir, lockPath)) as Record<string, { modified: string }>;
+    for (const entry of Object.values(lock)) entry.modified = "2001-02-03";
+    writeFileSync(join(dir, lockPath), `${JSON.stringify(lock, null, 2)}\n`);
+
+    // Unchanged content keeps its date, on the page's structured data too.
+    expect(runGen(dir).status).toBe(0);
+    expect(dateOf(one)).toBe("2001-02-03");
+    expect(dateOf(two)).toBe("2001-02-03");
+    expect(read(dir, "site/skill/s-one/index.html")).toContain('"dateModified":"2001-02-03"');
+    expect(runGen(dir, ["--check"]).status).toBe(0);
+
+    // Editing one manifest moves that page's date and leaves its sibling alone.
+    writeFileSync(
+      join(dir, "skills/util/s-one/SKILL.md"),
+      manifest({ name: "s-one", description: "One." }, "A new body."),
+    );
+    expect(runGen(dir).status).toBe(0);
+    expect(dateOf(one)).toBe(today);
+    expect(dateOf(two)).toBe("2001-02-03");
+
+    // A lock that is not valid JSON bootstraps instead of failing.
+    writeFileSync(join(dir, lockPath), "not json");
+    expect(runGen(dir).status).toBe(0);
+    expect(dateOf(two)).toBe(today);
   });
 
   it("--check fails when a generated file is stale", () => {
