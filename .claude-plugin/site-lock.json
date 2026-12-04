@@ -215,6 +215,14 @@
     "hash": "226b8a371fab55f1b7561434290a269e50145176bb4c365674a2e35e5628cb1e",
     "modified": "2026-11-30"
   },
+  "https://dotclaude.khaledsaeed.tech/guides/": {
+    "hash": "6bbab4fe1f3ec546ca0535c0a8478ac5b98316b8b4b5b33dd9bb4b91afb1b39c",
+    "modified": "2026-12-04"
+  },
+  "https://dotclaude.khaledsaeed.tech/guides/claude-code-hook-security/": {
+    "hash": "2962ad072d007391b83e208024d9e566bacf82fa13fc778bd845adefb4d90fcc",
+    "modified": "2026-12-04"
+  },
   "https://dotclaude.khaledsaeed.tech/hook/branch-protect/": {
     "hash": "7982994d16910313e0e3b36ed136eafae3b9fc850d5c3808418a252afc424494",
     "modified": "2026-11-30"

@@ -38,9 +38,49 @@ jobs:
 
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
 
+      # The sitemap as it is live now, before this deploy replaces it. The
+      # IndexNow step below submits only the lines that differ from it.
+      - name: Fetch the live sitemap
+        continue-on-error: true
+        run: curl -fsS --max-time 20 "https://dotclaude.khaledsaeed.tech/sitemap.xml" -o "$RUNNER_TEMP/live-sitemap.xml"
+
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         with:
           path: site
 
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
+
+      # Tells Bing (and the other IndexNow engines) which pages changed. Each
+      # sitemap line carries a <lastmod> that only moves when that page's own
+      # content does (see .claude-plugin/site-lock.json), so a line missing
+      # from the previous sitemap is a new or changed page. Without a previous
+      # sitemap every URL is sent. The key is public by design: engines verify
+      # it against /534dbc4ec47c5aa99bd99f160cc6dd1e.txt on the site. Google does not use IndexNow.
+      # A failure here never fails the deploy.
+      - name: Submit changed pages to IndexNow
+        continue-on-error: true
+        env:
+          HOST: dotclaude.khaledsaeed.tech
+          KEY: 534dbc4ec47c5aa99bd99f160cc6dd1e
+        run: |
+          set -euo pipefail
+          previous="$RUNNER_TEMP/live-sitemap.xml"
+          [ -s "$previous" ] || : > "$previous"
+          urls=$(grep '<loc>' site/sitemap.xml \
+            | { grep -vxFf "$previous" || true; } \
+            | sed -E 's|.*<loc>([^<]*)</loc>.*|\1|' \
+            | jq -R . | jq -s .)
+          count=$(jq 'length' <<<"$urls")
+          if [ "$count" -eq 0 ]; then
+            echo "no page changed; nothing to submit"
+            exit 0
+          fi
+          jq -n --arg host "$HOST" --arg key "$KEY" --argjson urls "$urls" \
+            '{host: $host, key: $key, keyLocation: "https://\($host)/\($key).txt", urlList: $urls}' \
+            > "$RUNNER_TEMP/indexnow.json"
+          echo "submitting $count URL(s)"
+          curl -fsS -o /dev/null -w "indexnow: %{http_code}\n" \
+            -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            --data-binary @"$RUNNER_TEMP/indexnow.json"

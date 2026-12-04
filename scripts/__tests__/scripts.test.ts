@@ -528,6 +528,70 @@ describe("gen", () => {
     expect(dateOf(two)).toBe(today);
   });
 
+  it("renders guides, links them from the items they name and rejects unknown names", () => {
+    const guide = (related: string): string =>
+      [
+        "---",
+        "title: Using s-one",
+        'headline: "Using s-one: the long form"',
+        "description: A guide that explains when the fixture skill is worth installing and what it does.",
+        `related: [${related}]`,
+        "---",
+        "",
+        "Start with `s-one`.",
+        "",
+        "## First step",
+        "",
+        "Text.",
+        "",
+      ].join("\n");
+    const dir = makeFixture({
+      "skills/util/s-one/SKILL.md": manifest({ name: "s-one", description: "One." }),
+      "skills/util/s-two/SKILL.md": manifest({ name: "s-two", description: "Two." }),
+      "guides/using-s-one.md": guide("s-one"),
+      "site/index.html":
+        "<!-- jsonld:start --><!-- jsonld:end --><!-- rows:start --><!-- rows:end -->",
+    });
+
+    expect(runGen(dir).status).toBe(0);
+    const page = read(dir, "site/guides/using-s-one/index.html");
+    expect(page).toContain("<title>Using s-one: the long form | dotclaude</title>");
+    expect(page).toContain("<h1>Using s-one: the long form</h1>");
+    // Guide headings are not demoted, and an item's name links to its page.
+    expect(page).toContain('<h2 id="first-step">First step</h2>');
+    expect(page).toContain('<a href="/skill/s-one/"><code>s-one</code></a>');
+    const types = JSON.parse(
+      page.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)?.[1] ?? "{}",
+    )["@graph"].map((n: { "@type": string }) => n["@type"]);
+    expect(types).toEqual(["TechArticle", "BreadcrumbList", "WebSite"]);
+
+    const url = "https://dotclaude.khaledsaeed.tech/guides/using-s-one/";
+    expect(read(dir, "site/guides/index.html")).toContain(`href="${url}"`);
+    expect(read(dir, "site/sitemap.xml")).toContain(`<loc>${url}</loc>`);
+    expect(read(dir, "site/llms.txt")).toContain(`- [Using s-one](${url})`);
+    // Only the item the guide names links back; every page's footer lists guides.
+    expect(read(dir, "site/skill/s-one/index.html")).toContain("Guide: Using s-one");
+    expect(read(dir, "site/skill/s-two/index.html")).not.toContain("Guide: Using s-one");
+    expect(read(dir, "site/skill/s-two/index.html")).toContain('<a href="/guides/">Guides</a>');
+    expect(runGen(dir, ["--check"]).status).toBe(0);
+
+    writeFileSync(join(dir, "guides/using-s-one.md"), guide("s-one, nope"));
+    const unknown = runGen(dir);
+    expect(unknown.status).not.toBe(0);
+    expect(unknown.output).toContain('related item "nope" does not exist');
+
+    writeFileSync(join(dir, "guides/using-s-one.md"), "---\ntitle: Short\n---\n\nBody.\n");
+    const invalid = runGen(dir);
+    expect(invalid.status).not.toBe(0);
+    expect(invalid.output).toContain("guides/using-s-one.md: description");
+
+    // Without guides there is no guides section and no footer link.
+    rmSync(join(dir, "guides"), { recursive: true });
+    expect(runGen(dir).status).toBe(0);
+    expect(existsSync(join(dir, "site/guides"))).toBe(false);
+    expect(read(dir, "site/skill/s-two/index.html")).not.toContain("/guides/");
+  });
+
   it("--check fails when a generated file is stale", () => {
     const dir = makeFixture({
       "skills/util/s-one/SKILL.md": manifest({ name: "s-one", description: "Skill one." }),

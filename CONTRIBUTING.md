@@ -41,6 +41,22 @@ Every item lives at `<type>/<category>/<name>/<MANIFEST>`. From that location pl
 
 **Plugin membership is category-driven.** The `PLUGINS` list in `scripts/gen.ts` maps category folders to marketplace plugins (for example, everything under `skills/version-control/` ships in the `git` plugin). Add an item to a selected category and it joins that plugin on the next `pnpm gen`; only a genuinely new bundle needs a `PLUGINS` edit. Hook plugins wire their scripts inline via `${CLAUDE_PLUGIN_ROOT}`, so they activate on install with no manual `settings.json` step. A plugin can also list `extraSkills` (repo paths) to include a skill from another category, and carries a semver `version` to bump when its contents change. `pnpm gen` refuses to run when a plugin's content changed and its `version` did not; bump the patch for changed items and the minor for added ones.
 
+## Guides
+
+A guide is a hand-written article for the catalog site, not a registry item. Add `guides/<slug>.md` with this frontmatter and run `pnpm gen`:
+
+```yaml
+---
+title: Claude Code hook security        # short: page title, breadcrumb, lists
+headline: "A longer h1 for the page"    # optional; defaults to the title
+description: One or two sentences, 40-200 characters, used as the lede and meta description.
+related: [smart-approve, git-guard]     # optional: items the guide is about
+plugins: [security-hooks]               # optional: plugins whose pages link to it
+---
+```
+
+It renders at `/guides/<slug>/`, joins the sitemap and `llms.txt`, and is linked from the pages of every item and plugin it names. Inline code that is exactly an item's name becomes a link to that item. Write `##` headings (they become the page's table of contents), check every claim against the item it describes, and follow the same voice rules as items.
+
 ## Add an item in one command
 
 The scaffolder creates the folder, writes a convention-matching stub, and regenerates the derived files:

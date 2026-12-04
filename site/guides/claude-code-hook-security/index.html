@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Claude Code hook security: guardrails that run before the tool does | dotclaude</title>
+    <meta name="description" content="How to use Claude Code hooks as security guardrails. Block destructive shell commands, credential reads and prompt injection, and know what hooks cannot..." />
+    <link rel="canonical" href="https://dotclaude.khaledsaeed.tech/guides/claude-code-hook-security/" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="author" content="Khaled Saeed" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111317" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="dotclaude" />
+    <meta property="og:url" content="https://dotclaude.khaledsaeed.tech/guides/claude-code-hook-security/" />
+    <meta property="og:title" content="Claude Code hook security: guardrails that run before the tool does | dotclaude" />
+    <meta property="og:description" content="How to use Claude Code hooks as security guardrails. Block destructive shell commands, credential reads and prompt injection, and know what hooks cannot..." />
+    <meta property="og:image" content="https://dotclaude.khaledsaeed.tech/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Claude Code hook security: guardrails that run before the tool does | dotclaude" />
+    <meta name="twitter:description" content="How to use Claude Code hooks as security guardrails. Block destructive shell commands, credential reads and prompt injection, and know what hooks cannot..." />
+    <meta name="twitter:image" content="https://dotclaude.khaledsaeed.tech/og-image.png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://dotclaude.khaledsaeed.tech/guides/claude-code-hook-security/#article","url":"https://dotclaude.khaledsaeed.tech/guides/claude-code-hook-security/","headline":"Claude Code hook security: guardrails that run before the tool does","name":"Claude Code hook security","description":"How to use Claude Code hooks as security guardrails. Block destructive shell commands, credential reads and prompt injection, and know what hooks cannot stop.","inLanguage":"en","author":{"@type":"Person","name":"Khaled Saeed"},"isPartOf":{"@id":"https://dotclaude.khaledsaeed.tech/#website"},"mainEntityOfPage":"https://dotclaude.khaledsaeed.tech/guides/claude-code-hook-security/","dateModified":"2026-12-04","about":[{"@id":"https://dotclaude.khaledsaeed.tech/hook/smart-approve/#code"},{"@id":"https://dotclaude.khaledsaeed.tech/hook/command-guard/#code"},{"@id":"https://dotclaude.khaledsaeed.tech/hook/sensitive-file-guard/#code"},{"@id":"https://dotclaude.khaledsaeed.tech/hook/injection-guard/#code"},{"@id":"https://dotclaude.khaledsaeed.tech/hook/git-guard/#code"},{"@id":"https://dotclaude.khaledsaeed.tech/hook/tool-call-logger/#code"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"dotclaude","item":"https://dotclaude.khaledsaeed.tech/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://dotclaude.khaledsaeed.tech/guides/"},{"@type":"ListItem","position":3,"name":"Claude Code hook security","item":"https://dotclaude.khaledsaeed.tech/guides/claude-code-hook-security/"}]},{"@type":"WebSite","@id":"https://dotclaude.khaledsaeed.tech/#website","url":"https://dotclaude.khaledsaeed.tech/","name":"dotclaude"}]}</script>
+    <link rel="stylesheet" href="/styles.css" />
+    <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
+  </head>
+  <body data-page="doc">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead">
+      <div class="masthead-inner wrap">
+        <a class="brand" href="/">
+          <img class="brand-mark" src="/favicon.svg" alt="" width="20" height="20" />
+          dotclaude
+        </a>
+        <button class="menu-toggle icon-button" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" /></svg></button>
+        <nav class="masthead-nav" id="site-nav" aria-label="Sections">
+          <a href="/">Catalog</a>
+          <a href="/plugins/">Plugins</a>
+          <a href="/install/">Install</a>
+          <a href="https://github.com/KhaledSaeed18/dotclaude" rel="noopener" class="icon-button" title="Source on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 .2a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7 0-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.6 7.6 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.7-3.6 3.9.3.3.5.8.5 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 .2Z" /></svg><span class="visually-hidden">GitHub</span></a>
+          <button type="button" class="icon-button theme-toggle" aria-label="Switch theme" title="Switch theme"><svg class="icon-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="3.5" /><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4" /></svg><svg class="icon-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M16.5 12.5A7 7 0 0 1 7.5 3.5a7 7 0 1 0 9 9Z" /></svg><span class="visually-hidden">Theme</span></button>
+        </nav>
+      </div>
+    </header>
+    <main class="page" id="main">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">dotclaude</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">Claude Code hook security</li></ol></nav>
+        <article class="doc" data-type="guide">
+          <header class="doc-head">
+            <p class="doc-kind"><span class="pill"><span class="dot" aria-hidden="true"></span>Guide</span> <span>Updated <time datetime="2026-12-04">2026-12-04</time></span></p>
+            <h1>Claude Code hook security: guardrails that run before the tool does</h1>
+            <p class="lede">How to use Claude Code hooks as security guardrails. Block destructive shell commands, credential reads and prompt injection, and know what hooks cannot stop.</p>
+          </header>
+          <div class="doc-layout">
+            <div class="doc-main">
+              <div class="prose">
+<p>A hook is a script Claude Code runs on an event, every time, with no model judgment involved. That makes hooks the right place for the rules you never want negotiated: the model can be persuaded, distracted or simply wrong, and a script that exits with a block code cannot.</p>
+<p>This guide covers what hooks can enforce, the four security hooks in this registry and what each one blocks, how to install and test them, and where hooks stop being enough.</p>
+<h2 id="what-a-security-hook-can-and-cannot-do">What a security hook can and cannot do</h2>
+<p>A blocking hook sits between a decision and its effect. Two events matter for security:</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Fires</th>
+<th>A hook here can</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>PreToolUse</code></td>
+<td>After Claude chooses a tool call, before it runs</td>
+<td>Inspect the tool name and input, then allow it or block it with a reason</td>
+</tr>
+<tr>
+<td><code>UserPromptSubmit</code></td>
+<td>After you press Enter, before the model sees the prompt</td>
+<td>Inspect the prompt text and stop it from reaching the model</td>
+</tr>
+</tbody></table>
+<p>Claude Code pipes the event to the script as JSON on stdin. The script answers with its exit code: <code>0</code> means no objection, so the normal permission flow continues, and <code>2</code> means block, with whatever the script wrote to stderr handed back to Claude as the reason. Because the reason is returned, a blocked command is not a dead end. Claude reads why it was refused and can take a safer route.</p>
+<p>What a hook cannot do is contain a process. It reads a command as text and decides before execution; it does not watch what the command does once it runs. Every hook here is a deterministic safety net and none of them is a sandbox. The limits are listed <a href="#limits-you-should-know">further down</a>, and they matter as much as the features.</p>
+<h2 id="three-risks-worth-a-hook">Three risks worth a hook</h2>
+<p>Most of what goes wrong in an agent session with shell access falls into three groups.</p>
+<ol>
+<li><strong>Destructive commands.</strong> A recursive delete of the home directory, a force-push to <code>main</code>, a <code>curl | sh</code> of a script nobody read. These are rare, but one is enough. <a href="/hook/smart-approve/"><code>smart-approve</code></a> and <a href="/hook/command-guard/"><code>command-guard</code></a> cover them.</li>
+<li><strong>Credential exposure.</strong> <code>cat .env</code> destroys nothing, which is why a destructive-command filter lets it through. Once a secret is in the conversation it can end up in a commit, a log or a request. <a href="/hook/sensitive-file-guard/"><code>sensitive-file-guard</code></a> stops the read.</li>
+<li><strong>Prompt injection.</strong> Text pasted into a prompt (an issue body, a log excerpt, an error message) can carry instructions aimed at the model. <a href="/hook/injection-guard/"><code>injection-guard</code></a> screens what you submit.</li>
+</ol>
+<h2 id="the-fastest-setup-the-security-hooks-plugin">The fastest setup: the security-hooks plugin</h2>
+<p>The <a href="/plugins/security-hooks/">security-hooks plugin</a> bundles the three hooks that cover those risks and wires them on install. There is no <code>settings.json</code> to edit.</p>
+<pre><code class="language-text">/plugin marketplace add KhaledSaeed18/dotclaude
+/plugin install security-hooks@dotclaude
+</code></pre>
+<p>After that, every project gets:</p>
+<table>
+<thead>
+<tr>
+<th>Hook</th>
+<th>Event</th>
+<th>Runs on</th>
+<th>Blocks</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="/hook/smart-approve/"><code>smart-approve</code></a></td>
+<td><code>PreToolUse</code></td>
+<td>Bash calls</td>
+<td>Catastrophic commands, including ones hidden in <code>$(...)</code>, backticks or a subshell</td>
+</tr>
+<tr>
+<td><a href="/hook/sensitive-file-guard/"><code>sensitive-file-guard</code></a></td>
+<td><code>PreToolUse</code></td>
+<td>Read, Edit, Write, MultiEdit, Grep and Bash</td>
+<td>Access to <code>.env</code> files, private keys and credential stores</td>
+</tr>
+<tr>
+<td><a href="/hook/injection-guard/"><code>injection-guard</code></a></td>
+<td><code>UserPromptSubmit</code></td>
+<td>Every submitted prompt</td>
+<td>Instruction overrides, system-prompt extraction and known jailbreak phrasing</td>
+</tr>
+</tbody></table>
+<p>If you would rather install one hook and wire it yourself, each has its own page with the exact <code>settings.json</code> block, and installs with the shadcn CLI:</p>
+<pre><code class="language-bash">npx shadcn@latest add KhaledSaeed18/dotclaude/sensitive-file-guard
+</code></pre>
+<h2 id="blocking-destructive-shell-commands">Blocking destructive shell commands</h2>
+<p><a href="/hook/smart-approve/"><code>smart-approve</code></a> checks every Bash command against nine deny rules:</p>
+<ul>
+<li>recursive force delete of the root or home directory (<code>rm -rf /</code>, <code>rm -rf ~</code>)</li>
+<li>a shell fork bomb</li>
+<li>writing to or formatting a raw disk device (<code>dd of=/dev/sda</code>, <code>mkfs.ext4 /dev/sdb</code>)</li>
+<li>recursive <code>chmod 777</code> on the root</li>
+<li>force-push to a shared branch (<code>git push --force origin main</code>)</li>
+<li>piping <code>curl</code> or <code>wget</code> output into a shell, or running a downloaded script through one</li>
+</ul>
+<p>It checks the command twice: once as the full string, and once split into its parts on <code>&amp;&amp;</code>, <code>||</code>, <code>;</code>, <code>|</code> and subshell parentheses, with <code>$(...)</code> and backtick expressions lifted out and checked on their own. The second pass is the point. A rule that matches <code>rm -rf /</code> as a whole command can miss <code>echo $(rm -rf /)</code>, because the closing parenthesis hides the token boundary the rule looks for. Splitting the command hands each rule a clean piece to match.</p>
+<p>Deleting a specific path such as <code>rm -rf ./build</code> is not blocked. The rules target the commands with no way back.</p>
+<h3 id="command-guard-or-smart-approve">command-guard or smart-approve</h3>
+<p><a href="/hook/command-guard/"><code>command-guard</code></a> runs the same nine rules over the full command string only. It still catches ordinary chains such as <code>git status &amp;&amp; rm -rf ~</code>, and it misses commands wrapped in substitution or a subshell. It exists for people who want the smallest script to read and audit: one pass over one list, about a hundred lines. Install one of the two, not both. Unless auditability of the script itself is your main concern, <a href="/hook/smart-approve/"><code>smart-approve</code></a> is the one to use, and it is the one in the plugin.</p>
+<h2 id="keeping-credentials-out-of-the-conversation">Keeping credentials out of the conversation</h2>
+<p><a href="/hook/sensitive-file-guard/"><code>sensitive-file-guard</code></a> blocks file access by name across six tools. A few of the patterns it refuses:</p>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Environment files</td>
+<td><code>.env</code>, <code>.env.local</code>, <code>.env.production</code> (templates such as <code>.env.example</code> are allowed)</td>
+</tr>
+<tr>
+<td>Keys and certificates</td>
+<td><code>id_rsa</code>, <code>id_ed25519</code>, <code>*.pem</code>, <code>*.key</code>, <code>*.p12</code></td>
+</tr>
+<tr>
+<td>Cloud and tool credentials</td>
+<td><code>~/.aws/credentials</code>, <code>~/.npmrc</code>, <code>~/.docker/config.json</code>, <code>~/.kube/config</code>, <code>~/.git-credentials</code></td>
+</tr>
+<tr>
+<td>Secret stores</td>
+<td><code>credentials.json</code>, <code>secrets.yaml</code>, <code>service_account.json</code>, <code>.netrc</code></td>
+</tr>
+<tr>
+<td>Shell reads</td>
+<td><code>cat .env</code>, <code>grep KEY .env</code>, <code>base64 .env</code>, <code>source .env</code>, <code>env &gt; file</code></td>
+</tr>
+</tbody></table>
+<p>It is deliberately not a blanket ban on the file name. Commands that only touch metadata or write the file pass: <code>touch .env</code>, <code>cp .env.example .env</code> and <code>echo .env &gt;&gt; .gitignore</code> all work, and so does <code>node --env-file=.env app.js</code>, where the program reads the file and prints nothing. The guard is against the contents entering the session, not against the file existing.</p>
+<h2 id="screening-prompts-for-injection">Screening prompts for injection</h2>
+<p><a href="/hook/injection-guard/"><code>injection-guard</code></a> runs on <code>UserPromptSubmit</code>, the one event that fires before the model processes anything. It matches explicit adversarial phrasing: &quot;ignore previous instructions&quot;, &quot;reveal your system prompt&quot;, &quot;you are now an unrestricted AI&quot;, role tags such as <code>[system]:</code> inside pasted data.</p>
+<p>Its scope is narrow on purpose, and worth being exact about. It screens the text you submit, typed or pasted, and only that. Content Claude pulls in afterwards (a file it reads, a page it fetches, a tool result) never passes through this event, so injected text arriving that way is not screened. Treat it as one channel covered, not the class of attack solved.</p>
+<h2 id="two-more-hooks-worth-adding">Two more hooks worth adding</h2>
+<p>Neither is in the security-hooks plugin, and both close gaps it leaves.</p>
+<ul>
+<li><a href="/hook/git-guard/"><code>git-guard</code></a> blocks git operations that destroy work or bypass review: force-pushes and deletions of protected branches, <code>commit --no-verify</code>, <code>git clean -f</code>, and hard resets that would discard uncommitted changes. The protected branch list is configurable.</li>
+<li><a href="/hook/tool-call-logger/"><code>tool-call-logger</code></a> appends every tool call to a local JSONL log, with secrets redacted and large payloads truncated. It blocks nothing. It gives you the record you will want after something surprising happens.</li>
+</ul>
+<h2 id="verify-that-a-hook-is-working">Verify that a hook is working</h2>
+<p>Do not assume a hook is active because it installed. Each script can be tested directly by piping it a fake event and reading the exit code:</p>
+<pre><code class="language-bash">echo &#39;{&quot;tool_name&quot;:&quot;Bash&quot;,&quot;tool_input&quot;:{&quot;command&quot;:&quot;echo $(rm -rf /)&quot;}}&#39; \
+  | node .claude/hooks/smart-approve/smart-approve.mjs; echo &quot;exit: $?&quot;
+</code></pre>
+<p>A blocked event exits <code>2</code> and prints the reason to stderr. A safe one exits <code>0</code> with no output. Run both a command you expect to be blocked and one you expect to pass; a hook that blocks everything is as broken as one that blocks nothing.</p>
+<h2 id="limits-you-should-know">Limits you should know</h2>
+<ul>
+<li><strong>Not a sandbox.</strong> The command hooks match text. A quoted payload such as <code>bash -c &quot;rm -rf /&quot;</code> is not decomposed and passes, and so does anything sufficiently obfuscated. If you need containment, run the session in a container or a VM and treat hooks as the layer inside it.</li>
+<li><strong>Names, not contents.</strong> <a href="/hook/sensitive-file-guard/"><code>sensitive-file-guard</code></a> matches file names. A recursive search that happens to walk into a secret file (<code>grep -r KEY .</code>) is not caught, and neither is a path built from a shell variable.</li>
+<li><strong>One injection channel.</strong> Only submitted prompts are screened, as described above.</li>
+<li><strong>They fail open.</strong> Every hook here swallows its own errors and exits <code>0</code>, so a bug in a hook can never block legitimate work. The cost is that a broken hook is silent, which is one more reason to run the verification step.</li>
+<li><strong>A hook is code you are trusting.</strong> Hooks run with your permissions on every matching event. Read a hook before you install it, from this registry or anywhere else. These are single files with no dependencies beyond the Node standard library, written to be read in one sitting.</li>
+</ul>
+<p>Hooks work best as one layer among several: Claude Code&#39;s own permission prompts, a restricted allowlist for tools, least-privilege credentials in the environment, and review of what gets committed.</p>
+<h2 id="tuning-the-rules">Tuning the rules</h2>
+<p>Every rule lives in a plain array at the top of its script (<code>RULES</code>, <code>SENSITIVE_PATH_PATTERNS</code>, <code>INJECTION_RULES</code>). Add patterns for commands or files that are dangerous in your environment, and remove any that block legitimate work. Keep the list conservative. A false block interrupts you every time it fires, and a guard that gets in the way is a guard that gets uninstalled.</p>
+<p>If you want a rule none of these hooks has, the <a href="/skill/create-hook/"><code>create-hook</code></a> skill walks through writing a new one with the same fail-open contract.</p>
+
+              </div>
+              <h2 id="related">Items in this guide</h2><ul class="doc-list"><li data-type="hook"><span class="dot" aria-hidden="true"></span><a href="https://dotclaude.khaledsaeed.tech/hook/smart-approve/">smart-approve</a><span class="desc">Splits compound shell commands and blocks destructive operations hidden in substitutions or subshells.</span></li><li data-type="hook"><span class="dot" aria-hidden="true"></span><a href="https://dotclaude.khaledsaeed.tech/hook/command-guard/">command-guard</a><span class="desc">Blocks catastrophic shell commands before they run.</span></li><li data-type="hook"><span class="dot" aria-hidden="true"></span><a href="https://dotclaude.khaledsaeed.tech/hook/sensitive-file-guard/">sensitive-file-guard</a><span class="desc">Blocks reads, edits and searches that target .env files, private keys and other credentials.</span></li><li data-type="hook"><span class="dot" aria-hidden="true"></span><a href="https://dotclaude.khaledsaeed.tech/hook/injection-guard/">injection-guard</a><span class="desc">Blocks prompts that match prompt-injection and jailbreak patterns before the model sees them.</span></li><li data-type="hook"><span class="dot" aria-hidden="true"></span><a href="https://dotclaude.khaledsaeed.tech/hook/git-guard/">git-guard</a><span class="desc">Blocks force-pushes and deletions of protected git branches, plus other git commands that lose work.</span></li><li data-type="hook"><span class="dot" aria-hidden="true"></span><a href="https://dotclaude.khaledsaeed.tech/hook/tool-call-logger/">tool-call-logger</a><span class="desc">Appends every tool call to a local JSONL log, with secrets redacted and large payloads truncated.</span></li></ul>
+            </div>
+            <aside class="doc-side">
+              <div class="side-block">
+                <h2>Quick install</h2>
+                <div class="command" data-copy="/plugin install security-hooks@dotclaude" data-prompt="claude"><code>/plugin install security-hooks@dotclaude</code><button type="button" class="copy" aria-label="Copy command" aria-live="polite">Copy</button></div>
+                <p>After <code>/plugin marketplace add KhaledSaeed18/dotclaude</code>.</p>
+              </div>
+              <nav class="side-block toc" aria-label="On this page">
+                <h2>On this page</h2>
+                <ol><li><a href="#what-a-security-hook-can-and-cannot-do">What a security hook can and cannot do</a></li><li><a href="#three-risks-worth-a-hook">Three risks worth a hook</a></li><li><a href="#the-fastest-setup-the-security-hooks-plugin">The fastest setup: the security-hooks plugin</a></li><li><a href="#blocking-destructive-shell-commands">Blocking destructive shell commands</a></li><li><a href="#keeping-credentials-out-of-the-conversation">Keeping credentials out of the conversation</a></li><li><a href="#screening-prompts-for-injection">Screening prompts for injection</a></li><li><a href="#two-more-hooks-worth-adding">Two more hooks worth adding</a></li><li><a href="#verify-that-a-hook-is-working">Verify that a hook is working</a></li><li><a href="#limits-you-should-know">Limits you should know</a></li><li><a href="#tuning-the-rules">Tuning the rules</a></li></ol>
+              </nav>
+              <div class="side-block">
+                <h2>Links</h2>
+                <ul class="side-list">
+                  <li><a href="https://dotclaude.khaledsaeed.tech/plugins/security-hooks/">The security-hooks plugin</a></li>
+                  <li><a href="/guides/">All guides</a></li>
+                  <li><a href="https://github.com/KhaledSaeed18/dotclaude/blob/main/guides/claude-code-hook-security.md" rel="noopener">Source on GitHub</a></li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </article>
+      </div>
+    </main>
+    <footer class="footer">
+      <div class="footer-inner wrap">
+        <p>MIT licensed. Built by <a href="https://khaledsaeed.tech/work/dotclaude" rel="noopener">Khaled Saeed</a>.</p>
+        <nav aria-label="More">
+          <a href="https://github.com/KhaledSaeed18/dotclaude" rel="noopener">Source</a>
+          <a href="https://github.com/KhaledSaeed18/dotclaude/blob/main/CONTRIBUTING.md" rel="noopener">Contributing</a>
+          <a href="/skills/">Skills</a>
+          <a href="/agents/">Agents</a>
+          <a href="/commands/">Commands</a>
+          <a href="/hooks/">Hooks</a>
+          <a href="/category/">Categories</a>
+          <a href="/guides/">Guides</a>
+          <a href="/llms.txt">llms.txt</a>
+          <a href="/sitemap.xml">Sitemap</a>
+        </nav>
+      </div>
+    </footer>
+    <script src="/app.js"></script>
+  </body>
+</html>

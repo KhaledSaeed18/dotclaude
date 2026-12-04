@@ -409,6 +409,34 @@ test.describe("plugin pages", () => {
   });
 });
 
+test.describe("guides", () => {
+  test("the index links each guide and the footer links the index", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator('footer a[href="/guides/"]')).toHaveCount(1);
+    await page.goto("/guides/");
+    await expect(page.locator("h1")).toHaveText("Guides");
+    await page.locator(".doc-list a").first().click();
+    await expect(page).toHaveURL(/\/guides\/[a-z0-9-]+\/$/);
+  });
+
+  test("a guide has a contents list, links its items and is linked back", async ({ page }) => {
+    await page.goto("/guides/claude-code-hook-security/");
+    await expect(page.locator("h1")).toContainText("Claude Code hook security");
+    const toc = page.locator(".toc a");
+    expect(await toc.count()).toBeGreaterThan(3);
+    const target = await toc.first().getAttribute("href");
+    await expect(page.locator(target ?? "#missing")).toHaveCount(1);
+    await expect(page.locator('.prose a[href="/hook/smart-approve/"]').first()).toBeVisible();
+    await expect(page.locator('.prose a[href="#limits-you-should-know"]')).toHaveCount(1);
+    await expect(page.locator("#limits-you-should-know")).toHaveCount(1);
+
+    await page.goto("/hook/smart-approve/");
+    await expect(
+      page.locator('.doc-side a[href$="/guides/claude-code-hook-security/"]'),
+    ).toHaveCount(1);
+  });
+});
+
 test.describe("hub pages", () => {
   test("a type hub lists every item of that type", async ({ page }) => {
     await page.goto("/hooks/");

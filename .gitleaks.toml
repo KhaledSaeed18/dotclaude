@@ -18,4 +18,12 @@ useDefault = true
     # Generated site pages mirror item manifests one-to-one.
     '''site/(skill|agent|command|hook)/[^/]+/index\.(md|html)$''',
     '''site/llms-full\.txt$''',
+    # Guides explain what the security hooks match, with the same vocabulary.
+    '''guides/[^/]+\.md$''',
+    '''site/guides/.*''',
+  ]
+  # The IndexNow key is public by design: search engines read it from
+  # site/<key>.txt to verify that submissions come from this site.
+  regexes = [
+    '''534dbc4ec47c5aa99bd99f160cc6dd1e''',
   ]

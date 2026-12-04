@@ -80,6 +80,24 @@ export interface PageSource {
   facts: Array<[string, string]>;
 }
 
+/** A hand-written guide under `guides/<slug>.md`, rendered at `/guides/<slug>/`. */
+export interface PageGuide {
+  slug: string;
+  /** Short name, for the page title, breadcrumb and lists. */
+  title: string;
+  /** The page's h1; falls back to the title. */
+  headline: string;
+  description: string;
+  /** Markdown body with the frontmatter removed. */
+  body: string;
+  /** The file as committed, frontmatter included. */
+  raw: string;
+  /** Item names the guide is about; each of their pages links back to it. */
+  related: string[];
+  /** Plugin names whose pages link to the guide. */
+  plugins: string[];
+}
+
 export interface SitePageFile {
   path: string;
   content: string;
@@ -98,6 +116,7 @@ export const OWNED_SITE_DIRS = [
   "category",
   "plugins",
   "install",
+  "guides",
 ] as const;
 
 const DESCRIPTION_MAX = 155;
@@ -182,6 +201,7 @@ export function renderMarkdown(
   body: string,
   blobBase: string,
   mentions?: { self: string; types: ReadonlyMap<string, string> },
+  headingShift = 1,
 ): string {
   const marked = new Marked({ gfm: true });
   // Inline code that names another item becomes a link, unless it already
@@ -208,7 +228,7 @@ export function renderMarkdown(
       },
       heading(token) {
         const text = this.parser.parseInline(token.tokens);
-        const level = Math.min(token.depth + 1, 6);
+        const level = Math.min(token.depth + headingShift, 6);
         return `<h${level} id="${slugify(token.text)}">${text}</h${level}>\n`;
       },
     },
@@ -331,6 +351,9 @@ function header(registry: PageRegistry, active: Section): string {
     </header>`;
 }
 
+/** Whether any guide exists; the footer only links the index when one does. */
+let hasGuides = false;
+
 function footer(registry: PageRegistry): string {
   return `    <footer class="footer">
       <div class="footer-inner wrap">
@@ -342,7 +365,7 @@ function footer(registry: PageRegistry): string {
           <a href="/agents/">Agents</a>
           <a href="/commands/">Commands</a>
           <a href="/hooks/">Hooks</a>
-          <a href="/category/">Categories</a>
+          <a href="/category/">Categories</a>${hasGuides ? '\n          <a href="/guides/">Guides</a>' : ""}
           <a href="/llms.txt">llms.txt</a>
           <a href="/sitemap.xml">Sitemap</a>
         </nav>
@@ -500,6 +523,20 @@ function sideList(site: string, items: PageItem[], more?: { href: string; label:
     )}${more ? `<li><a class="more" href="${escapeAttr(more.href)}">${escapeHtml(more.label)}</a></li>` : ""}</ul>`;
 }
 
+function guideUrl(site: string, slug: string): string {
+  return `${site}/guides/${slug}/`;
+}
+
+/** Sidebar links to the guides that cover an item or a plugin. */
+function guideLinks(site: string, guides: PageGuide[]): string {
+  return guides
+    .map(
+      (guide) =>
+        `<li><a href="${escapeAttr(guideUrl(site, guide.slug))}">Guide: ${escapeHtml(guide.title)}</a></li>`,
+    )
+    .join("\n                  ");
+}
+
 function websiteNode(registry: PageRegistry): unknown {
   return {
     "@type": "WebSite",
@@ -516,6 +553,7 @@ function buildItemPage(
   item: PageItem,
   source: PageSource,
   modified?: string,
+  guides: PageGuide[] = [],
 ): string {
   const { registry } = model;
   const type = typeOf(model, item.type);
@@ -643,6 +681,10 @@ ${body}
                   <li><a href="${escapeAttr(item.docs)}" rel="noopener">Source on GitHub</a></li>
                   <li><a href="index.md">Markdown</a></li>
                   <li><a href="/${encodeURIComponent(item.type)}s/">All ${escapeHtml(type.label.toLowerCase())}</a></li>
+                  ${guideLinks(
+                    registry.site,
+                    guides.filter((guide) => guide.related.includes(item.name)),
+                  )}
                 </ul>
               </div>
             </aside>
@@ -714,7 +756,12 @@ ${body}
 
 /* Plugin page ---------------------------------------------------------------- */
 
-function buildPluginPage(model: PageModel, plugin: PagePlugin, modified?: string): string {
+function buildPluginPage(
+  model: PageModel,
+  plugin: PagePlugin,
+  modified?: string,
+  guides: PageGuide[] = [],
+): string {
   const { registry } = model;
   const url = pluginUrl(registry.site, plugin.name);
   const members = membersOf(model, plugin);
@@ -776,6 +823,10 @@ ${byType
                 <ul class="side-list">
                   <li><a href="${escapeAttr(`${registry.homepage}/tree/main/.claude-plugin/plugins/${plugin.name}`)}" rel="noopener">Plugin tree on GitHub</a></li>
                   <li><a href="/?plugin=${encodeURIComponent(plugin.name)}">Filter the catalog</a></li>
+                  ${guideLinks(
+                    registry.site,
+                    guides.filter((guide) => guide.plugins.includes(plugin.name)),
+                  )}
                 </ul>
               </div>
             </aside>
@@ -1311,24 +1362,184 @@ function hubUrls(model: PageModel): string[] {
 
 /* Sitemap and llms-full ------------------------------------------------------ */
 
+/* Guides --------------------------------------------------------------------- */
+
+function buildGuidePage(model: PageModel, guide: PageGuide, modified?: string): string {
+  const { registry } = model;
+  const url = guideUrl(registry.site, guide.slug);
+  const body = renderMarkdown(
+    guide.body,
+    `${registry.homepage}/blob/main/guides`,
+    { self: "", types: mentionTypes(model.items) },
+    0,
+  );
+  const headings = headingsOf(body).filter((h) => h.depth === 2);
+  const related = guide.related
+    .map((name) => model.items.find((item) => item.name === name))
+    .filter((item): item is PageItem => item !== undefined);
+  const plugins = guide.plugins
+    .map((name) => model.plugins.find((p) => p.name === name))
+    .filter((p): p is PagePlugin => p !== undefined);
+  const firstPlugin = plugins[0];
+
+  const main = `        <article class="doc" data-type="guide">
+          <header class="doc-head">
+            <p class="doc-kind"><span class="pill"><span class="dot" aria-hidden="true"></span>Guide</span>${modified ? ` <span>Updated <time datetime="${modified}">${modified}</time></span>` : ""}</p>
+            <h1>${escapeHtml(guide.headline)}</h1>
+            <p class="lede">${escapeHtml(guide.description)}</p>
+          </header>
+          <div class="doc-layout">
+            <div class="doc-main">
+              <div class="prose">
+${body}
+              </div>
+              ${related.length > 0 ? `<h2 id="related">Items in this guide</h2>${itemList(registry.site, related)}` : ""}
+            </div>
+            <aside class="doc-side">
+              ${
+                firstPlugin
+                  ? `<div class="side-block">
+                <h2>Quick install</h2>
+                ${commandBlock(`/plugin install ${firstPlugin.name}@${registry.name}`)}
+                <p>After <code>/plugin marketplace add ${escapeHtml(registry.owner)}</code>.</p>
+              </div>`
+                  : ""
+              }
+              <nav class="side-block toc" aria-label="On this page">
+                <h2>On this page</h2>
+                <ol>${headings.map((h) => `<li><a href="#${escapeAttr(h.id)}">${escapeHtml(h.text)}</a></li>`).join("")}</ol>
+              </nav>
+              <div class="side-block">
+                <h2>Links</h2>
+                <ul class="side-list">
+                  ${plugins.map((p) => `<li><a href="${escapeAttr(pluginUrl(registry.site, p.name))}">The ${escapeHtml(p.name)} plugin</a></li>`).join("\n                  ")}
+                  <li><a href="/guides/">All guides</a></li>
+                  <li><a href="${escapeAttr(`${registry.homepage}/blob/main/guides/${guide.slug}.md`)}" rel="noopener">Source on GitHub</a></li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </article>`;
+
+  const graph: unknown[] = [
+    {
+      "@type": "TechArticle",
+      "@id": `${url}#article`,
+      url,
+      headline: guide.headline,
+      name: guide.title,
+      description: guide.description,
+      inLanguage: "en",
+      author: { "@type": "Person", name: registry.author },
+      isPartOf: { "@id": `${registry.site}/#website` },
+      mainEntityOfPage: url,
+      ...(modified ? { dateModified: modified } : {}),
+      about: related.map((item) => ({ "@id": `${itemUrl(registry.site, item)}#code` })),
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: registry.name, item: `${registry.site}/` },
+        { "@type": "ListItem", position: 2, name: "Guides", item: `${registry.site}/guides/` },
+        { "@type": "ListItem", position: 3, name: guide.title, item: url },
+      ],
+    },
+    websiteNode(registry),
+  ];
+
+  return layout(registry, {
+    title: `${guide.headline} | ${registry.name}`,
+    description: metaDescription(guide.description),
+    canonical: url,
+    ogType: "article",
+    graph,
+    breadcrumb: [
+      [registry.name, "/"],
+      ["Guides", "/guides/"],
+      [guide.title, url],
+    ],
+    section: "none",
+    main,
+  });
+}
+
+function buildGuidesIndex(model: PageModel, guides: PageGuide[]): string {
+  const { registry } = model;
+  const url = `${registry.site}/guides/`;
+  const description =
+    "Guides to using Claude Code skills, agents, commands and hooks from the dotclaude registry: what to install, how it works and where its limits are.";
+  const rows = guides
+    .map(
+      (guide) =>
+        `<li><span class="dot" aria-hidden="true"></span><a href="${escapeAttr(guideUrl(registry.site, guide.slug))}">${escapeHtml(guide.title)}</a><span class="desc">${escapeHtml(guide.description)}</span></li>`,
+    )
+    .join("");
+
+  const main = `        <section class="hero" style="padding-left:0;padding-right:0">
+          <h1>Guides</h1>
+          <p class="lede">Longer reads on putting the registry to work: what to install for a job, how the pieces fit, and what they do not cover.</p>
+        </section>
+        <section class="section" aria-labelledby="all-guides">
+          <div class="section-head"><h2 id="all-guides">${guides.length} ${guides.length === 1 ? "guide" : "guides"}</h2></div>
+          <ul class="doc-list">${rows}</ul>
+        </section>`;
+
+  return layout(registry, {
+    title: `Claude Code guides | ${registry.name}`,
+    description,
+    canonical: url,
+    ogType: "website",
+    graph: [
+      {
+        "@type": "CollectionPage",
+        "@id": `${url}#page`,
+        url,
+        name: "Claude Code guides",
+        description,
+        isPartOf: { "@id": `${registry.site}/#website` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: registry.name, item: `${registry.site}/` },
+          { "@type": "ListItem", position: 2, name: "Guides", item: url },
+        ],
+      },
+      websiteNode(registry),
+    ],
+    breadcrumb: [
+      [registry.name, "/"],
+      ["Guides", url],
+    ],
+    section: "none",
+    main,
+  });
+}
+
 /** Every page URL, in sitemap order. */
-function pageUrls(model: PageModel): string[] {
+function pageUrls(model: PageModel, guides: PageGuide[] = []): string[] {
   const { registry } = model;
   return [
     `${registry.site}/`,
     `${registry.site}/plugins/`,
     `${registry.site}/install/`,
+    ...(guides.length > 0 ? [`${registry.site}/guides/`] : []),
+    ...guides.map((guide) => guideUrl(registry.site, guide.slug)),
     ...hubUrls(model),
     ...model.plugins.map((plugin) => pluginUrl(registry.site, plugin.name)),
     ...model.items.map((item) => itemUrl(registry.site, item)),
   ];
 }
 
-function buildSitemap(model: PageModel, lastmod: ReadonlyMap<string, string>): string {
+function buildSitemap(
+  model: PageModel,
+  lastmod: ReadonlyMap<string, string>,
+  guides: PageGuide[],
+): string {
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...pageUrls(model).map((url) => {
+    ...pageUrls(model, guides).map((url) => {
       const date = lastmod.get(url);
       return `  <url><loc>${escapeHtml(url)}</loc>${date ? `<lastmod>${date}</lastmod>` : ""}</url>`;
     }),
@@ -1355,6 +1566,7 @@ export interface PageFingerprint {
 export function pageFingerprints(
   model: PageModel,
   sources: Map<string, PageSource>,
+  guides: PageGuide[] = [],
 ): Map<string, PageFingerprint> {
   const { registry } = model;
   const line = (item: PageItem) => `${item.key}\t${item.summary ?? item.description}`;
@@ -1399,6 +1611,18 @@ export function pageFingerprints(
     out.set(itemUrl(registry.site, item), {
       text: sources.get(item.key)?.raw ?? line(item),
       paths: [item.path],
+    });
+  }
+  if (guides.length > 0) {
+    out.set(`${registry.site}/guides/`, {
+      text: guides.map((g) => `${g.slug}\t${g.title}\t${g.description}`).join("\n"),
+      paths: ["guides"],
+    });
+  }
+  for (const guide of guides) {
+    out.set(guideUrl(registry.site, guide.slug), {
+      text: guide.raw,
+      paths: [`guides/${guide.slug}.md`],
     });
   }
   return out;
@@ -1452,7 +1676,9 @@ export function buildSitePages(
   sources: Map<string, PageSource>,
   siteDir: string,
   lastmod: ReadonlyMap<string, string> = new Map(),
+  guides: PageGuide[] = [],
 ): SitePageFile[] {
+  hasGuides = guides.length > 0;
   const out: SitePageFile[] = [];
   for (const item of model.items) {
     const source = sources.get(item.key);
@@ -1460,7 +1686,13 @@ export function buildSitePages(
     const dir = join(siteDir, item.type, item.name);
     out.push({
       path: join(dir, "index.html"),
-      content: buildItemPage(model, item, source, lastmod.get(itemUrl(model.registry.site, item))),
+      content: buildItemPage(
+        model,
+        item,
+        source,
+        lastmod.get(itemUrl(model.registry.site, item)),
+        guides,
+      ),
     });
     out.push({
       path: join(dir, "index.md"),
@@ -1474,6 +1706,7 @@ export function buildSitePages(
         model,
         plugin,
         lastmod.get(pluginUrl(model.registry.site, plugin.name)),
+        guides,
       ),
     });
   }
@@ -1493,7 +1726,22 @@ export function buildSitePages(
       content: buildCategoryHub(model, category),
     });
   }
-  out.push({ path: join(siteDir, "sitemap.xml"), content: buildSitemap(model, lastmod) });
+  if (guides.length > 0) {
+    out.push({
+      path: join(siteDir, "guides", "index.html"),
+      content: buildGuidesIndex(model, guides),
+    });
+  }
+  for (const guide of guides) {
+    out.push({
+      path: join(siteDir, "guides", guide.slug, "index.html"),
+      content: buildGuidePage(model, guide, lastmod.get(guideUrl(model.registry.site, guide.slug))),
+    });
+  }
+  out.push({
+    path: join(siteDir, "sitemap.xml"),
+    content: buildSitemap(model, lastmod, guides),
+  });
   out.push({ path: join(siteDir, "llms-full.txt"), content: buildLlmsFull(model, sources) });
   return out;
 }

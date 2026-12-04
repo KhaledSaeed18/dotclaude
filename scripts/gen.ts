@@ -35,6 +35,7 @@ import {
   buildSitePages,
   OWNED_SITE_DIRS,
   type PageFingerprint,
+  type PageGuide,
   type PageSource,
   pageFingerprints,
 } from "./site-pages.js";
@@ -92,6 +93,7 @@ const SITE_JSONLD_END = "<!-- jsonld:end -->";
 const SITE_META_START = "<!-- meta:start -->";
 const SITE_META_END = "<!-- meta:end -->";
 const SITE_DIR = join(ROOT, "site");
+const GUIDES_DIR = join(ROOT, "guides");
 
 /**
  * Content-type seam. Each entry is one installable family. `layout` decides how
@@ -1131,7 +1133,7 @@ function buildSiteMeta(model: SiteModel): string {
 }
 
 /** llms.txt: the catalog as markdown, for AI crawlers and assistants. */
-function buildLlmsTxt(model: SiteModel): string {
+function buildLlmsTxt(model: SiteModel, guides: PageGuide[] = []): string {
   const { registry } = model;
   const lines = [
     `# ${registry.name}`,
@@ -1183,7 +1185,69 @@ function buildLlmsTxt(model: SiteModel): string {
     }
     lines.push("");
   }
+  if (guides.length > 0) {
+    lines.push("## Guides", "");
+    for (const guide of guides) {
+      lines.push(
+        `- [${guide.title}](${registry.site}/guides/${guide.slug}/): ${guide.description}`,
+      );
+    }
+    lines.push("");
+  }
   return lines.join("\n");
+}
+
+const GuideFrontmatter = z.object({
+  title: z.string().min(1),
+  headline: z.string().min(1).optional(),
+  description: z.string().min(40).max(200),
+  related: z.array(z.string()).default([]),
+  plugins: z.array(z.string()).default([]),
+});
+
+/**
+ * Hand-written guides: every `guides/<slug>.md`, in slug order. A guide is
+ * site content, not a registry item, so it installs nowhere and `validate`
+ * does not see it; the checks it needs live here. `related` and `plugins`
+ * must name real items and plugins, because those pages link back.
+ */
+function readGuides(itemNames: Set<string>, pluginNames: Set<string>): PageGuide[] {
+  if (!existsSync(GUIDES_DIR)) return [];
+  return readdirSync(GUIDES_DIR)
+    .filter((file) => file.endsWith(".md"))
+    .sort()
+    .map((file) => {
+      const slug = file.slice(0, -".md".length);
+      const where = `guides/${file}`;
+      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+        throw new Error(`${where}: the file name must be kebab-case.`);
+      }
+      const raw = readFileSync(join(GUIDES_DIR, file), "utf8");
+      const parsed = matter(raw);
+      const fm = GuideFrontmatter.safeParse(parsed.data);
+      if (!fm.success) {
+        throw new Error(
+          `${where}: ${fm.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; ")}`,
+        );
+      }
+      for (const name of fm.data.related) {
+        if (!itemNames.has(name))
+          throw new Error(`${where}: related item "${name}" does not exist.`);
+      }
+      for (const name of fm.data.plugins) {
+        if (!pluginNames.has(name)) throw new Error(`${where}: plugin "${name}" does not exist.`);
+      }
+      return {
+        slug,
+        title: fm.data.title,
+        headline: fm.data.headline ?? fm.data.title,
+        description: fm.data.description,
+        body: parsed.content,
+        raw,
+        related: fm.data.related,
+        plugins: fm.data.plugins,
+      };
+    });
 }
 
 /** The README plugins table (between the plugins markers). */
@@ -1483,7 +1547,11 @@ function generate(): GeneratedFile[] {
 
   const site = buildSiteModel(siteItems, counts, plugins.site);
   outputs.push({ path: SITE_DATA_PATH, content: toJson(site) });
-  outputs.push({ path: SITE_LLMS_PATH, content: buildLlmsTxt(site) });
+  const guides = readGuides(
+    new Set(site.items.map((item) => item.name)),
+    new Set(site.plugins.map((plugin) => plugin.name)),
+  );
+  outputs.push({ path: SITE_LLMS_PATH, content: buildLlmsTxt(site, guides) });
   // The site's HTML is hand-written; only its two marked regions are derived.
   // A fixture repo without a site keeps working.
   if (existsSync(SITE_INDEX_PATH)) {
@@ -1512,9 +1580,9 @@ function generate(): GeneratedFile[] {
       );
     }
     outputs.push({ path: SITE_INDEX_PATH, content: html });
-    const stamps = resolveLastmod(pageFingerprints(site, pageSources));
+    const stamps = resolveLastmod(pageFingerprints(site, pageSources, guides));
     outputs.push({ path: SITE_LOCK_PATH, content: toJson(sortKeys(stamps.lock)) });
-    outputs.push(...buildSitePages(site, pageSources, SITE_DIR, stamps.lastmod));
+    outputs.push(...buildSitePages(site, pageSources, SITE_DIR, stamps.lastmod, guides));
   }
 
   let readme = readFileSync(README_PATH, "utf8");
